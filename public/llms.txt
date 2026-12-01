@@ -2,25 +2,23 @@
 
 > LoanCentral is a digital Lending Service Provider (LSP) connecting salaried Indian residents with RBI-regulated NBFC lending partners.
 
-## Product Overview
-- **Loan Amount Range:** ₹10,000 to ₹60,000
-- **Repayment Tenure:** 7 to 40 days
-- **Eligible Applicants:** Salaried Indian residents only (regular monthly salary credited to an Indian bank account)
-- **Verification:** 100% paperless digital KYC (PAN + Aadhaar), consent-first credit checks
+## Key Overview
+- **Eligible Applicants:** Salaried Indian residents (regular monthly salary credited to an Indian bank account)
+- **Verification:** Paperless digital KYC (PAN + Aadhaar), consent-first credit checks
 - **Advance Fees:** Strictly zero advance cash deposits or upfront security fees
-- **Disclosures:** Final approval, APR, interest rates, fees, and repayment terms are decided by the RBI-regulated lending partner and disclosed in the Key Fact Statement (KFS).
+- **Disclosures:** Final loan amount, approval, APR, interest rates, fees, and repayment terms are decided by the RBI-regulated lending partner and disclosed in the Key Fact Statement (KFS).
 
 ## Core Pages & Guides
 - [Home](https://loancentral.in/)
 - [Personal Loan Hub](https://loancentral.in/personal-loan/)
-- [Loans by Cities (30+ Cities)](https://loancentral.in/loans-by-cities/)
+- [Loans by Cities](https://loancentral.in/loans-by-cities/)
 - [Personal Loan for Women](https://loancentral.in/personal-loan-for-women/)
 - [Loan by Amount Guides](https://loancentral.in/loan-by-amount/)
 - [Loan Purpose Guides](https://loancentral.in/loan-purpose/)
 - [CIBIL Score Guides](https://loancentral.in/cibil-guides/)
 - [Financial Calculators](https://loancentral.in/calculators/)
 - [Borrower Guides](https://loancentral.in/borrower-guides/)
-- [Loan Glossary (45 Terms)](https://loancentral.in/loan-glossary/)
+- [Loan Glossary](https://loancentral.in/loan-glossary/)
 - [Lender Comparisons](https://loancentral.in/lender-comparisons/)
 - [Loan-App Safety Reviews](https://loancentral.in/loan-app-safety/)
 - [HTML Sitemap](https://loancentral.in/sitemap/)

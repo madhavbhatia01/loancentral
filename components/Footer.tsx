@@ -62,7 +62,7 @@ export default function Footer() {
               Transparent short-term credit for salaried professionals.
             </p>
             <p className="text-slate-600 text-xs sm:text-[13px] max-w-sm leading-relaxed">
-              Digital credit discovery connecting salaried Indian residents with RBI-regulated lending partners. ₹10,000 to ₹60,000 for 7–40 days.
+              Digital credit discovery connecting salaried Indian residents with RBI-regulated lending partners.
             </p>
             <ul className="space-y-2 pt-1 text-xs text-slate-700 font-medium">
               <li className="flex items-center gap-2">
@@ -71,7 +71,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-blue-600 flex-shrink-0" />
-                <span>100% Paperless KYC</span>
+                <span>Paperless Digital KYC</span>
               </li>
               <li className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />

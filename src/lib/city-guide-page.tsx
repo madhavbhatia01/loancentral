@@ -228,17 +228,6 @@ export function CityGuidePage({ slug, variant = "personal", salary }: { slug: st
           >
             Apply Now in {city.name} <ChevronRight className="w-4 h-4" />
           </a>
-
-          <div className="max-w-4xl rounded-2xl border border-blue-200 bg-blue-50/70 p-5">
-            <span className="text-xs font-black uppercase tracking-wider text-blue-700 block mb-1">
-              Quick Answer
-            </span>
-            <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-              {salary
-                ? `${label} in ${city.name} for professionals earning ₹${salary.toLocaleString("en-IN")} per month offers a digital way to explore eligibility, verification, and available lender terms. Final approval and pricing depend on the applicant profile and lender assessment.`
-                : `${label} in ${city.name} offers salaried professionals a digital application journey with secure verification and clear lender terms before confirmation.`}
-            </p>
-          </div>
         </header>
 
         <CityGuideClient

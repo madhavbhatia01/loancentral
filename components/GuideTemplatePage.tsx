@@ -45,9 +45,6 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
           <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             {page.title}
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-            {page.description}
-          </p>
         </header>
 
         <article className="space-y-6">
@@ -69,10 +66,10 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {[
-              "Fast digital application",
-              "Simple eligibility review",
-              "Secure document verification",
-              "Clear terms before confirmation",
+              "Fast application",
+              "Simple review",
+              "Secure KYC",
+              "Clear terms",
             ].map((point) => (
               <div key={point} className="flex items-center gap-2.5 text-sm sm:text-base font-bold text-slate-900">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
@@ -85,46 +82,45 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
             <h2 className="text-lg sm:text-xl font-black text-slate-900">
-              Short-Term Salaried Loan Overview
+              Key Highlights
             </h2>
-            <p className="text-sm text-slate-600">
-              Designed exclusively for salaried Indian residents seeking transparent short-term credit:
-            </p>
             <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-              <li><strong>Loan amount range:</strong> ₹10,000 to ₹60,000</li>
-              <li><strong>Repayment tenure:</strong> 7 to 40 days</li>
-              <li><strong>Eligible applicants:</strong> Salaried professionals only (regular monthly salary credited to bank account)</li>
-              <li><strong>Final terms:</strong> Exact APR, processing fee, and due date are provided by the RBI-regulated lending partner in your Key Fact Statement (KFS) before confirmation</li>
+              <li>For salaried Indian residents with regular bank-credited income</li>
+              <li>Collateral-free digital personal loan application</li>
+              <li>Loan amount, APR, fees, and tenure set by the RBI-regulated lender</li>
+              <li>All terms shared in your Key Fact Statement (KFS) before confirmation</li>
             </ul>
           </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
-              <h2 className="text-lg font-black text-slate-900">Eligibility Information</h2>
+              <h2 className="text-lg font-black text-slate-900">Eligibility Key Points</h2>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li>Indian resident aged 21 to 58 years</li>
-                <li>Regular salaried income credited to a bank account</li>
-                <li>Valid PAN and Aadhaar linked with an active mobile number</li>
-                <li>Credit history and repayment capacity evaluated by the regulated lender</li>
+                <li>Adult Indian resident with regular salaried income</li>
+                <li>Salary credited directly to an Indian bank account</li>
+                <li>Valid PAN and Aadhaar for digital e-KYC</li>
+                <li>Credit profile evaluated by the regulated lender</li>
               </ul>
             </section>
 
             <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
               <h2 className="text-lg font-black text-slate-900">Documents Required</h2>
               <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
-                <li>PAN Card for identity and bureau verification</li>
+                <li>PAN Card for identity verification</li>
                 <li>Aadhaar e-KYC for paperless address verification</li>
-                <li>Latest 3 months&apos; salary slips or income proof</li>
-                <li>3 to 6 months&apos; bank statement showing salary credits</li>
+                <li>Recent salary slips or income proof</li>
+                <li>Recent bank statements showing salary credits</li>
               </ul>
             </section>
           </div>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-2">
-            <h2 className="text-lg font-black text-slate-900">Affordability Guidance</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Borrow only what you can comfortably repay within your upcoming 7 to 40 day salary cycle. Always review the lender&apos;s Key Fact Statement (KFS) for exact APR, fees, and repayment date before accepting an offer, and never pay any advance cash deposit.
-            </p>
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
+            <h2 className="text-lg font-black text-slate-900">Safety Checks Before Accepting</h2>
+            <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li>Verify the lending partner is registered with the RBI</li>
+              <li>Read the Key Fact Statement (KFS) for APR, fees, and repayment dates</li>
+              <li>Never pay any advance cash deposit or fee before disbursal</li>
+            </ul>
           </section>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
@@ -134,25 +130,28 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">
                   Will checking eligibility affect my CIBIL score?
                 </summary>
-                <p className="text-sm text-slate-600 mt-2">
-                  Initial eligibility checks are generally soft checks. A formal lender application may involve a hard enquiry, so review the lender disclosure before proceeding.
-                </p>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>Initial checks may use soft enquiries depending on lender flow</li>
+                  <li>Review lender credit-check disclosures before proceeding</li>
+                </ul>
               </details>
               <details className="py-3">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">
                   Do I need to pay an advance fee before disbursal?
                 </summary>
-                <p className="text-sm text-slate-600 mt-2">
-                  No legitimate RBI-regulated lender asks for an advance cash deposit before disbursal. Never share OTPs or transfer upfront money to unlock a loan offer.
-                </p>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>No regulated lender asks for an upfront cash deposit</li>
+                  <li>Never share OTPs or transfer money before sanction</li>
+                </ul>
               </details>
               <details className="py-3">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">
-                  Who decides my final interest rate and loan approval?
+                  Who decides my final interest rate and approval?
                 </summary>
-                <p className="text-sm text-slate-600 mt-2">
-                  Final approval, APR, interest rate, fees, and tenure are decided solely by the RBI-regulated lending partner after KYC and credit verification.
-                </p>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>Final approval, APR, fees, and tenure are set by the regulated lender</li>
+                  <li>Full terms appear in your Key Fact Statement (KFS)</li>
+                </ul>
               </details>
             </div>
           </section>
@@ -160,14 +159,9 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
 
         {related.length > 0 && (
           <section className="pt-8 border-t border-slate-200 space-y-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                Top {page.hubTitle}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Explore detailed guides and tools before applying.
-              </p>
-            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              Related {page.hubTitle}
+            </h2>
             <div className="grid grid-cols-1 gap-3">
               {visibleRelated.map((item, idx) => (
                 <Link

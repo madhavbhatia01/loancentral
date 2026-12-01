@@ -5,17 +5,24 @@ import { Calculator } from "lucide-react";
 import { calculateEmi, formatIndianCurrency } from "@/src/lib/emi";
 
 export default function CityEmiCalculator() {
-  const [parsedAmount, setParsedAmount] = useState(30000);
-  const [parsedRate, setParsedRate] = useState(24);
-  const [tenureMonths, setTenureMonths] = useState(12);
+  const [amountInput, setAmountInput] = useState("");
+  const [rateInput, setRateInput] = useState("");
+  const [tenureInput, setTenureInput] = useState("");
+
+  const parsedAmount = Number(amountInput);
+  const parsedRate = Number(rateInput);
+  const tenureMonths = Number(tenureInput);
 
   const result = useMemo(() => {
+    if (!amountInput.trim() || !rateInput.trim() || !tenureInput.trim()) {
+      return null;
+    }
     return calculateEmi({
       principal: parsedAmount,
       annualRatePercent: parsedRate,
       tenureMonths,
     });
-  }, [parsedAmount, parsedRate, tenureMonths]);
+  }, [amountInput, rateInput, tenureInput, parsedAmount, parsedRate, tenureMonths]);
 
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
@@ -40,44 +47,69 @@ export default function CityEmiCalculator() {
           >
             EMI Loan Calculator
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Move the sliders to estimate monthly repayments instantly.
-          </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-5">
           <div>
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <label htmlFor="emi-amount" className="text-sm font-bold text-slate-800">Loan Amount</label>
-              <strong className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm text-blue-700">{formatIndianCurrency(parsedAmount)}</strong>
-            </div>
-            <input id="emi-amount" type="range" min={10000} max={1000000} step={5000} value={parsedAmount} onChange={(e) => setParsedAmount(Number(e.target.value))} className="w-full h-2 accent-blue-600 cursor-pointer" />
-            <div className="flex justify-between mt-1 text-[11px] text-slate-500"><span>₹10,000</span><span>₹10,00,000</span></div>
+            <label htmlFor="emi-amount" className="block text-sm font-bold text-slate-800 mb-2">
+              Loan Amount (₹)
+            </label>
+            <input
+              id="emi-amount"
+              type="number"
+              inputMode="decimal"
+              min={1}
+              value={amountInput}
+              placeholder="Enter loan amount"
+              onChange={(e) => setAmountInput(e.target.value)}
+              className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <label htmlFor="emi-rate" className="text-sm font-bold text-slate-800">Interest Rate</label>
-              <strong className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm text-blue-700">{parsedRate.toFixed(1)}% p.a.</strong>
-            </div>
-            <input id="emi-rate" type="range" min={6} max={36} step={0.5} value={parsedRate} onChange={(e) => setParsedRate(Number(e.target.value))} className="w-full h-2 accent-blue-600 cursor-pointer" />
-            <div className="flex justify-between mt-1 text-[11px] text-slate-500"><span>6%</span><span>36%</span></div>
+            <label htmlFor="emi-rate" className="block text-sm font-bold text-slate-800 mb-2">
+              Annual Interest Rate (%)
+            </label>
+            <input
+              id="emi-rate"
+              type="number"
+              inputMode="decimal"
+              min={0.1}
+              max={100}
+              step={0.1}
+              value={rateInput}
+              placeholder="Enter annual interest rate"
+              onChange={(e) => setRateInput(e.target.value)}
+              className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <label htmlFor="emi-tenure" className="text-sm font-bold text-slate-800">Loan Tenure</label>
-              <strong className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm text-blue-700">{tenureMonths} months</strong>
-            </div>
-            <input id="emi-tenure" type="range" min={3} max={60} step={1} value={tenureMonths} onChange={(e) => setTenureMonths(Number(e.target.value))} className="w-full h-2 accent-blue-600 cursor-pointer" />
-            <div className="flex justify-between mt-1 text-[11px] text-slate-500"><span>3 months</span><span>60 months</span></div>
+            <label htmlFor="emi-tenure" className="block text-sm font-bold text-slate-800 mb-2">
+              Loan Tenure (Months)
+            </label>
+            <input
+              id="emi-tenure"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              value={tenureInput}
+              placeholder="Enter tenure in months"
+              onChange={(e) => setTenureInput(e.target.value)}
+              className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           </div>
         </div>
 
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-          {result && (
+          {!result ? (
+            <div className="py-6 text-center text-sm text-slate-600">
+              Enter loan amount, interest rate, and tenure to calculate an estimate.
+            </div>
+          ) : (
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -146,7 +178,7 @@ export default function CityEmiCalculator() {
           )}
 
           <p className="mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
-            This is only an estimate. Your lender&apos;s actual EMI may differ.
+            Estimate only. Final rates, fees, and approval depend on the lender.
           </p>
         </div>
       </div>
