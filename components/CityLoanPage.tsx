@@ -160,7 +160,7 @@ export default function CityLoanPage({
                 </button>
 
                 <a
-                  href="#calculator"
+                  href="https://apply.credit91.com?utm_source=loancentral&utm_medium=website&utm_campaign=calculate_monthly_emi"
                   className="min-h-[48px] px-6 py-3.5 rounded-full hm-bg-card hm-hover-paper-soft border hm-border-rule hm-text-ink-soft font-bold text-sm shadow-xs transition-colors flex items-center justify-center"
                 >
                   View Repayment Estimator

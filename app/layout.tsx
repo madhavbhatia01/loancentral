@@ -17,10 +17,26 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://loancentral.in"),
   title: "LoanCentral | Personal Loans for Salaried Professionals",
-  description: "Apply online for salaried personal loans (₹10,000–₹60,000 for 30, 40, or 50 days) with single bullet repayment, consent-first checks, and zero hidden costs.",
+  description: "Apply online for salaried personal loans (₹10,000–₹60,000 for 7–40 days) with single bullet repayment, consent-first checks, and zero hidden costs.",
   keywords: ["personal loans for salaried", "salaried loans India", "LoanCentral", "salary cycle loans", "quick personal loan", "LSP digital lending"],
   authors: [{ name: "LoanCentral Technologies" }],
+  openGraph: {
+    title: "LoanCentral | Personal Loans for Salaried Professionals",
+    description: "Apply online for salaried personal loans (₹10,000–₹60,000 for 7–40 days) with consent-first checks and zero advance fees.",
+    url: "https://loancentral.in",
+    siteName: "LoanCentral",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/assets/guides/loan-amount.jpg", width: 1200, height: 630, alt: "LoanCentral personal loans for salaried professionals" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LoanCentral | Personal Loans for Salaried Professionals",
+    description: "Apply online for salaried personal loans (₹10,000–₹60,000 for 7–40 days) with consent-first checks and zero advance fees.",
+    images: ["/assets/guides/loan-amount.jpg"],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

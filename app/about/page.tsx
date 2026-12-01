@@ -98,7 +98,7 @@ export default function AboutPage() {
           </p>
           <div>
             <a
-              href="https://apply.credit91.com"
+              href="https://apply.credit91.com?utm_source=loancentral&utm_medium=website&utm_campaign=about_page"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl hm-primary hm-text-paper font-bold text-sm shadow-md hm-hover-primary transition-colors"
             >
               <span>Apply now</span>

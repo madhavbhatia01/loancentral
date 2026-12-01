@@ -16,7 +16,7 @@ import FinalCTA from "@/components/FinalCTA";
 
 export default function Home() {
   const handleApplyRedirect = () => {
-    window.location.href = "https://apply.credit91.com";
+    window.location.href = "https://apply.credit91.com?utm_source=loancentral&utm_medium=website&utm_campaign=homepage";
   };
 
   return (

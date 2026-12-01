@@ -240,7 +240,7 @@ export default function WomenLoanPage({
                 </button>
 
                 <a
-                  href="#calculator"
+                  href="https://apply.credit91.com?utm_source=loancentral&utm_medium=website&utm_campaign=calculate_monthly_emi"
                   className="min-h-[48px] px-6 py-3.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-sm shadow-xs transition-colors flex items-center justify-center"
                 >
                   Calculate EMI / Cost

@@ -1,0 +1,272 @@
+import type { Metadata } from "next";
+
+export interface GuidePageEntry {
+  path: string;
+  title: string;
+  description: string;
+  hubPath: string;
+  hubTitle: string;
+  shortLabel: string;
+  shortSub: string;
+}
+
+export const GUIDE_IMAGES = [
+  "/assets/guides/loan-amount.jpg",
+  "/assets/guides/loan-purpose.jpg",
+  "/assets/guides/delhi-hero.webp",
+  "/assets/guides/mumbai-hero.webp",
+  "/assets/guides/bengaluru-hero.webp",
+  "/assets/guides/pune-hero.webp",
+  "/assets/guides/hyderabad-hero.webp",
+  "/assets/guides/chennai-hero.webp",
+] as const;
+
+export function guideImageForPath(pagePath: string, offset = 0): string {
+  let hash = offset;
+  for (let i = 0; i < pagePath.length; i++) {
+    hash = (hash * 31 + pagePath.charCodeAt(i)) >>> 0;
+  }
+  return GUIDE_IMAGES[hash % GUIDE_IMAGES.length];
+}
+
+export const GUIDE_HUBS: GuidePageEntry[] = [
+  { path: "/loan-by-amount", title: "Personal Loans by Amount", description: "Compare personal loan amounts, repayment planning, eligibility requirements, and safer borrowing steps.", hubPath: "/loan-by-amount", hubTitle: "Personal Loans by Amount", shortLabel: "Personal Loans by Amount", shortSub: "Explore loan amounts & eligibility" },
+  { path: "/loan-purpose", title: "Loan Purpose Guides", description: "Practical guides for choosing a loan purpose, estimating costs, and preparing the right documents.", hubPath: "/loan-purpose", hubTitle: "Loan Purpose Guides", shortLabel: "Loan Purpose Guides", shortSub: "Medical, wedding, education & more" },
+  { path: "/cibil-guides", title: "CIBIL Score Guides", description: "Understand CIBIL scores, loan eligibility, credit checks, and ways to build a stronger credit profile.", hubPath: "/cibil-guides", hubTitle: "CIBIL Score Guides", shortLabel: "CIBIL Score Guides", shortSub: "Credit score & enquiry insights" },
+  { path: "/calculators", title: "Financial Calculators", description: "Use clear loan and EMI calculations to estimate repayments before applying.", hubPath: "/calculators", hubTitle: "Financial Calculators", shortLabel: "Financial Calculators", shortSub: "Interactive sliders & planning tools" },
+  { path: "/borrower-guides", title: "Borrower Guides", description: "Helpful borrowing checklists covering eligibility, KYC, repayment planning, and lender safety.", hubPath: "/borrower-guides", hubTitle: "Borrower Guides", shortLabel: "Borrower Guides", shortSub: "Profession & borrower checklists" },
+  { path: "/loan-glossary", title: "Loan Glossary", description: "Plain-language explanations of common loan, interest, APR, fee, and repayment terms.", hubPath: "/loan-glossary", hubTitle: "Financial Glossary Guides", shortLabel: "Loan Glossary", shortSub: "45 essential credit & loan terms" },
+  { path: "/lender-comparisons", title: "Lender Comparisons", description: "Compare lender features, costs, eligibility criteria, and customer protections before choosing.", hubPath: "/lender-comparisons", hubTitle: "Lender & Rate Comparisons", shortLabel: "Lender Comparisons", shortSub: "Banks vs NBFCs, rates & tenures" },
+  { path: "/loan-app-safety", title: "Loan-App Safety Reviews", description: "Learn how to check loan apps, verify regulated lenders, and avoid advance-fee scams.", hubPath: "/loan-app-safety", hubTitle: "Loan-App Safety Reviews", shortLabel: "Loan-App Safety Reviews", shortSub: "RBI checks & scam prevention" },
+];
+
+const AMOUNT_PAGES: GuidePageEntry[] = [30000, 50000, 75000, 100000, 150000, 200000, 300000, 500000].map((amount) => ({
+  path: `/personal-loan/${amount}`,
+  title: `Personal Loan ₹${amount.toLocaleString("en-IN")}`,
+  description: `Explore repayment planning, eligibility checks, documents, affordability guidance, and safer borrowing steps for a ₹${amount.toLocaleString("en-IN")} personal loan.`,
+  hubPath: "/loan-by-amount",
+  hubTitle: "Personal Loans by Amount",
+  shortLabel: `Personal Loan ₹${amount.toLocaleString("en-IN")}`,
+  shortSub: `Eligibility & docs for ₹${amount.toLocaleString("en-IN")}`,
+}));
+
+const PURPOSE_PAGES: GuidePageEntry[] = [
+  ["medical-emergency", "Medical Emergency Loan", "Plan urgent healthcare expenses with transparent terms and a lender-safety checklist.", "Urgent hospital & clinic bills"],
+  ["wedding", "Wedding Loan Guide", "Compare wedding-loan costs, documents, repayment terms, and affordability before applying.", "Plan celebration budgets"],
+  ["education", "Education Loan Guide", "Understand education-loan planning, eligibility, documents, and repayment comfort.", "Tuition, courses & upskilling"],
+  ["home-renovation", "Home Renovation Loan Guide", "Estimate renovation funding needs and compare repayment options responsibly.", "Repairs, interiors & upgrades"],
+  ["travel", "Travel Loan Guide", "Build a travel budget and review loan costs before booking a trip.", "Compare trip financing costs"],
+  ["debt-consolidation", "Debt Consolidation Guide", "Review consolidation costs, affordability, and repayment discipline before proceeding.", "Combine high-cost dues cleanly"],
+  ["rent-deposit", "Rent Deposit Loan Guide", "Plan a rent deposit without taking on an unaffordable repayment burden.", "Rental security deposit guide"],
+  ["family-emergency", "Family Emergency Loan Guide", "Prepare for urgent family expenses with transparent terms and a safety checklist.", "Transparent urgent funding"],
+].map(([slug, title, description, shortSub]) => ({
+  path: `/personal-loan-for/${slug}`,
+  title,
+  description,
+  hubPath: "/loan-purpose",
+  hubTitle: "Loan Purpose Guides",
+  shortLabel: title,
+  shortSub,
+}));
+
+const CIBIL_PAGES: GuidePageEntry[] = [
+  ["personal-loan-with-550-cibil-score", "Personal Loan with 550 CIBIL Score", "Understand lender assessment, documents, and realistic options for a lower score.", "550 CIBIL Score Guide", "Realistic options & checks"],
+  ["personal-loan-with-600-cibil-score", "Personal Loan with 600 CIBIL Score", "Learn how a 600 CIBIL score may affect eligibility, pricing, and documentation.", "600 CIBIL Score Guide", "Eligibility & documentation"],
+  ["personal-loan-with-650-cibil-score", "Personal Loan with 650 CIBIL Score", "Review affordability and lender criteria for applicants around a 650 score.", "650 CIBIL Score Guide", "Pricing & affordability"],
+  ["personal-loan-with-700-cibil-score", "Personal Loan with 700 CIBIL Score", "Understand how a 700 score fits into lender eligibility and repayment planning.", "700 CIBIL Score Guide", "Standard lender criteria"],
+  ["personal-loan-with-750-cibil-score", "Personal Loan with 750 CIBIL Score", "Compare stronger-credit options while checking total cost and lender terms.", "750 CIBIL Score Guide", "Strong credit score planning"],
+  ["how-to-improve-cibil-score", "How to Improve CIBIL Score", "Practical, sustainable actions for improving credit health over time.", "How to Improve CIBIL Score", "Actionable credit-health habits"],
+  ["does-loan-application-affect-cibil", "Does a Loan Application Affect CIBIL?", "Learn the difference between soft eligibility checks and formal hard enquiries.", "Loan Application & CIBIL", "Impact of multiple enquiries"],
+  ["soft-vs-hard-credit-enquiry", "Soft vs Hard Credit Enquiry", "A plain-language guide to credit enquiries and their effect on your report.", "Soft vs Hard Enquiry", "Know the credit-report difference"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/${slug}`,
+  title,
+  description,
+  hubPath: "/cibil-guides",
+  hubTitle: "CIBIL Score Guides",
+  shortLabel,
+  shortSub,
+}));
+
+const CALCULATOR_PAGES: GuidePageEntry[] = [
+  ["emi-calculator", "EMI Calculator", "Estimate monthly instalments, total interest, and affordability before applying.", "EMI Calculator", "Estimate monthly instalments"],
+  ["personal-loan-emi-calculator", "Personal Loan EMI Calculator", "Adjust loan amount, rate, and tenure to compare repayment scenarios.", "Personal Loan EMI Calculator", "Compare rate & tenure scenarios"],
+  ["loan-affordability-calculator", "Loan Affordability Calculator", "Estimate a responsible borrowing range from income and existing obligations.", "Affordability Calculator", "Borrow within monthly comfort"],
+  ["salary-to-loan-eligibility-calculator", "Salary to Loan Eligibility Calculator", "Explore an indicative loan range from monthly salary and repayment comfort.", "Salary to Eligibility", "Indicative range by income"],
+  ["prepayment-calculator", "Prepayment Calculator", "Understand how extra payments can change interest and tenure.", "Prepayment Calculator", "See early-closure impact"],
+  ["interest-cost-calculator", "Interest Cost Calculator", "See the total cost of borrowing across different rates and tenures.", "Interest Cost Calculator", "Total borrowing cost breakdown"],
+  ["flat-vs-reducing-rate-calculator", "Flat vs Reducing Rate Calculator", "Compare common interest-rate presentations before accepting an offer.", "Flat vs Reducing Rate", "Compare true interest methods"],
+  ["debt-to-income-calculator", "Debt-to-Income Calculator", "Check how existing obligations affect monthly repayment capacity.", "Debt-to-Income Calculator", "Check existing EMI burden"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/${slug}`,
+  title,
+  description,
+  hubPath: "/calculators",
+  hubTitle: "Financial Calculators",
+  shortLabel,
+  shortSub,
+}));
+
+const BORROWER_PAGES: GuidePageEntry[] = [
+  ["personal-loan-for-government-employees", "Personal Loan for Government Employees", "Eligibility and document guidance for government employees.", "Government Employees", "Eligibility & salary docs"],
+  ["personal-loan-for-private-employees", "Personal Loan for Private Employees", "Eligibility and affordability guidance for private-sector employees.", "Private Employees", "Corporate salaried checklist"],
+  ["personal-loan-for-teachers", "Personal Loan for Teachers", "A practical borrowing checklist for teachers and education professionals.", "Teachers & Educators", "School & college staff guide"],
+  ["personal-loan-for-doctors", "Personal Loan for Doctors", "Review documentation, affordability, and lender checks for doctors.", "Doctors & Clinicians", "Medical professional checklist"],
+  ["personal-loan-for-nurses", "Personal Loan for Nurses", "A transparent guide for nurses planning personal borrowing.", "Nurses & Healthcare Staff", "Transparent repayment planning"],
+  ["personal-loan-for-it-employees", "Personal Loan for IT Employees", "Compare repayment comfort and documentation for technology professionals.", "IT & Tech Employees", "Digital e-KYC & salary proof"],
+  ["personal-loan-for-first-time-borrowers", "Personal Loan for First-Time Borrowers", "Understand the application journey, costs, and safety checks from the start.", "First-Time Borrowers", "Step-by-step application safety"],
+  ["personal-loan-for-low-credit-score", "Personal Loan for Low Credit Score", "Set realistic expectations and avoid unsafe or advance-fee lenders.", "Low Credit Score Guide", "Avoid advance-fee traps"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/${slug}`,
+  title,
+  description,
+  hubPath: "/borrower-guides",
+  hubTitle: "Borrower Guides",
+  shortLabel,
+  shortSub,
+}));
+
+const GLOSSARY_PAGES: GuidePageEntry[] = [
+  ["emi", "What is EMI (Equated Monthly Instalment)?", "Plain-language guide to how EMI is calculated from principal, interest rate, and tenure.", "EMI (Equated Monthly Instalment)", "Loan repayment formula"],
+  ["apr", "What is APR (Annual Percentage Rate)?", "Understand how APR reflects the true annual cost of borrowing including fees.", "APR (Annual Percentage Rate)", "True annual cost including fees"],
+  ["kyc", "What is Digital KYC for Personal Loans?", "Learn how Aadhaar/PAN e-KYC verification works for paperless personal loans.", "Digital e-KYC", "Aadhaar & PAN verification"],
+  ["nbfc", "What is an NBFC (Non-Banking Financial Company)?", "Understand how RBI-registered NBFCs work and how to verify their registration.", "NBFC (Non-Banking Finance)", "RBI-registered lending partners"],
+  ["cibil-score", "What is a CIBIL Score?", "Learn how your 300–900 credit score is calculated and how lenders use it.", "CIBIL Score", "300–900 credit score guide"],
+  ["processing-fee", "What is a Loan Processing Fee?", "Understand upfront vs deducted processing fees and why advance cash deposits are a red flag.", "Processing Fee", "Upfront vs deducted charges"],
+  ["prepayment", "What is Loan Prepayment & Foreclosure?", "Learn how paying off a personal loan early affects interest savings and charges.", "Prepayment & Foreclosure", "Closing a loan early"],
+  ["loan-tenure", "What is Loan Tenure?", "Compare shorter vs longer repayment tenures on monthly payment and total interest.", "Loan Tenure", "Repayment duration impact"],
+  ["credit-utilization", "What is Credit Utilization Ratio?", "See how keeping credit card usage below 30% supports a healthier credit profile.", "Credit Utilization Ratio", "Card usage vs total limit"],
+  ["debt-to-income-ratio", "What is Debt-to-Income (DTI) Ratio?", "Calculate how existing obligations affect your eligibility for a new personal loan.", "Debt-to-Income Ratio", "Monthly obligation burden ratio"],
+  ["principal-amount", "What is Principal Amount?", "Understand the base loan amount borrowed before interest and fees are added.", "Principal Amount", "Base borrowed loan amount"],
+  ["interest-rate", "What is Interest Rate?", "Learn how interest rates determine your borrowing cost.", "Interest Rate", "Borrowing rate overview"],
+  ["reducing-balance-rate", "What is Reducing Balance Interest Rate?", "See how interest is calculated only on the remaining principal balance.", "Reducing Balance Rate", "Interest on remaining balance"],
+  ["flat-interest-rate", "What is Flat Interest Rate?", "Understand why flat rates look lower but often cost more than reducing balance rates.", "Flat Interest Rate", "Fixed rate on full principal"],
+  ["foreclosure-charges", "What are Foreclosure Charges?", "Learn what fees lenders may charge when you close a personal loan early.", "Foreclosure Charges", "Early loan closure fee"],
+  ["part-prepayment", "What is Part-Prepayment?", "See how paying a lump sum toward principal reduces future interest.", "Part-Prepayment", "Lump-sum principal reduction"],
+  ["sanction-letter", "What is a Loan Sanction Letter?", "Understand the formal approval document stating your loan amount, rate, and terms.", "Loan Sanction Letter", "Written lender offer terms"],
+  ["disbursal", "What is Loan Disbursal?", "Learn what happens between loan approval and funds arriving in your bank account.", "Loan Disbursal", "Direct bank account credit"],
+  ["nach-mandate", "What is e-NACH Mandate?", "Understand how automated repayment debit authorization works securely.", "e-NACH Mandate", "Automated bank debit"],
+  ["e-mandate", "What is e-Mandate?", "Learn how digital auto-debit setup helps avoid missed repayments.", "e-Mandate", "Digital auto-debit setup"],
+  ["bounce-charges", "What are Bounce Charges?", "Understand penalties and credit impact when an auto-debit fails.", "Bounce Charges", "Failed auto-debit penalty"],
+  ["late-payment-fee", "What is a Late Payment Fee?", "Learn how overdue payment fees are calculated and how to avoid them.", "Late Payment Fee", "Overdue payment charge"],
+  ["moratorium", "What is a Loan Moratorium?", "Understand temporary repayment pause options and how interest continues to accrue.", "Loan Moratorium", "Temporary pause period"],
+  ["credit-bureau", "What is a Credit Bureau?", "Learn how CIBIL, Experian, Equifax, and CRIF High Mark track credit history.", "Credit Bureau", "CIBIL, Experian, Equifax, CRIF"],
+  ["hard-enquiry", "What is a Hard Credit Enquiry?", "Understand when a formal loan application triggers a hard check on your credit report.", "Hard Credit Enquiry", "Formal application bureau pull"],
+  ["soft-enquiry", "What is a Soft Credit Enquiry?", "Learn why checking your own score or indicative eligibility does not hurt CIBIL.", "Soft Credit Enquiry", "Non-impact eligibility check"],
+  ["credit-history", "What is Credit History?", "See how past repayments, credit age, and defaults shape lender decisions.", "Credit History", "Past repayment track record"],
+  ["default", "What is Loan Default?", "Understand the consequences of missed payments and how to prevent default.", "Loan Default", "Consequences of missed dues"],
+  ["npa", "What is NPA (Non-Performing Asset)?", "Learn when an overdue loan is classified as an NPA after 90 days.", "NPA (Non-Performing Asset)", "90-day overdue classification"],
+  ["collateral", "What is Collateral?", "Understand why personal loans are unsecured and require no collateral.", "Collateral", "Why personal loans need none"],
+  ["unsecured-loan", "What is an Unsecured Loan?", "Learn how unsecured personal loans work without pledging property or gold.", "Unsecured Loan", "No-asset-pledge personal loan"],
+  ["secured-loan", "What is a Secured Loan?", "Compare secured loans backed by assets against unsecured personal loans.", "Secured Loan", "Asset-backed loan comparison"],
+  ["guarantor", "What is a Loan Guarantor?", "Understand the legal and credit responsibility of guaranteeing a loan.", "Loan Guarantor", "Third-party repayment liability"],
+  ["co-applicant", "What is a Co-Applicant?", "Learn how adding a co-applicant affects loan eligibility and repayment.", "Co-Applicant", "Joint borrower eligibility"],
+  ["foir", "What is FOIR (Fixed Obligation to Income Ratio)?", "See how lenders use FOIR to measure how much repayment your salary can support.", "FOIR Ratio", "Fixed obligation to income"],
+  ["net-monthly-income", "What is Net Monthly Income?", "Understand take-home salary vs gross salary in personal loan eligibility.", "Net Monthly Income", "Take-home salary assessment"],
+  ["salary-slip", "Why Do Lenders Ask for Salary Slips?", "Learn how recent salary slips verify income stability and deductions.", "Salary Slip Proof", "Income verification document"],
+  ["bank-statement", "Why is a Bank Statement Required?", "Understand how 3–6 months of bank statements verify cash flow and salary credits.", "Bank Statement Proof", "Cash-flow & salary verification"],
+  ["pan-card", "Why is PAN Card Mandatory for Loans?", "Learn how PAN links your loan application to your credit bureau profile.", "PAN Card Requirement", "Credit bureau identity link"],
+  ["aadhaar-ekyc", "What is Aadhaar e-KYC?", "Understand paperless OTP-based identity verification for instant loans.", "Aadhaar e-KYC", "Paperless OTP verification"],
+  ["ckyc", "What is CKYC (Central KYC)?", "Learn how your centralized KYC record speeds up regulated lender onboarding.", "CKYC (Central KYC)", "Centralized KYC registry"],
+  ["kfs", "What is Key Fact Statement (KFS)?", "Understand the RBI-mandated summary of APR, fees, and repayment terms.", "Key Fact Statement (KFS)", "RBI-mandated loan summary"],
+  ["rbi-guidelines", "What are RBI Digital Lending Guidelines?", "Learn how RBI rules protect borrowers from hidden fees and unsafe apps.", "RBI Digital Lending Rules", "Borrower protection framework"],
+  ["grievance-redressal", "What is Grievance Redressal?", "Know your rights and how to escalate unresolved lender complaints.", "Grievance Redressal", "Escalating lender issues"],
+  ["ombudsman", "What is the RBI Integrated Ombudsman?", "Learn how to file a formal complaint if a regulated lender does not resolve an issue.", "RBI Integrated Ombudsman", "Regulatory complaint channel"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/glossary/${slug}`,
+  title,
+  description,
+  hubPath: "/loan-glossary",
+  hubTitle: "Financial Glossary Guides",
+  shortLabel,
+  shortSub,
+}));
+
+const COMPARE_PAGES: GuidePageEntry[] = [
+  ["personal-loan-interest-rates", "Compare Personal Loan Interest Rates", "Understand how APR, credit profile, and tenure affect personal loan interest rates.", "Compare Personal Loan Interest Rates", "APR, tenure & credit profile"],
+  ["bank-vs-nbfc-personal-loan", "Bank vs NBFC Personal Loan Comparison", "Compare bank and RBI-registered NBFC personal loans on speed, documentation, and pricing.", "Bank vs NBFC Personal Loan", "Speed, paperwork & pricing"],
+  ["flat-vs-reducing-interest", "Flat vs Reducing Interest Rate Comparison", "See why reducing-balance rates and flat rates produce very different total interest costs.", "Flat vs Reducing Interest Rate", "True interest cost comparison"],
+  ["short-vs-long-loan-tenure", "Short vs Long Loan Tenure Comparison", "Compare shorter vs extended loan tenures on repayment comfort and total cost.", "Short vs Long Loan Tenure", "Repayment comfort vs total cost"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/compare/${slug}`,
+  title,
+  description,
+  hubPath: "/lender-comparisons",
+  hubTitle: "Lender & Rate Comparisons",
+  shortLabel,
+  shortSub,
+}));
+
+const SAFETY_PAGES: GuidePageEntry[] = [
+  ["how-to-check-rbi-registration", "How to Check RBI Registration of a Loan App", "Verify whether a digital lender or NBFC partner is genuinely registered with the RBI before sharing documents.", "Check RBI Registration", "Verify regulated NBFC status"],
+  ["fake-loan-app-warning-signs", "Fake Loan App Warning Signs", "Spot predatory permissions, guaranteed-approval claims, and unverified APK download links early.", "Fake Loan App Warning Signs", "Spot unsafe apps early"],
+  ["advance-fee-scam", "Advance-Fee Loan Scam Warning", "Why legitimate RBI-regulated lenders never ask for upfront security deposits or cash transfers before disbursal.", "Advance-Fee Scam Warning", "Never pay upfront cash deposits"],
+  ["data-privacy-checklist", "Loan App Data Privacy Checklist", "Review contact, gallery, and SMS permission rules under RBI Digital Lending Guidelines.", "Data Privacy Checklist", "RBI digital lending permissions"],
+  ["report-a-loan-app", "How to Report an Unsafe Loan App", "Step-by-step channels to file complaints via RBI Sachet, Cyber Crime portal, and lender grievance officers.", "Report an Unsafe Loan App", "RBI Sachet & grievance steps"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/loan-app-safety/${slug}`,
+  title,
+  description,
+  hubPath: "/loan-app-safety",
+  hubTitle: "Loan-App Safety Reviews",
+  shortLabel,
+  shortSub,
+}));
+
+export const GUIDE_SUBPAGES: GuidePageEntry[] = [
+  ...AMOUNT_PAGES,
+  ...PURPOSE_PAGES,
+  ...CIBIL_PAGES,
+  ...CALCULATOR_PAGES,
+  ...BORROWER_PAGES,
+  ...GLOSSARY_PAGES,
+  ...COMPARE_PAGES,
+  ...SAFETY_PAGES,
+];
+
+export const ALL_GUIDE_PAGES: GuidePageEntry[] = [...GUIDE_HUBS, ...GUIDE_SUBPAGES];
+
+export const TOP_LEVEL_GUIDE_SLUGS = [
+  ...GUIDE_HUBS.map((p) => p.path.slice(1)),
+  ...CIBIL_PAGES.map((p) => p.path.slice(1)),
+  ...CALCULATOR_PAGES.map((p) => p.path.slice(1)),
+  ...BORROWER_PAGES.map((p) => p.path.slice(1)),
+];
+
+export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
+  const norm = pagePath.endsWith("/") && pagePath.length > 1 ? pagePath.slice(0, -1) : pagePath;
+  return ALL_GUIDE_PAGES.find((p) => p.path === norm);
+}
+
+export function getRelatedGuides(hubPath: string, currentPath: string): GuidePageEntry[] {
+  return GUIDE_SUBPAGES.filter((p) => p.hubPath === hubPath && p.path !== currentPath);
+}
+
+/** Build shared SEO, Open Graph, and Twitter metadata for LoanCentral guide pages. */
+export function buildGuideMetadata(page: GuidePageEntry): Metadata {
+  const fullTitle = `${page.title} | LoanCentral`;
+  const url = `https://loancentral.in${page.path}/`;
+  const imageUrl = `https://loancentral.in${guideImageForPath(page.path)}`;
+  return {
+    title: fullTitle,
+    description: page.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: fullTitle,
+      description: page.description,
+      url,
+      siteName: "LoanCentral",
+      locale: "en_IN",
+      type: "article",
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: page.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: page.description,
+      images: [imageUrl],
+    },
+  };
+}
+
+export { AMOUNT_PAGES, PURPOSE_PAGES, CIBIL_PAGES, CALCULATOR_PAGES, BORROWER_PAGES, GLOSSARY_PAGES, COMPARE_PAGES, SAFETY_PAGES };

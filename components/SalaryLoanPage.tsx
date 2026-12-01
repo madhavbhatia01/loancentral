@@ -51,7 +51,7 @@ export default function SalaryLoanPage({
     if (onApplyClick) {
       onApplyClick();
     } else {
-      window.location.href = `https://apply.credit91.com?salary=${salaryAmount}`;
+      window.location.href = `https://apply.credit91.com?salary=${salaryAmount}&utm_source=loancentral&utm_medium=website&utm_campaign=salary_loan`;
     }
   };
 

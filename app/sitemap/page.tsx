@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin, ShieldCheck, Banknote, Sparkles, Building2, Layers } from "lucide-react";
+import { ALL_GUIDE_PAGES } from "@/src/data/guide-pages";
 
 export const metadata: Metadata = {
   title: "HTML Sitemap | Complete Directory & Navigation | LoanCentral",
@@ -238,7 +239,37 @@ export default function HtmlSitemapPage() {
           </div>
         </div>
 
-        {/* Section 6: XML Sitemap Link */}
+        {/* Section 6: Guides, Calculators, Glossary & Safety */}
+        <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                6. Guides, Calculators, Glossary &amp; Safety Reviews
+              </h2>
+              <p className="text-xs text-slate-500">
+                {ALL_GUIDE_PAGES.length} educational guides, calculators, CIBIL guides, glossary terms &amp; comparisons
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+            {ALL_GUIDE_PAGES.map((g) => (
+              <Link
+                key={g.path}
+                href={`${g.path}/`}
+                className="p-3 rounded-xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 transition-colors text-xs font-semibold text-slate-800 hover:text-blue-700 flex items-center justify-between gap-2"
+              >
+                <span className="truncate">{g.shortLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Section 7: XML Sitemap Link */}
         <div className="text-center pt-4">
           <a
             href="/sitemap.xml"
