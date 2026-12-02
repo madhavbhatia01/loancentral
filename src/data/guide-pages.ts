@@ -29,12 +29,8 @@ export const GUIDE_IMAGES = [
 ] as const;
 
 export function guideImageForPath(pagePath: string, offset = 0): string {
-  const pseoSlug = pagePath.replace(/^\//, "");
-  if (pseoSlug.includes("-for-") && pseoSlug.includes("-in-")) {
-    return `/assets/pseo-guides/${pseoSlug}.svg`;
-  }
   const page = ALL_GUIDE_PAGES.find((entry) => entry.path === pagePath);
-  if (page) return `/images/core-ai/${flattenedSlug(pagePath)}.png`;
+  if (page) return `/images/core-ai/${flattenedSlug(page.basePath ?? pagePath)}.png`;
   let hash = offset;
   for (let i = 0; i < pagePath.length; i++) {
     hash = (hash * 31 + pagePath.charCodeAt(i)) >>> 0;
@@ -276,7 +272,7 @@ export const PSEO_GUIDE_PAGES: GuidePageEntry[] = CORE_GUIDE_SUBPAGES.flatMap((b
         audience,
         isPseo: true,
         basePath: base.path,
-        image: `/assets/pseo-guides/${slug}.svg`,
+        image: `/images/core-ai/${flattenedSlug(base.path)}.png`,
       };
     })
   )
