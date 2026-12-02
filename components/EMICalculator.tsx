@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Calculator, IndianRupee, Percent, Calendar } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { calculateEmi, formatIndianCurrency } from "@/src/lib/emi";
 
 interface EmiCalculatorProps {
@@ -10,33 +10,17 @@ interface EmiCalculatorProps {
 }
 
 export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
-  const [amountStr, setAmountStr] = useState<string>("");
-  const [rateStr, setRateStr] = useState<string>("");
-  const [tenureStr, setTenureStr] = useState<string>("");
-  const [tenureUnit, setTenureUnit] = useState<"months" | "years">("months");
-
-  const parsedAmount = Number(amountStr);
-  const parsedRate = Number(rateStr);
-  const parsedTenure = Number(tenureStr);
-
-  const tenureMonths =
-    tenureUnit === "years" ? parsedTenure * 12 : parsedTenure;
+  const [parsedAmount, setParsedAmount] = useState(30000);
+  const [parsedRate, setParsedRate] = useState(24);
+  const [tenureMonths, setTenureMonths] = useState(12);
 
   const result = useMemo(() => {
-    if (!amountStr.trim() || !rateStr.trim() || !tenureStr.trim()) {
-      return null;
-    }
     return calculateEmi({
       principal: parsedAmount,
       annualRatePercent: parsedRate,
       tenureMonths,
     });
-  }, [amountStr, rateStr, tenureStr, parsedAmount, parsedRate, tenureMonths]);
-
-  const hasAnyInput =
-    amountStr.trim().length > 0 ||
-    rateStr.trim().length > 0 ||
-    tenureStr.trim().length > 0;
+  }, [parsedAmount, parsedRate, tenureMonths]);
 
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
@@ -62,7 +46,7 @@ export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
             EMI Loan Calculator
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Enter your own values to estimate monthly repayments.
+            Move the sliders to estimate monthly repayments instantly.
           </p>
         </div>
       </div>
@@ -70,126 +54,30 @@ export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Inputs */}
         <div className="lg:col-span-7 space-y-5">
-          {/* Loan Amount */}
           <div>
-            <label
-              htmlFor="emi-amount"
-              className="block text-sm font-bold text-slate-800 mb-1.5"
-            >
-              Loan Amount (INR)
-            </label>
-            <div className="relative">
-              <IndianRupee className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="emi-amount"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                value={amountStr}
-                onChange={(e) => setAmountStr(e.target.value)}
-                placeholder="Enter amount"
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
+            <div className="flex items-center justify-between gap-3 mb-2"><label htmlFor="emi-amount" className="text-sm font-bold text-slate-800">Loan Amount</label><output htmlFor="emi-amount" className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">{formatIndianCurrency(parsedAmount)}</output></div>
+            <input id="emi-amount" aria-label="Loan amount" type="range" min={10000} max={1000000} step={5000} value={parsedAmount} onChange={(e) => setParsedAmount(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
+            <div className="flex justify-between text-[11px] text-slate-500"><span>₹10,000</span><span>₹10,00,000</span></div>
           </div>
 
           {/* Interest Rate */}
           <div>
-            <label
-              htmlFor="emi-rate"
-              className="block text-sm font-bold text-slate-800 mb-1.5"
-            >
-              Annual Interest Rate (% p.a.)
-            </label>
-            <div className="relative">
-              <Percent className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="emi-rate"
-                type="number"
-                inputMode="decimal"
-                min={0}
-                step="0.1"
-                value={rateStr}
-                onChange={(e) => setRateStr(e.target.value)}
-                placeholder="Enter annual interest rate"
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
+            <div className="flex items-center justify-between gap-3 mb-2"><label htmlFor="emi-rate" className="text-sm font-bold text-slate-800">Annual Interest Rate</label><output htmlFor="emi-rate" className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">{parsedRate.toFixed(1)}% p.a.</output></div>
+            <input id="emi-rate" aria-label="Annual interest rate" type="range" min={6} max={36} step={0.5} value={parsedRate} onChange={(e) => setParsedRate(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
+            <div className="flex justify-between text-[11px] text-slate-500"><span>6%</span><span>36%</span></div>
           </div>
 
           {/* Tenure with Months / Years Toggle */}
           <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label
-                htmlFor="emi-tenure"
-                className="block text-sm font-bold text-slate-800"
-              >
-                Loan Tenure
-              </label>
-              <div
-                role="group"
-                aria-label="Tenure unit"
-                className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setTenureUnit("months")}
-                  className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition-colors ${
-                    tenureUnit === "months"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Months
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTenureUnit("years")}
-                  className={`min-h-[34px] px-3 py-1 rounded-md text-xs font-bold transition-colors ${
-                    tenureUnit === "years"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Years
-                </button>
-              </div>
-            </div>
-            <div className="relative">
-              <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="emi-tenure"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                value={tenureStr}
-                onChange={(e) => setTenureStr(e.target.value)}
-                placeholder={
-                  tenureUnit === "months"
-                    ? "Enter tenure in months"
-                    : "Enter tenure in years"
-                }
-                className="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
+            <div className="flex items-center justify-between gap-3 mb-2"><label htmlFor="emi-tenure" className="text-sm font-bold text-slate-800">Loan Tenure</label><output htmlFor="emi-tenure" className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">{tenureMonths} months</output></div>
+            <input id="emi-tenure" aria-label="Loan tenure in months" type="range" min={3} max={60} step={1} value={tenureMonths} onChange={(e) => setTenureMonths(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
+            <div className="flex justify-between text-[11px] text-slate-500"><span>3 months</span><span>60 months</span></div>
           </div>
         </div>
 
         {/* Output / Empty State */}
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-          {!result ? (
-            <div className="py-8 text-center space-y-2">
-              <p className="text-sm font-bold text-slate-800">
-                {hasAnyInput
-                  ? "Complete all three fields with valid positive numbers"
-                  : "Your EMI breakdown will appear here"}
-              </p>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Enter your loan amount, interest rate, and tenure to see your
-                estimated monthly EMI, total interest, and total repayment.
-              </p>
-            </div>
-          ) : (
+          {result && (
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-4">
                 <div>

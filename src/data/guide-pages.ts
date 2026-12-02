@@ -8,6 +8,13 @@ export interface GuidePageEntry {
   hubTitle: string;
   shortLabel: string;
   shortSub: string;
+  score?: number;
+  city?: string;
+  citySlug?: string;
+  image?: string;
+  isPseo?: boolean;
+  basePath?: string;
+  audience?: string;
 }
 
 export const GUIDE_IMAGES = [
@@ -22,12 +29,36 @@ export const GUIDE_IMAGES = [
 ] as const;
 
 export function guideImageForPath(pagePath: string, offset = 0): string {
+  const pseoSlug = pagePath.replace(/^\//, "");
+  if (pseoSlug.includes("-for-") && pseoSlug.includes("-in-")) {
+    return `/assets/pseo-guides/${pseoSlug}.svg`;
+  }
+  const page = ALL_GUIDE_PAGES.find((entry) => entry.path === pagePath);
+  if (page) return `/images/core-ai/${flattenedSlug(pagePath)}.png`;
   let hash = offset;
   for (let i = 0; i < pagePath.length; i++) {
     hash = (hash * 31 + pagePath.charCodeAt(i)) >>> 0;
   }
   return GUIDE_IMAGES[hash % GUIDE_IMAGES.length];
 }
+
+export const PSEO_CITIES = [
+  ["delhi", "Delhi"], ["mumbai", "Mumbai"], ["bengaluru", "Bengaluru"],
+  ["hyderabad", "Hyderabad"], ["chennai", "Chennai"], ["kolkata", "Kolkata"],
+  ["pune", "Pune"], ["ahmedabad", "Ahmedabad"], ["jaipur", "Jaipur"],
+  ["lucknow", "Lucknow"], ["surat", "Surat"], ["kanpur", "Kanpur"],
+  ["nagpur", "Nagpur"], ["indore", "Indore"], ["bhopal", "Bhopal"],
+  ["patna", "Patna"], ["chandigarh", "Chandigarh"], ["kochi", "Kochi"],
+  ["guwahati", "Guwahati"], ["varanasi", "Varanasi"],
+] as const;
+
+export const PSEO_AUDIENCES = [
+  ["salaried-employees", "Salaried Employees"],
+  ["government-employees", "Government Employees"],
+  ["private-employees", "Private Employees"],
+  ["first-time-borrowers", "First-Time Borrowers"],
+  ["working-women", "Working Women"],
+] as const;
 
 export const GUIDE_HUBS: GuidePageEntry[] = [
   { path: "/loan-by-amount", title: "Personal Loans by Amount", description: "Compare personal loan amounts, repayment planning, eligibility requirements, and safer borrowing steps.", hubPath: "/loan-by-amount", hubTitle: "Personal Loans by Amount", shortLabel: "Personal Loans by Amount", shortSub: "Explore loan amounts & eligibility" },
@@ -213,7 +244,7 @@ const SAFETY_PAGES: GuidePageEntry[] = [
   shortSub,
 }));
 
-export const GUIDE_SUBPAGES: GuidePageEntry[] = [
+export const CORE_GUIDE_SUBPAGES: GuidePageEntry[] = [
   ...AMOUNT_PAGES,
   ...PURPOSE_PAGES,
   ...CIBIL_PAGES,
@@ -224,6 +255,35 @@ export const GUIDE_SUBPAGES: GuidePageEntry[] = [
   ...SAFETY_PAGES,
 ];
 
+function flattenedSlug(path: string): string {
+  return path.replace(/^\//, "").replaceAll("/", "-");
+}
+
+/** Exactly 100 contextual pages per core guide: 20 cities × 5 borrower audiences. */
+export const PSEO_GUIDE_PAGES: GuidePageEntry[] = CORE_GUIDE_SUBPAGES.flatMap((base) =>
+  PSEO_CITIES.flatMap(([citySlug, city]) =>
+    PSEO_AUDIENCES.map(([audienceSlug, audience]) => {
+      const slug = `${flattenedSlug(base.path)}-for-${audienceSlug}-in-${citySlug}`;
+      return {
+        ...base,
+        path: `/${slug}`,
+        title: `${base.title} for ${audience} in ${city}`,
+        description: `${base.description} This local guide is tailored for ${audience.toLowerCase()} in ${city}, with contextual eligibility, documentation, safety, and repayment guidance.`,
+        shortLabel: `${base.shortLabel} — ${city}`,
+        shortSub: `${audience} local guide`,
+        city,
+        citySlug,
+        audience,
+        isPseo: true,
+        basePath: base.path,
+        image: `/assets/pseo-guides/${slug}.svg`,
+      };
+    })
+  )
+);
+
+export const GUIDE_SUBPAGES: GuidePageEntry[] = [...CORE_GUIDE_SUBPAGES, ...PSEO_GUIDE_PAGES];
+
 export const ALL_GUIDE_PAGES: GuidePageEntry[] = [...GUIDE_HUBS, ...GUIDE_SUBPAGES];
 
 export const TOP_LEVEL_GUIDE_SLUGS = [
@@ -231,6 +291,7 @@ export const TOP_LEVEL_GUIDE_SLUGS = [
   ...CIBIL_PAGES.map((p) => p.path.slice(1)),
   ...CALCULATOR_PAGES.map((p) => p.path.slice(1)),
   ...BORROWER_PAGES.map((p) => p.path.slice(1)),
+  ...PSEO_GUIDE_PAGES.map((p) => p.path.slice(1)),
 ];
 
 export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
@@ -239,7 +300,7 @@ export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
 }
 
 export function getRelatedGuides(hubPath: string, currentPath: string): GuidePageEntry[] {
-  return GUIDE_SUBPAGES.filter((p) => p.hubPath === hubPath && p.path !== currentPath);
+  return CORE_GUIDE_SUBPAGES.filter((p) => p.hubPath === hubPath && p.path !== currentPath);
 }
 
 /** Build shared SEO, Open Graph, and Twitter metadata for LoanCentral guide pages. */

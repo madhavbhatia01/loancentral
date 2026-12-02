@@ -18,6 +18,8 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
   const related = getRelatedGuides(page.hubPath, page.path);
   const [limit, setLimit] = useState(5);
   const heroImg = guideImageForPath(page.path);
+  const isScoreCityPage = Boolean(page.score && page.city);
+  const isContextualPage = Boolean(page.isPseo && page.city && page.audience);
   const visibleRelated = related.slice(0, limit);
   const remaining = Math.max(0, related.length - visibleRelated.length);
   const applyUrl = `https://apply.credit91.com?utm_source=loancentral&utm_medium=website&utm_campaign=${encodeURIComponent(
@@ -82,8 +84,25 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
             <h2 className="text-lg sm:text-xl font-black text-slate-900">
-              Key Highlights
+              {isScoreCityPage
+                ? `${page.score} CIBIL Score Loan Options in ${page.city}`
+                : isContextualPage
+                  ? `${page.shortLabel} for ${page.audience}`
+                  : "Short-Term Salaried Loan Overview"}
             </h2>
+            {isScoreCityPage && (
+              <p className="text-sm text-slate-600 leading-relaxed">
+                A {page.score} score does not create automatic approval or rejection. Lenders serving {page.city} also review recent repayment behaviour, stable salary credits, existing obligations, requested amount, and document quality. Compare the APR and total repayment shown in the Key Fact Statement before accepting any offer.
+              </p>
+            )}
+            {isContextualPage && (
+              <p className="text-sm text-slate-600 leading-relaxed">
+                This version is designed for {page.audience?.toLowerCase()} in {page.city}. It keeps the same trusted calculator and safety framework while adding local context for income verification, documentation, affordability, and lender assessment. Final eligibility and pricing always depend on the regulated lender&apos;s policy and your verified profile.
+              </p>
+            )}
+            <p className="text-sm text-slate-600">
+              Designed exclusively for salaried Indian residents seeking transparent short-term credit:
+            </p>
             <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
               <li>For salaried Indian residents with regular bank-credited income</li>
               <li>Collateral-free digital personal loan application</li>
@@ -128,12 +147,19 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
             <div className="divide-y divide-slate-200">
               <details className="py-3">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">
-                  Will checking eligibility affect my CIBIL score?
+                  {isScoreCityPage
+                    ? `Can I get a personal loan in ${page.city} with a ${page.score} CIBIL score?`
+                    : isContextualPage
+                      ? `Is this guide relevant for ${page.audience?.toLowerCase()} in ${page.city}?`
+                      : "Will checking eligibility affect my CIBIL score?"}
                 </summary>
-                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
-                  <li>Initial checks may use soft enquiries depending on lender flow</li>
-                  <li>Review lender credit-check disclosures before proceeding</li>
-                </ul>
+                <p className="text-sm text-slate-600 mt-2">
+                  {isScoreCityPage
+                    ? `Possibly, but approval is never guaranteed. A regulated lender will assess income stability, current obligations, recent repayment history, requested amount, and its own policy alongside your ${page.score} score.`
+                    : isContextualPage
+                      ? `Yes. The page adapts the core topic for ${page.audience?.toLowerCase()} in ${page.city}, but it is educational guidance rather than a promise of approval or a lender offer.`
+                      : "Initial eligibility checks are generally soft checks. A formal lender application may involve a hard enquiry, so review the lender disclosure before proceeding."}
+                </p>
               </details>
               <details className="py-3">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">
