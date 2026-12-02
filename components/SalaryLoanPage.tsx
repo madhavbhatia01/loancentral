@@ -229,7 +229,6 @@ export default function SalaryLoanPage({
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {[
-              { label: "₹25,000 Salary", href: "/personal-loan-for-25k-salary" },
               { label: "₹30,000 Salary", href: "/personal-loan-for-30k-salary" },
               { label: "₹35,000 Salary", href: "/personal-loan-for-35k-salary" },
               { label: "₹40,000 Salary", href: "/personal-loan-for-40k-salary" },

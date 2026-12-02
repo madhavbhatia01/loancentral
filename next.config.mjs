@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  // Keep production artifacts separate from the local dev server's .next files.
-  distDir: process.env.NODE_ENV === 'production' ? '.next-build' : '.next',
+  staticPageGenerationTimeout: 300,
+  experimental: { cpus: 2 },
   trailingSlash: true,
   images: {
     unoptimized: true,

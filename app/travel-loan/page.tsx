@@ -41,7 +41,7 @@ export default function TravelLoanPage() {
         badgeText="Emergency & Planned Travel"
         heroImageSrc="/images/travel-loan-hero.webp"
         heroImageAlt="Salaried professional with verified travel loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

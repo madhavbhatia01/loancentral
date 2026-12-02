@@ -41,7 +41,7 @@ export default function WeddingLoanPage() {
         badgeText="Wedding & Family Celebrations"
         heroImageSrc="/images/wedding-loan-hero.webp"
         heroImageAlt="Happy Indian family with verified digital wedding loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

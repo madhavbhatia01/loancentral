@@ -99,7 +99,7 @@ export default function PersonalLoanHubPage() {
         name: "Who is eligible for a personal loan on LoanCentral?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Indian citizens aged 21 to 58 years with full-time salaried employment and a minimum net monthly salary of ₹25,000 credited directly into their bank account are eligible.",
+          text: "Indian citizens aged 21 to 58 years with full-time salaried employment and a minimum net monthly salary of ₹30,000 credited directly into their bank account are eligible.",
         },
       },
       {
@@ -143,7 +143,7 @@ export default function PersonalLoanHubPage() {
         badgeText="Verified Salaried Personal Loan"
         heroImageSrc="/images/personal-loan-hero.webp"
         heroImageAlt="Confident Indian salaried professional holding smartphone with verified digital personal loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

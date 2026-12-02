@@ -41,7 +41,7 @@ export default function HomeRepairLoanPage() {
         badgeText="Home Maintenance & Renovation"
         heroImageSrc="/images/home-repair-loan-hero.webp"
         heroImageAlt="Salaried professional with disbursed home repair loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

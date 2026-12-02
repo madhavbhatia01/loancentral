@@ -47,7 +47,6 @@ export default function HtmlSitemapPage() {
   ];
 
   const salaryTiers = [
-    { label: "Personal Loan for ₹25,000 Salary", href: "/personal-loan-for-25k-salary/" },
     { label: "Personal Loan for ₹30,000 Salary", href: "/personal-loan-for-30k-salary/" },
     { label: "Personal Loan for ₹35,000 Salary", href: "/personal-loan-for-35k-salary/" },
     { label: "Personal Loan for ₹40,000 Salary", href: "/personal-loan-for-40k-salary/" },

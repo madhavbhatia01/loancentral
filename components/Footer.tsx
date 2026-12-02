@@ -25,7 +25,7 @@ export default function Footer() {
   ];
 
   const helpAndSupport = [
-    { label: "Loan on ₹25K Salary", href: "/personal-loan-for-25k-salary/" },
+    { label: "Loan on ₹30K Salary", href: "/personal-loan-for-30k-salary/" },
     { label: "Loan on ₹50K Salary", href: "/personal-loan-for-50k-salary/" },
     { label: "Eligibility Information", href: "/#eligibility" },
     { label: "Contact Support", href: "/contact/" },

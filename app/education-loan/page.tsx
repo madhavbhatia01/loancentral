@@ -41,7 +41,7 @@ export default function EducationLoanPage() {
         badgeText="Education & Skill Development"
         heroImageSrc="/images/education-loan-hero.webp"
         heroImageAlt="Salaried professional with approved education loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

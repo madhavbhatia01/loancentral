@@ -29,7 +29,7 @@ export const GUIDE_IMAGES = [
 ] as const;
 
 export function guideImageForPath(pagePath: string, offset = 0): string {
-  const page = ALL_GUIDE_PAGES.find((entry) => entry.path === pagePath);
+  const page = GUIDE_PAGE_MAP.get(pagePath);
   if (page) return `/images/core-ai/${flattenedSlug(page.basePath ?? pagePath)}.png`;
   let hash = offset;
   for (let i = 0; i < pagePath.length; i++) {
@@ -67,7 +67,7 @@ export const GUIDE_HUBS: GuidePageEntry[] = [
   { path: "/loan-app-safety", title: "Loan-App Safety Reviews", description: "Learn how to check loan apps, verify regulated lenders, and avoid advance-fee scams.", hubPath: "/loan-app-safety", hubTitle: "Loan-App Safety Reviews", shortLabel: "Loan-App Safety Reviews", shortSub: "RBI checks & scam prevention" },
 ];
 
-const AMOUNT_PAGES: GuidePageEntry[] = [30000, 50000, 75000, 100000, 150000, 200000, 300000, 500000].map((amount) => ({
+const AMOUNT_PAGES: GuidePageEntry[] = [30000, 50000, 60000].map((amount) => ({
   path: `/personal-loan/${amount}`,
   title: `Personal Loan ₹${amount.toLocaleString("en-IN")}`,
   description: `Explore repayment planning, eligibility checks, documents, affordability guidance, and safer borrowing steps for a ₹${amount.toLocaleString("en-IN")} personal loan.`,
@@ -75,6 +75,22 @@ const AMOUNT_PAGES: GuidePageEntry[] = [30000, 50000, 75000, 100000, 150000, 200
   hubTitle: "Personal Loans by Amount",
   shortLabel: `Personal Loan ₹${amount.toLocaleString("en-IN")}`,
   shortSub: `Eligibility & docs for ₹${amount.toLocaleString("en-IN")}`,
+}));
+
+const SALARIED_GUIDE_PAGES: GuidePageEntry[] = [
+  ["salary-loan-on-30000-monthly-income", "Personal Loan on ₹30,000 Monthly Salary", "Eligibility, documents, and repayment planning up to ₹60,000 for ₹30,000+ salaried applicants.", "₹30,000 Salary Loan Guide", "Minimum salary tier overview"],
+  ["salary-loan-on-40000-monthly-income", "Personal Loan on ₹40,000 Monthly Salary", "Eligibility checks, EMI planning, and documentation for ₹40,000 monthly salary earners.", "₹40,000 Salary Loan Guide", "Salaried repayment planning"],
+  ["salary-loan-on-50000-monthly-income", "Personal Loan on ₹50,000 Monthly Salary", "Compare tenure comfort and total cost for salaried applicants earning ₹50,000 per month.", "₹50,000 Salary Loan Guide", "Balanced tenure & affordability"],
+  ["salary-loan-on-60000-monthly-income", "Personal Loan on ₹60,000 Monthly Salary", "Understand lender review, KYC, and safe borrowing up to ₹60,000 on a ₹60,000 salary.", "₹60,000 Salary Loan Guide", "Up to ₹60,000 short-term credit"],
+  ["personal-loan-for-salaried-women", "Personal Loan for Salaried Women", "Transparent personal loan checklist and RBI-safety guide for salaried women applicants.", "Salaried Women Guide", "Women salary & KYC checklist"],
+].map(([slug, title, description, shortLabel, shortSub]) => ({
+  path: `/${slug}`,
+  title,
+  description,
+  hubPath: "/borrower-guides",
+  hubTitle: "Borrower Guides",
+  shortLabel,
+  shortSub,
 }));
 
 const PURPOSE_PAGES: GuidePageEntry[] = [
@@ -249,6 +265,7 @@ export const CORE_GUIDE_SUBPAGES: GuidePageEntry[] = [
   ...GLOSSARY_PAGES,
   ...COMPARE_PAGES,
   ...SAFETY_PAGES,
+  ...SALARIED_GUIDE_PAGES,
 ];
 
 function flattenedSlug(path: string): string {
@@ -281,18 +298,20 @@ export const PSEO_GUIDE_PAGES: GuidePageEntry[] = CORE_GUIDE_SUBPAGES.flatMap((b
 export const GUIDE_SUBPAGES: GuidePageEntry[] = [...CORE_GUIDE_SUBPAGES, ...PSEO_GUIDE_PAGES];
 
 export const ALL_GUIDE_PAGES: GuidePageEntry[] = [...GUIDE_HUBS, ...GUIDE_SUBPAGES];
+const GUIDE_PAGE_MAP = new Map(ALL_GUIDE_PAGES.map((page) => [page.path, page]));
 
 export const TOP_LEVEL_GUIDE_SLUGS = [
   ...GUIDE_HUBS.map((p) => p.path.slice(1)),
   ...CIBIL_PAGES.map((p) => p.path.slice(1)),
   ...CALCULATOR_PAGES.map((p) => p.path.slice(1)),
   ...BORROWER_PAGES.map((p) => p.path.slice(1)),
+  ...SALARIED_GUIDE_PAGES.map((p) => p.path.slice(1)),
   ...PSEO_GUIDE_PAGES.map((p) => p.path.slice(1)),
 ];
 
 export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
   const norm = pagePath.endsWith("/") && pagePath.length > 1 ? pagePath.slice(0, -1) : pagePath;
-  return ALL_GUIDE_PAGES.find((p) => p.path === norm);
+  return GUIDE_PAGE_MAP.get(norm);
 }
 
 export function getRelatedGuides(hubPath: string, currentPath: string): GuidePageEntry[] {
@@ -326,4 +345,4 @@ export function buildGuideMetadata(page: GuidePageEntry): Metadata {
   };
 }
 
-export { AMOUNT_PAGES, PURPOSE_PAGES, CIBIL_PAGES, CALCULATOR_PAGES, BORROWER_PAGES, GLOSSARY_PAGES, COMPARE_PAGES, SAFETY_PAGES };
+export { AMOUNT_PAGES, PURPOSE_PAGES, CIBIL_PAGES, CALCULATOR_PAGES, BORROWER_PAGES, GLOSSARY_PAGES, COMPARE_PAGES, SAFETY_PAGES, SALARIED_GUIDE_PAGES };

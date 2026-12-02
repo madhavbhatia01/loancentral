@@ -41,7 +41,7 @@ export default function MedicalEmergencyLoanPage() {
         badgeText="Healthcare & Medical Support"
         heroImageSrc="/images/medical-loan-hero.webp"
         heroImageAlt="Salaried professional with approved medical emergency loan status"
-        minSalary="₹25,000"
+        minSalary="₹30,000"
       />
     </>
   );

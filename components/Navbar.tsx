@@ -188,13 +188,6 @@ export default function Navbar({ onApplyClick, onMenuToggle }: NavbarProps) {
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs font-bold">
                 <Link
-                  href="/personal-loan-for-25k-salary"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
-                >
-                  ₹25k Salary
-                </Link>
-                <Link
                   href="/personal-loan-for-30k-salary"
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
@@ -207,6 +200,13 @@ export default function Navbar({ onApplyClick, onMenuToggle }: NavbarProps) {
                   className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
                 >
                   ₹35k Salary
+                </Link>
+                <Link
+                  href="/personal-loan-for-40k-salary"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
+                >
+                  ₹40k Salary
                 </Link>
                 <Link
                   href="/personal-loan-for-50k-salary"

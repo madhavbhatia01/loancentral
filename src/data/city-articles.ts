@@ -34,7 +34,7 @@ const WHO_APPLIES_ANGLES = [
   (c: City) =>
     `Young professionals living in rented flats near ${c.localAngles.neighbourhoods} often apply to cover ${c.localAngles.commonNeeds}. Married couples and joint families in ${c.name} also use personal loans to smooth out big seasonal or medical outlays without disturbing long-term deposits.`,
   (c: City) =>
-    `Both private-sector staff and public-sector employees across ${c.name} regularly explore unsecured personal credit. Self-employed professionals with documented bank inflows may also qualify, depending on the lender's internal policy and verification checks.`,
+    `Both private-sector staff and public-sector employees across ${c.name} regularly explore unsecured personal credit. Salaried professionals with documented bank salary credits can apply online, depending on the lender's internal policy and verification checks.`,
   (c: City) =>
     `Applicants in ${c.name} range from early-career earners settling into ${c.localAngles.neighbourhoods} to mid-career parents handling ${c.localAngles.commonNeeds}. Eligibility depends on your lender and profile rather than a single fixed rule.`,
 ];
@@ -111,7 +111,7 @@ export function getCityArticle(city: City, index: number): CityArticle {
         `Salaried staff employed with ${city.localAngles.employers}`,
         `Working professionals living in ${city.localAngles.neighbourhoods}`,
         `Families and couples planning for ${city.localAngles.commonNeeds}`,
-        `Self-employed individuals with verifiable income records, subject to lender policy`,
+        `Government and public-sector salaried staff with verified income records, subject to lender policy`,
       ],
     },
     {
