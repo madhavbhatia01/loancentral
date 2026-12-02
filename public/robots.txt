@@ -28,4 +28,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Cohere-AI
+Allow: /
+
 Sitemap: https://loancentral.in/sitemap.xml
