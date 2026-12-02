@@ -1,0 +1,614 @@
+[
+  {
+    "slug": "loan-by-amount",
+    "title": "Personal Loans by Amount",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-6e3b0e21-dd6d-4cfe-9f96-c3b94716743c.png"
+  },
+  {
+    "slug": "loan-purpose",
+    "title": "Loan Purpose Guides",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-39341642-703d-4c09-a843-18f2d7a295aa.png"
+  },
+  {
+    "slug": "cibil-guides",
+    "title": "CIBIL Score Guides",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-534a9c0a-7069-44c4-bf40-ec972c0cd0ae.png"
+  },
+  {
+    "slug": "calculators",
+    "title": "Financial Calculators",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-a7eb7e99-478e-4417-b66d-e0d6654359f0.png"
+  },
+  {
+    "slug": "borrower-guides",
+    "title": "Borrower Guides",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-83c9914d-924e-40b1-ac8a-771fbb36cf1a.png"
+  },
+  {
+    "slug": "loan-glossary",
+    "title": "Loan Glossary",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-29bf3e84-0c7a-43bc-9cbd-fe2d70b59b79.png"
+  },
+  {
+    "slug": "lender-comparisons",
+    "title": "Lender Comparisons",
+    "hub": "Lender & Rate Comparisons",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-0a249803-229a-4130-9191-a81c86ff9e31.png"
+  },
+  {
+    "slug": "loan-app-safety",
+    "title": "Loan-App Safety Reviews",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-67c6adbd-0003-4307-8669-c0082376fcb7.png"
+  },
+  {
+    "slug": "personal-loan-30000",
+    "title": "Personal Loan ₹30,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-526b0929-f459-4103-b84a-b1ac16645bf1.png"
+  },
+  {
+    "slug": "personal-loan-50000",
+    "title": "Personal Loan ₹50,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-2968255c-300b-4e78-aae7-d3ba8c33cf6a.png"
+  },
+  {
+    "slug": "personal-loan-75000",
+    "title": "Personal Loan ₹75,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-d63721f4-c7ae-42ce-9441-c65bd91e5c1a.png"
+  },
+  {
+    "slug": "personal-loan-100000",
+    "title": "Personal Loan ₹1,00,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-7b92f463-3ff8-422e-8eae-8fbfc3e042c1.png"
+  },
+  {
+    "slug": "personal-loan-150000",
+    "title": "Personal Loan ₹1,50,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-5ea7d325-c683-4417-964f-b52dd26636e5.png"
+  },
+  {
+    "slug": "personal-loan-200000",
+    "title": "Personal Loan ₹2,00,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-16f9c519-9746-484e-9c1f-68e04b8ce7f5.png"
+  },
+  {
+    "slug": "personal-loan-300000",
+    "title": "Personal Loan ₹3,00,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c8bc22c8-f72d-46a9-a63c-8040a474de05.png"
+  },
+  {
+    "slug": "personal-loan-500000",
+    "title": "Personal Loan ₹5,00,000",
+    "hub": "Personal Loans by Amount",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-185208b8-b4fe-48e0-91f2-90586b546cdd.png"
+  },
+  {
+    "slug": "personal-loan-for-medical-emergency",
+    "title": "Medical Emergency Loan",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-51f0ade5-2cad-42da-a486-369adc5ec792.png"
+  },
+  {
+    "slug": "personal-loan-for-wedding",
+    "title": "Wedding Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-719f3ef6-9199-46af-bd6d-58c01d7bde75.png"
+  },
+  {
+    "slug": "personal-loan-for-education",
+    "title": "Education Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-8ec06ac7-ad5d-4816-8b1f-76a5d9b789dc.png"
+  },
+  {
+    "slug": "personal-loan-for-home-renovation",
+    "title": "Home Renovation Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-1635032f-6253-4f5f-ab6c-a95547c39e95.png"
+  },
+  {
+    "slug": "personal-loan-for-travel",
+    "title": "Travel Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-053dfe69-540f-4bda-9388-a8d0ee321037.png"
+  },
+  {
+    "slug": "personal-loan-for-debt-consolidation",
+    "title": "Debt Consolidation Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-64759e01-786d-4628-86ec-24bfb94adb79.png"
+  },
+  {
+    "slug": "personal-loan-for-rent-deposit",
+    "title": "Rent Deposit Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-4817ca3e-e4a5-4833-8316-48ef9f0780bd.png"
+  },
+  {
+    "slug": "personal-loan-for-family-emergency",
+    "title": "Family Emergency Loan Guide",
+    "hub": "Loan Purpose Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-998726b9-6570-4063-8591-6e4a49b06b9f.png"
+  },
+  {
+    "slug": "personal-loan-with-550-cibil-score",
+    "title": "Personal Loan with 550 CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-f8088f9b-e5ce-4eaf-996c-e598b5098692.png"
+  },
+  {
+    "slug": "personal-loan-with-600-cibil-score",
+    "title": "Personal Loan with 600 CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-be8424cd-2fd7-4b85-91f6-e9a513026832.png"
+  },
+  {
+    "slug": "personal-loan-with-650-cibil-score",
+    "title": "Personal Loan with 650 CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-90f94deb-c3c3-495e-9ccf-db37418affc5.png"
+  },
+  {
+    "slug": "personal-loan-with-700-cibil-score",
+    "title": "Personal Loan with 700 CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-8b612a7f-0f94-420b-b359-8c28190b5e54.png"
+  },
+  {
+    "slug": "personal-loan-with-750-cibil-score",
+    "title": "Personal Loan with 750 CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-839cf10d-91e4-4e9e-9778-cf35805af28f.png"
+  },
+  {
+    "slug": "how-to-improve-cibil-score",
+    "title": "How to Improve CIBIL Score",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-a3c7ccf1-af7c-4c3c-9c87-61775e4eef30.png"
+  },
+  {
+    "slug": "does-loan-application-affect-cibil",
+    "title": "Does a Loan Application Affect CIBIL?",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-f03635e8-74da-4f60-9f75-d7dbc71590eb.png"
+  },
+  {
+    "slug": "soft-vs-hard-credit-enquiry",
+    "title": "Soft vs Hard Credit Enquiry",
+    "hub": "CIBIL Score Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-11c7225e-10aa-4800-ba85-64bc9fb8eec9.png"
+  },
+  {
+    "slug": "emi-calculator",
+    "title": "EMI Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-f1a0324f-9bc6-4445-b1aa-35eb00499c07.png"
+  },
+  {
+    "slug": "personal-loan-emi-calculator",
+    "title": "Personal Loan EMI Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-cbcb0d54-84d6-44a5-8b25-1fbc22f2d5d0.png"
+  },
+  {
+    "slug": "loan-affordability-calculator",
+    "title": "Loan Affordability Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-7714f8f3-a22a-46a5-b559-ff7f548e0e7e.png"
+  },
+  {
+    "slug": "salary-to-loan-eligibility-calculator",
+    "title": "Salary to Loan Eligibility Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-38b7f5e1-fb63-49fb-b081-9ab1c76d87a7.png"
+  },
+  {
+    "slug": "prepayment-calculator",
+    "title": "Prepayment Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-136f0ad1-2743-4b88-bb81-f1bbbc963026.png"
+  },
+  {
+    "slug": "interest-cost-calculator",
+    "title": "Interest Cost Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-b5eac25b-10ac-4d96-b843-c4d8d58e8dc4.png"
+  },
+  {
+    "slug": "flat-vs-reducing-rate-calculator",
+    "title": "Flat vs Reducing Rate Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-b7b7ae6b-74eb-4992-9ee5-8c27ab73e689.png"
+  },
+  {
+    "slug": "debt-to-income-calculator",
+    "title": "Debt-to-Income Calculator",
+    "hub": "Financial Calculators",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c5150dc5-8cf2-4945-b4e6-64b1dcf6403f.png"
+  },
+  {
+    "slug": "personal-loan-for-government-employees",
+    "title": "Personal Loan for Government Employees",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c6cd75ba-3037-49f1-a1ec-89089a7899d0.png"
+  },
+  {
+    "slug": "personal-loan-for-private-employees",
+    "title": "Personal Loan for Private Employees",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-43032b1a-8399-404e-8667-cb7798ab39bd.png"
+  },
+  {
+    "slug": "personal-loan-for-teachers",
+    "title": "Personal Loan for Teachers",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-518fea9f-1746-4c5d-9097-f045e61cfe7f.png"
+  },
+  {
+    "slug": "personal-loan-for-doctors",
+    "title": "Personal Loan for Doctors",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-29772b53-be99-4c76-86ca-190b9089ce9c.png"
+  },
+  {
+    "slug": "personal-loan-for-nurses",
+    "title": "Personal Loan for Nurses",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-738385e3-c979-4a1f-8f15-7179ca47655e.png"
+  },
+  {
+    "slug": "personal-loan-for-it-employees",
+    "title": "Personal Loan for IT Employees",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-dab1b284-2029-4b03-9bea-587d7052e79a.png"
+  },
+  {
+    "slug": "personal-loan-for-first-time-borrowers",
+    "title": "Personal Loan for First-Time Borrowers",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-8b3e24b5-7321-4c8a-9bbf-56aba6bb89f7.png"
+  },
+  {
+    "slug": "personal-loan-for-low-credit-score",
+    "title": "Personal Loan for Low Credit Score",
+    "hub": "Borrower Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c6c2ec48-0c1d-42b0-b2bb-b7f047314ac1.png"
+  },
+  {
+    "slug": "glossary-emi",
+    "title": "What is EMI (Equated Monthly Instalment)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-a67553e6-7666-4f21-a3ae-1167fd3ffe4e.png"
+  },
+  {
+    "slug": "glossary-apr",
+    "title": "What is APR (Annual Percentage Rate)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-de832847-6633-43e8-9c58-b316b017cc72.png"
+  },
+  {
+    "slug": "glossary-kyc",
+    "title": "What is Digital KYC for Personal Loans?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-5667dffa-7988-4744-9913-1d92c0f1d0ee.png"
+  },
+  {
+    "slug": "glossary-nbfc",
+    "title": "What is an NBFC (Non-Banking Financial Company)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-ddcaf1b0-ee73-4c47-a508-b5ad051ec120.png"
+  },
+  {
+    "slug": "glossary-cibil-score",
+    "title": "What is a CIBIL Score?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-0f08736f-7a8d-44f1-953a-739a09b16ce2.png"
+  },
+  {
+    "slug": "glossary-processing-fee",
+    "title": "What is a Loan Processing Fee?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-7c170649-7a0c-482c-958b-db83c67d0eb6.png"
+  },
+  {
+    "slug": "glossary-prepayment",
+    "title": "What is Loan Prepayment & Foreclosure?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-d8fb582c-7e30-4c92-8c53-894993b330dd.png"
+  },
+  {
+    "slug": "glossary-loan-tenure",
+    "title": "What is Loan Tenure?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-a439caac-d4ff-46d5-a601-fff482469ed7.png"
+  },
+  {
+    "slug": "glossary-credit-utilization",
+    "title": "What is Credit Utilization Ratio?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-519c9738-6e1c-49dc-b45d-473b1d194df2.png"
+  },
+  {
+    "slug": "glossary-debt-to-income-ratio",
+    "title": "What is Debt-to-Income (DTI) Ratio?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-d67923a0-7d43-4749-a17e-457d7ce75b61.png"
+  },
+  {
+    "slug": "glossary-principal-amount",
+    "title": "What is Principal Amount?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-cae3764e-e89f-4595-9adc-674946597436.png"
+  },
+  {
+    "slug": "glossary-interest-rate",
+    "title": "What is Interest Rate?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-0fe25bbd-7155-4b01-beae-25f82f2ce265.png"
+  },
+  {
+    "slug": "glossary-reducing-balance-rate",
+    "title": "What is Reducing Balance Interest Rate?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-0ca0edfe-bdbf-4bd0-ad8b-b1d472bad58c.png"
+  },
+  {
+    "slug": "glossary-flat-interest-rate",
+    "title": "What is Flat Interest Rate?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-ca35ebfe-99fa-41ec-8aa8-58e2688ec3fa.png"
+  },
+  {
+    "slug": "glossary-foreclosure-charges",
+    "title": "What are Foreclosure Charges?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-2be07ccb-1ded-4fc7-bdf7-75df1ce9cd13.png"
+  },
+  {
+    "slug": "glossary-part-prepayment",
+    "title": "What is Part-Prepayment?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-e140dcff-fa98-4967-b1c7-c3750fb35406.png"
+  },
+  {
+    "slug": "glossary-sanction-letter",
+    "title": "What is a Loan Sanction Letter?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-cceee525-8180-4edf-9c75-112a6bc86c32.png"
+  },
+  {
+    "slug": "glossary-disbursal",
+    "title": "What is Loan Disbursal?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-04658b5c-b993-4a57-a03c-7311cefa8c87.png"
+  },
+  {
+    "slug": "glossary-nach-mandate",
+    "title": "What is e-NACH Mandate?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-d0720afe-d6fa-4240-a55a-44a6e54ea0fa.png"
+  },
+  {
+    "slug": "glossary-e-mandate",
+    "title": "What is e-Mandate?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-4c4e0388-f079-49a3-b042-29e2b9240c0f.png"
+  },
+  {
+    "slug": "glossary-bounce-charges",
+    "title": "What are Bounce Charges?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-235483b9-4fa0-44f4-b367-b6b2479ff69e.png"
+  },
+  {
+    "slug": "glossary-late-payment-fee",
+    "title": "What is a Late Payment Fee?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-47eaa39b-2c21-4141-9e64-5df79b9e98fa.png"
+  },
+  {
+    "slug": "glossary-moratorium",
+    "title": "What is a Loan Moratorium?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-e77c10c8-3d73-41fd-8c5b-8dcdb7e53f1b.png"
+  },
+  {
+    "slug": "glossary-credit-bureau",
+    "title": "What is a Credit Bureau?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-b9e21dce-23ca-4417-87b2-420bbb843701.png"
+  },
+  {
+    "slug": "glossary-hard-enquiry",
+    "title": "What is a Hard Credit Enquiry?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-47f7a9c9-1f20-469e-8a4e-003f7fc49e00.png"
+  },
+  {
+    "slug": "glossary-soft-enquiry",
+    "title": "What is a Soft Credit Enquiry?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c98983c4-35e8-4f89-bbb5-02ff42eddbfa.png"
+  },
+  {
+    "slug": "glossary-credit-history",
+    "title": "What is Credit History?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-7864a482-c5e5-4d7e-ac7c-40335d0ee289.png"
+  },
+  {
+    "slug": "glossary-default",
+    "title": "What is Loan Default?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-240e52df-182f-4013-ae90-28bbf8807aa7.png"
+  },
+  {
+    "slug": "glossary-npa",
+    "title": "What is NPA (Non-Performing Asset)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-40a40062-91d5-4a02-a514-10f7dfe1c4a7.png"
+  },
+  {
+    "slug": "glossary-collateral",
+    "title": "What is Collateral?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-738a3d02-6c48-4b90-9a51-ab3151d1749b.png"
+  },
+  {
+    "slug": "glossary-unsecured-loan",
+    "title": "What is an Unsecured Loan?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-dede24be-dc44-426c-bd3d-afd645afb1d5.png"
+  },
+  {
+    "slug": "glossary-secured-loan",
+    "title": "What is a Secured Loan?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-03fca876-b5f6-4fa3-83ed-214fb55f3608.png"
+  },
+  {
+    "slug": "glossary-guarantor",
+    "title": "What is a Loan Guarantor?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-11fa1442-97c1-441a-9f73-fbb232a4063d.png"
+  },
+  {
+    "slug": "glossary-co-applicant",
+    "title": "What is a Co-Applicant?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-45f3b2f5-1673-4b9e-ba91-a0cf1f6bc1b3.png"
+  },
+  {
+    "slug": "glossary-foir",
+    "title": "What is FOIR (Fixed Obligation to Income Ratio)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-9ae3984d-b089-4311-9b58-878372cba59a.png"
+  },
+  {
+    "slug": "glossary-net-monthly-income",
+    "title": "What is Net Monthly Income?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-b94329d1-e8d0-466e-8e9d-c651e0106052.png"
+  },
+  {
+    "slug": "glossary-salary-slip",
+    "title": "Why Do Lenders Ask for Salary Slips?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-c9bdb5eb-bd1f-4271-9649-bac181379731.png"
+  },
+  {
+    "slug": "glossary-bank-statement",
+    "title": "Why is a Bank Statement Required?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-9b0d9a08-7f4f-4ff2-ac40-3149d94cadb8.png"
+  },
+  {
+    "slug": "glossary-pan-card",
+    "title": "Why is PAN Card Mandatory for Loans?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-7f08d77e-74ff-4153-ba7d-9146c4d032c8.png"
+  },
+  {
+    "slug": "glossary-aadhaar-ekyc",
+    "title": "What is Aadhaar e-KYC?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-9386eeb5-d242-43ce-b03a-0a9d853c64f3.png"
+  },
+  {
+    "slug": "glossary-ckyc",
+    "title": "What is CKYC (Central KYC)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-d8170421-20c7-4f01-8a53-5757e5506c94.png"
+  },
+  {
+    "slug": "glossary-kfs",
+    "title": "What is Key Fact Statement (KFS)?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-40ded497-9dd8-47fd-b19a-fb165d87a17c.png"
+  },
+  {
+    "slug": "glossary-rbi-guidelines",
+    "title": "What are RBI Digital Lending Guidelines?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-34db6d8b-2de4-4a41-92b8-1dd85fcb4cf0.png"
+  },
+  {
+    "slug": "glossary-grievance-redressal",
+    "title": "What is Grievance Redressal?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-2a4bdb6c-c6eb-4623-8e81-ad3429bdcd79.png"
+  },
+  {
+    "slug": "glossary-ombudsman",
+    "title": "What is the RBI Integrated Ombudsman?",
+    "hub": "Financial Glossary Guides",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-671eb14b-b844-4d19-a437-adb2ab655100.png"
+  },
+  {
+    "slug": "compare-personal-loan-interest-rates",
+    "title": "Compare Personal Loan Interest Rates",
+    "hub": "Lender & Rate Comparisons",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-26e1b113-c60a-4b19-a69c-8445666213dc.png"
+  },
+  {
+    "slug": "compare-bank-vs-nbfc-personal-loan",
+    "title": "Bank vs NBFC Personal Loan Comparison",
+    "hub": "Lender & Rate Comparisons",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-1132df19-a3e1-4fa5-8551-11725c6ebfa1.png"
+  },
+  {
+    "slug": "compare-flat-vs-reducing-interest",
+    "title": "Flat vs Reducing Interest Rate Comparison",
+    "hub": "Lender & Rate Comparisons",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-208e81df-8aeb-4130-8f1b-82ec7e664103.png"
+  },
+  {
+    "slug": "compare-short-vs-long-loan-tenure",
+    "title": "Short vs Long Loan Tenure Comparison",
+    "hub": "Lender & Rate Comparisons",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-1fc74bfb-4bd9-4687-bde4-420140674dbc.png"
+  },
+  {
+    "slug": "loan-app-safety-how-to-check-rbi-registration",
+    "title": "How to Check RBI Registration of a Loan App",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-f2e3ecd8-9bd9-432b-9fc4-7020f9575c30.png"
+  },
+  {
+    "slug": "loan-app-safety-fake-loan-app-warning-signs",
+    "title": "Fake Loan App Warning Signs",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-6199087b-a61c-4e75-bf16-1327ba85f6ee.png"
+  },
+  {
+    "slug": "loan-app-safety-advance-fee-scam",
+    "title": "Advance-Fee Loan Scam Warning",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-34dfd73f-f76e-4b7a-868a-3a21c54d87b2.png"
+  },
+  {
+    "slug": "loan-app-safety-data-privacy-checklist",
+    "title": "Loan App Data Privacy Checklist",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-1d76fbea-1158-47ea-ae36-31e7d8ffd2fc.png"
+  },
+  {
+    "slug": "loan-app-safety-report-a-loan-app",
+    "title": "How to Report an Unsafe Loan App",
+    "hub": "Loan-App Safety Reviews",
+    "source": "C:\\Users\\Deepanshu Thakur\\.codex\\generated_images\\01a231cb-e8ca-7660-85a5-e8d336b012b1\\exec-420e51ea-4155-4609-aa77-99740ea25012.png"
+  }
+]
