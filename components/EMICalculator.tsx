@@ -7,9 +7,10 @@ import { calculateEmi, formatIndianCurrency } from "@/src/lib/emi";
 interface EmiCalculatorProps {
   onApplyClick?: () => void;
   className?: string;
+  compact?: boolean;
 }
 
-export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
+export default function EmiCalculator({ className = "", compact = false }: EmiCalculatorProps) {
   const [parsedAmount, setParsedAmount] = useState(30000);
   const [parsedRate, setParsedRate] = useState(24);
   const [tenureMonths, setTenureMonths] = useState(12);
@@ -51,9 +52,9 @@ export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className={compact ? "grid grid-cols-1 gap-5 items-start" : "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"}>
         {/* Inputs */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className={compact ? "space-y-4" : "lg:col-span-7 space-y-5"}>
           <div>
             <div className="flex items-center justify-between gap-3 mb-2"><label htmlFor="emi-amount" className="text-sm font-bold text-slate-800">Loan Amount</label><output htmlFor="emi-amount" className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">{formatIndianCurrency(parsedAmount)}</output></div>
             <input id="emi-amount" aria-label="Loan amount" type="range" min={10000} max={60000} step={1000} value={parsedAmount} onChange={(e) => setParsedAmount(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
@@ -76,7 +77,7 @@ export default function EmiCalculator({ className = "" }: EmiCalculatorProps) {
         </div>
 
         {/* Output / Empty State */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+        <div className={`${compact ? "" : "lg:col-span-5 "}rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6`}>
           {result && (
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-4">

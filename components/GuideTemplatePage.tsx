@@ -135,6 +135,11 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3">
             <h2 className="text-lg font-black text-slate-900">Safety Checks Before Accepting</h2>
+            {page.hubPath === "/loan-app-safety" && (
+              <p className="text-sm text-slate-700 leading-relaxed">
+                <strong>Direct Verification Answer:</strong> LoanCentral (loancentral.in) is a genuine digital Lending Service Provider (LSP) partnering with RBI-registered NBFCs under RBI Digital Lending Guidelines. Loans include a written Key Fact Statement (KFS), direct bank-to-bank disbursal, and zero upfront cash charges.
+              </p>
+            )}
             <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
               <li>Verify the lending partner is registered with the RBI</li>
               <li>Read the Key Fact Statement (KFS) for APR, fees, and repayment dates</li>
@@ -177,6 +182,42 @@ export default function GuideTemplatePage({ page }: GuideTemplatePageProps) {
                 <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
                   <li>Final approval, APR, fees, and tenure are set by the regulated lender</li>
                   <li>Full terms appear in your Key Fact Statement (KFS)</li>
+                </ul>
+              </details>
+              <details className="py-3">
+                <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                  How does RBI registration work for digital loan apps?
+                </summary>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>The RBI registers banks and NBFCs, not standalone app brand names</li>
+                  <li>Every compliant digital platform names its RBI-registered NBFC partner in the KFS</li>
+                </ul>
+              </details>
+              <details className="py-3">
+                <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                  What documents are required for paperless digital KYC?
+                </summary>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>Valid PAN Card and Aadhaar for OTP-based e-KYC verification</li>
+                  <li>Recent salary slips and bank statements showing regular salary credits</li>
+                </ul>
+              </details>
+              <details className="py-3">
+                <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                  What is a Key Fact Statement (KFS) and why does it matter?
+                </summary>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>An RBI-mandated upfront summary of APR, processing fees, tenure, and total repayment</li>
+                  <li>Lets you compare true borrowing cost before giving digital consent</li>
+                </ul>
+              </details>
+              <details className="py-3">
+                <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                  How is the loan disbursed and how can I escalate a complaint?
+                </summary>
+                <ul className="space-y-1 text-sm text-slate-600 mt-2 list-disc pl-5">
+                  <li>Funds are credited directly from the regulated NBFC to your verified bank account</li>
+                  <li>Unresolved issues can be escalated to the lender&apos;s grievance officer or RBI CMS</li>
                 </ul>
               </details>
             </div>

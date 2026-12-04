@@ -49,13 +49,12 @@ export default function Navbar({ onApplyClick, onMenuToggle }: NavbarProps) {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { label: "Personal Loan", href: "/personal-loan" },
-    { label: "Women's Loan", href: "/personal-loan-for-women" },
-    { label: "EMI Calculator", href: "/personal-loan#calculator" },
-    { label: "₹30k Salary", href: "/personal-loan-for-30k-salary" },
-    { label: "₹35k Salary", href: "/personal-loan-for-35k-salary" },
-    { label: "Eligibility", href: "/#eligibility" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "Personal Loan", href: "/personal-loan/" },
+    { label: "Women's Loan", href: "/personal-loan-for-women/" },
+    { label: "EMI Calculator", href: "/emi-calculator/" },
+    { label: "Eligibility", href: "/personal-loan-for-30k-salary/" },
+    { label: "Blog", href: "/blog/" },
+    { label: "FAQ", href: "/about/" },
   ];
 
   return (
@@ -65,7 +64,7 @@ export default function Navbar({ onApplyClick, onMenuToggle }: NavbarProps) {
         style={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0" }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 flex items-center justify-between gap-3">
-          
+
           {/* Brand Logo - Kept on left, prominent, large, and bold */}
           <div className="flex-shrink-0 flex items-center">
             <Link

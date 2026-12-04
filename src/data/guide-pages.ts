@@ -30,7 +30,7 @@ export const GUIDE_IMAGES = [
 
 export function guideImageForPath(pagePath: string, offset = 0): string {
   const page = GUIDE_PAGE_MAP.get(pagePath);
-  if (page) return `/images/core-ai/${flattenedSlug(page.basePath ?? pagePath)}.png`;
+  if (page) return page.image ?? `/images/core-ai/${flattenedSlug(page.basePath ?? pagePath)}.png`;
   let hash = offset;
   for (let i = 0; i < pagePath.length; i++) {
     hash = (hash * 31 + pagePath.charCodeAt(i)) >>> 0;
@@ -295,18 +295,379 @@ export const PSEO_GUIDE_PAGES: GuidePageEntry[] = CORE_GUIDE_SUBPAGES.flatMap((b
   )
 );
 
-export const GUIDE_SUBPAGES: GuidePageEntry[] = [...CORE_GUIDE_SUBPAGES, ...PSEO_GUIDE_PAGES];
+/** Granular CIBIL score (550–900) + low-CIBIL city, salary, purpose, and salaried pSEO pages. */
+const EXISTING_CIBIL_SCORES = new Set([550, 600, 650, 700, 750]);
+const ALL_CIBIL_SCORES = Array.from({ length: 36 }, (_, i) => 550 + i * 10);
+const EXTRA_CIBIL_SCORES = ALL_CIBIL_SCORES.filter((s) => !EXISTING_CIBIL_SCORES.has(s));
+const LOW_CIBIL_SALARIES = [30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 100000, 150000] as const;
+const LOW_CIBIL_PURPOSES = [
+  ["medical-emergency", "Medical Emergency"],
+  ["wedding", "Wedding"],
+  ["education", "Education"],
+  ["home-renovation", "Home Renovation"],
+  ["travel", "Travel"],
+  ["debt-consolidation", "Debt Consolidation"],
+  ["rent-deposit", "Rent Deposit"],
+  ["family-emergency", "Family Emergency"],
+] as const;
+const LOW_CIBIL_INTENTS = [
+  ["instant-loan", "Instant Loan"],
+  ["instant-personal-loan", "Instant Personal Loan"],
+  ["urgent-loan", "Urgent Loan"],
+  ["emergency-loan", "Emergency Loan"],
+  ["salary-loan", "Salary Loan"],
+] as const;
 
-export const ALL_GUIDE_PAGES: GuidePageEntry[] = [...GUIDE_HUBS, ...GUIDE_SUBPAGES];
+function cibilBaseImage(score?: number): string {
+  if (!score) return "/images/core-ai/personal-loan-for-low-credit-score.png";
+  if (score <= 580) return "/images/core-ai/personal-loan-with-550-cibil-score.png";
+  if (score <= 620) return "/images/core-ai/personal-loan-with-600-cibil-score.png";
+  if (score <= 680) return "/images/core-ai/personal-loan-with-650-cibil-score.png";
+  if (score <= 730) return "/images/core-ai/personal-loan-with-700-cibil-score.png";
+  return "/images/core-ai/personal-loan-with-750-cibil-score.png";
+}
+
+export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
+  ...EXTRA_CIBIL_SCORES.map((score) => ({
+    path: `/personal-loan-with-${score}-cibil-score`,
+    title: `Personal Loan with ${score} CIBIL Score`,
+    description: `Eligibility checks, documents, affordability, and safer borrowing steps up to ₹60,000 for salaried applicants with a ${score} CIBIL score.`,
+    hubPath: "/cibil-guides",
+    hubTitle: "CIBIL Score Guides",
+    shortLabel: `${score} CIBIL Score Guide`,
+    shortSub: `Salaried eligibility for ${score} score`,
+    score,
+    image: cibilBaseImage(score),
+  })),
+  {
+    path: "/personal-loan-for-salaried-with-low-cibil-score",
+    title: "Personal Loan for Salaried Persons with Low CIBIL Score",
+    description: "Practical eligibility, salary-slip verification, and RBI-safe borrowing steps up to ₹60,000 for salaried applicants with a low CIBIL score.",
+    hubPath: "/cibil-guides",
+    hubTitle: "CIBIL Score Guides",
+    shortLabel: "Salaried Low CIBIL Guide",
+    shortSub: "Salaried low-score checklist",
+    image: cibilBaseImage(),
+  },
+  ...PSEO_CITIES.flatMap(([citySlug, city]) => [
+    {
+      path: `/personal-loan-in-${citySlug}-for-low-cibil-score`,
+      title: `Personal Loan in ${city} for Low CIBIL Score`,
+      description: `Explore low-CIBIL personal loan options up to ₹60,000 for salaried residents in ${city}, with KYC and lender safety checks.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `Low CIBIL Loan in ${city}`,
+      shortSub: `Salaried low-score guide in ${city}`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Salaried Employees",
+      image: cibilBaseImage(),
+    },
+    {
+      path: `/personal-loan-for-salaried-with-low-cibil-score-in-${citySlug}`,
+      title: `Personal Loan for Salaried with Low CIBIL Score in ${city}`,
+      description: `Salaried personal loan guide up to ₹60,000 in ${city} for applicants with a low CIBIL score, covering salary credits and KFS checks.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `Salaried Low CIBIL — ${city}`,
+      shortSub: `Salaried local guide in ${city}`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Salaried Employees",
+      image: cibilBaseImage(),
+    },
+    {
+      path: `/personal-loan-for-women-with-low-cibil-score-in-${citySlug}`,
+      title: `Personal Loan for Women with Low CIBIL Score in ${city}`,
+      description: `Salaried women personal loan guide up to ₹60,000 in ${city} for applicants with a low CIBIL score.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `Women Low CIBIL — ${city}`,
+      shortSub: `Working women guide in ${city}`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Working Women",
+      image: cibilBaseImage(),
+    },
+    ...ALL_CIBIL_SCORES.flatMap((score) => [
+      {
+        path: `/personal-loan-with-${score}-cibil-score-in-${citySlug}`,
+        title: `Personal Loan with ${score} CIBIL Score in ${city}`,
+        description: `Review eligibility, documents, and repayment planning up to ₹60,000 for a ${score} CIBIL score in ${city}.`,
+        hubPath: "/cibil-guides",
+        hubTitle: "CIBIL Score Guides",
+        shortLabel: `${score} CIBIL in ${city}`,
+        shortSub: `${city} CIBIL ${score} guide`,
+        score,
+        city,
+        citySlug,
+        isPseo: true,
+        audience: "Salaried Employees",
+        image: cibilBaseImage(score),
+      },
+      {
+        path: `/personal-loan-for-salaried-with-${score}-cibil-score-in-${citySlug}`,
+        title: `Personal Loan for Salaried with ${score} CIBIL Score in ${city}`,
+        description: `Salaried personal loan guide up to ₹60,000 in ${city} for applicants with a ${score} CIBIL score.`,
+        hubPath: "/cibil-guides",
+        hubTitle: "CIBIL Score Guides",
+        shortLabel: `Salaried ${score} CIBIL — ${city}`,
+        shortSub: `Salaried ${score} score in ${city}`,
+        score,
+        city,
+        citySlug,
+        isPseo: true,
+        audience: "Salaried Employees",
+        image: cibilBaseImage(score),
+      },
+    ]),
+    ...LOW_CIBIL_SALARIES.map((salary) => ({
+      path: `/personal-loan-in-${citySlug}-on-${salary}-salary-for-low-cibil-score`,
+      title: `Personal Loan in ${city} on ₹${salary.toLocaleString("en-IN")} Salary for Low CIBIL Score`,
+      description: `Explore personal loan options up to ₹60,000 in ${city} on a ₹${salary.toLocaleString("en-IN")} monthly salary with a low CIBIL score.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `₹${salary.toLocaleString("en-IN")} Low CIBIL — ${city}`,
+      shortSub: `Salaried ${city} low-CIBIL guide`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Salaried Employees",
+      image: cibilBaseImage(),
+    })),
+    ...LOW_CIBIL_PURPOSES.map(([purposeSlug, purposeLabel]) => ({
+      path: `/personal-loan-for-${purposeSlug}-with-low-cibil-score-in-${citySlug}`,
+      title: `${purposeLabel} Loan with Low CIBIL Score in ${city}`,
+      description: `Plan a ${purposeLabel.toLowerCase()} personal loan up to ₹60,000 in ${city} with a low CIBIL score.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `${purposeLabel} Low CIBIL — ${city}`,
+      shortSub: `${purposeLabel} guide in ${city}`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Salaried Employees",
+      image: cibilBaseImage(),
+    })),
+    ...LOW_CIBIL_INTENTS.map(([intentSlug, intentLabel]) => ({
+      path: `/${intentSlug}-in-${citySlug}-with-low-cibil-score`,
+      title: `${intentLabel} in ${city} with Low CIBIL Score`,
+      description: `Check eligibility and RBI-safe steps for an ${intentLabel.toLowerCase()} up to ₹60,000 in ${city} with a low CIBIL score.`,
+      hubPath: "/cibil-guides",
+      hubTitle: "CIBIL Score Guides",
+      shortLabel: `${intentLabel} Low CIBIL — ${city}`,
+      shortSub: `${city} low-CIBIL guide`,
+      city,
+      citySlug,
+      isPseo: true,
+      audience: "Salaried Employees",
+      image: cibilBaseImage(),
+    })),
+  ]),
+];
+
+const TRUST_IMAGE = "/images/core-ai/loan-app-safety-how-to-check-rbi-registration.png";
+
+export const TRUST_PSEO_PAGES: GuidePageEntry[] = [
+  ["/is-loancentral-genuine", "Is LoanCentral Genuine? RBI NBFC Verification & Review", "Check whether LoanCentral (loancentral.in) is a genuine digital Lending Service Provider (LSP) partnering with RBI-registered NBFCs and zero advance fees.", "Is LoanCentral Genuine?", "RBI NBFC partner & safety check"],
+  ["/is-loancentral-real", "Is LoanCentral Real or Fake? Official Legitimacy Check", "Verify if LoanCentral is real, how consent-first OTP checks work, and how RBI-regulated NBFC disbursal protects salaried borrowers.", "Is LoanCentral Real?", "Official platform verification"],
+  ["/is-loancentral-real-or-fake", "Is LoanCentral Real or Fake? Facts, NBFC Partner & Safety", "Compare official RBI Digital Lending rules, Key Fact Statement (KFS) disclosures, and fake-app red flags before applying via LoanCentral.", "LoanCentral Real or Fake?", "Facts, NBFC & KFS checklist"],
+  ["/is-loancentral-legit", "Is LoanCentral Legit? Digital Lending LSP & KFS Guide", "Learn why LoanCentral is a compliant digital Lending Service Provider connecting salaried applicants to regulated NBFC lenders.", "Is LoanCentral Legit?", "Compliant LSP & KFS guide"],
+  ["/is-loancentral-safe", "Is LoanCentral Safe? Privacy, KYC & Zero Advance Fee Policy", "Review LoanCentral data privacy rules, zero contact/gallery harvesting policy, KFS transparency, and direct bank disbursal.", "Is LoanCentral Safe?", "Privacy, KYC & zero advance fee"],
+  ["/is-loancentral-rbi-approved", "Is LoanCentral RBI Approved? How Regulated NBFC Lending Works", "Understand how RBI registers NBFC lending partners under LoanCentral's LSP architecture and how to verify the lender in your KFS.", "Is LoanCentral RBI Approved?", "How RBI NBFC lending works"],
+  ["/is-loancentral-rbi-registered", "Is LoanCentral Registered with RBI? Official LSP Role", "Understand the regulatory difference between RBI-registered NBFCs and digital Lending Service Providers like LoanCentral.", "LoanCentral RBI Status", "NBFC vs LSP architecture"],
+  ["/is-loancentral-trustworthy", "Is LoanCentral Trustworthy for Salaried Personal Loans?", "Evaluate LoanCentral transparency: OTP-based soft eligibility checks, full APR disclosure, and grievance redressal.", "Is LoanCentral Trustworthy?", "Transparency & borrower rights"],
+  ["/loancentral-nbfc-partner", "LoanCentral NBFC Partner Details & RBI Directory Check", "Learn how to confirm the exact RBI-registered NBFC name on your sanction letter and Key Fact Statement before accepting.", "LoanCentral NBFC Partner", "Verify regulated lender details"],
+  ["/loancentral-reviews-and-safety", "LoanCentral Reviews, Safety Checklist & Borrower Rights", "Practical borrower review checklist covering LoanCentral KYC, repayment schedules, and advance-fee scam prevention.", "LoanCentral Reviews & Safety", "Borrower verification checklist"],
+  ["/loancentral-customer-care-and-grievance", "LoanCentral Grievance Redressal, Support & RBI Ombudsman", "How to contact support, locate your regulated lender's nodal officer, and escalate unresolved complaints to RBI CMS.", "LoanCentral Grievance Support", "Support & RBI CMS escalation"],
+  ["/does-loancentral-charge-upfront-fee", "Does LoanCentral Charge Any Upfront Fee? Zero-Deposit Rule", "LoanCentral maintains a strict ₹0 upfront cash deposit policy. Never pay anyone promising pre-disbursal loan release.", "Does LoanCentral Charge Upfront?", "Zero advance deposit policy"],
+  ["/is-credit91-genuine", "Is Credit91 Genuine? RBI NBFC Verification & Review", "Check whether Credit91 is genuine: operates with RBI-registered NBFC lending partners, paperless KYC, KFS disclosures, and zero advance fees.", "Is Credit91 Genuine?", "RBI NBFC partner & safety check"],
+  ["/is-credit91-real", "Is Credit91 Real or Fake? Official Legitimacy Check", "Verify if Credit91 is real, how its regulated NBFC lending flow works, and what KFS details to review before accepting.", "Is Credit91 Real?", "Official platform verification"],
+  ["/is-credit91-real-or-fake", "Is Credit91 Real or Fake? Facts, NBFC Partner & Safety", "Review Credit91 RBI Digital Lending compliance checks, transparent APR disclosures, and direct bank disbursal process.", "Credit91 Real or Fake?", "Facts, NBFC & KFS checklist"],
+  ["/is-credit91-legit", "Is Credit91 Legit? Digital Lending LSP & KFS Guide", "Learn how Credit91 connects salaried borrowers to RBI-registered NBFC partners with zero hidden charges or advance deposits.", "Is Credit91 Legit?", "Compliant LSP & KFS guide"],
+  ["/is-credit91-rbi-approved", "Is Credit91 RBI Approved? Regulated NBFC Partner Guide", "Understand how Credit91 loans are funded by RBI-registered NBFCs and verified through the official Key Fact Statement.", "Is Credit91 RBI Approved?", "How RBI NBFC lending works"],
+].map(([path, title, description, shortLabel, shortSub]) => ({
+  path,
+  title,
+  description,
+  hubPath: "/loan-app-safety",
+  hubTitle: "Loan-App Safety Reviews",
+  shortLabel,
+  shortSub,
+  image: TRUST_IMAGE,
+}));
+
+export const TRUST_CITY_PSEO_PAGES: GuidePageEntry[] = PSEO_CITIES.flatMap(([citySlug, city]) => [
+  {
+    path: `/is-loancentral-genuine-in-${citySlug}`,
+    title: `Is LoanCentral Genuine in ${city}? RBI Verification & Safety Guide`,
+    description: `Check whether LoanCentral is genuine for salaried borrowers in ${city}, how RBI-registered NBFC disbursal works, and how to verify KFS terms.`,
+    hubPath: "/loan-app-safety",
+    hubTitle: "Loan-App Safety Reviews",
+    shortLabel: `Is LoanCentral Genuine — ${city}`,
+    shortSub: `${city} RBI safety check`,
+    city,
+    citySlug,
+    isPseo: true,
+    audience: "Salaried Employees",
+    image: TRUST_IMAGE,
+  },
+  {
+    path: `/is-loancentral-real-in-${citySlug}`,
+    title: `Is LoanCentral Real or Fake in ${city}? Legitimacy & Lender Check`,
+    description: `Verify LoanCentral legitimacy in ${city} before applying: paperless e-KYC, regulated NBFC partner disclosure, and ₹0 advance-fee rule.`,
+    hubPath: "/loan-app-safety",
+    hubTitle: "Loan-App Safety Reviews",
+    shortLabel: `Is LoanCentral Real — ${city}`,
+    shortSub: `${city} lender verification`,
+    city,
+    citySlug,
+    isPseo: true,
+    audience: "Salaried Employees",
+    image: TRUST_IMAGE,
+  },
+  {
+    path: `/is-loancentral-rbi-approved-in-${citySlug}`,
+    title: `Is LoanCentral RBI Approved in ${city}? Regulated NBFC Guide`,
+    description: `Learn how LoanCentral operates with RBI-registered NBFC lenders for salaried employees in ${city} with direct bank credit.`,
+    hubPath: "/loan-app-safety",
+    hubTitle: "Loan-App Safety Reviews",
+    shortLabel: `LoanCentral RBI Status — ${city}`,
+    shortSub: `${city} regulated NBFC guide`,
+    city,
+    citySlug,
+    isPseo: true,
+    audience: "Salaried Employees",
+    image: TRUST_IMAGE,
+  },
+]);
+
+const TRENDING_GUIDE_IMAGE = "/images/core-ai/personal-loan-for-private-employees.png";
+
+export const TRENDING_FINTECH_PSEO_PAGES: GuidePageEntry[] = [
+  ["/rbi-approved-loan-app", "RBI Approved Loan Apps in India: How to Verify Digital Lenders", "Compare how RBI-registered NBFC lending apps verify KYC digitally, share transparent KFS disclosures, and avoid advance-fee scams.", "RBI Approved Loan Apps", "Verify regulated NBFC apps", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
+  ["/safe-personal-loan-apps-india", "Safe Personal Loan Apps in India: Privacy & Zero Advance Fee Check", "Checklist for choosing safe RBI-compliant personal loan apps in India without contact harvesting or upfront deposit traps.", "Safe Personal Loan Apps", "Privacy & zero upfront fee", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
+  ["/key-fact-statement-kfs-loan-guide", "Key Fact Statement (KFS) in Loan Apps: Check APR & Fees Upfront", "Learn how to inspect RBI-mandated Key Fact Statements for exact APR, processing fee, tenure, and total repayment before e-signing.", "Key Fact Statement Guide", "Check APR & fees upfront", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
+  ["/instant-loan-online", "Instant Loan Online in India: Fast Paperless Approval Guide", "Understand how instant digital personal loans up to ₹60,000 work for salaried individuals using Aadhaar e-KYC and PAN verification.", "Instant Loan Online", "Fast paperless salaried guide", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/small-ticket-personal-loan", "Small Ticket Personal Loan (Up to ₹60,000) for Salaried Employees", "Compare short-term small-ticket personal loans up to ₹60,000 designed for unexpected month-end expenses and medical needs.", "Small Ticket Loan", "Up to ₹60,000 salaried guide", "/loan-by-amount", "Personal Loans by Amount", TRENDING_GUIDE_IMAGE],
+  ["/emergency-cash-loan-india", "Emergency Cash Loan in India: Safe Same-Day Disbursal Checklist", "Steps to get an emergency personal loan quickly with direct bank disbursal while avoiding predatory instant-cash apps.", "Emergency Cash Loan", "Safe urgent funding checklist", "/loan-purpose", "Loan Purpose Guides", TRENDING_GUIDE_IMAGE],
+  ["/quick-disbursal-personal-loan", "Quick Disbursal Personal Loan via Direct Bank Transfer", "See what speeds up digital loan verification—clean salary-credit bank statements, verified PAN-Aadhaar, and clear e-NACH setup.", "Quick Disbursal Loan", "Direct bank transfer checklist", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/aadhaar-pan-personal-loan", "Personal Loan Using PAN & Aadhaar e-KYC: Process & Rules", "Learn how paperless Aadhaar OTP e-KYC and PAN verification streamline salaried loan applications without physical visits.", "Aadhaar & PAN Loan Guide", "Paperless e-KYC process", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/account-aggregator-instant-loan", "Paperless Personal Loan via Account Aggregator & Bank Statement", "How RBI-licensed Account Aggregator consent lets salaried applicants share encrypted bank statements securely in seconds.", "Account Aggregator Loan", "Consent-based bank verification", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/salary-advance-loan-india", "Salary Advance Personal Loan for Corporate & Salaried Staff", "Bridge month-end cash flow gaps safely with regulated short-term salary advance personal loans up to ₹60,000.", "Salary Advance Loan", "Month-end cash gap planning", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/pre-approved-personal-loan-check", "Pre-Approved Personal Loan Offers: Soft Enquiry vs Hard CIBIL Check", "Understand how indicative soft checks differ from formal hard credit bureau enquiries before accepting any pre-approved offer.", "Pre-Approved Loan Guide", "Soft vs hard bureau checks", "/cibil-guides", "CIBIL Score Guides", TRENDING_GUIDE_IMAGE],
+  ["/personal-loan-without-physical-paperwork", "100% Paperless Digital Personal Loan Without Physical Documents", "How digital KYC, CKYC, and net-banking salary verification eliminate physical branch visits for salaried borrowers.", "100% Paperless Loan", "Zero physical branch paperwork", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/personal-loan-apply-online-india", "Personal Loan Apply Online in India: Step-by-Step Digital Guide", "Complete application walkthrough covering eligibility checks, KFS review, e-NACH mandate setup, and bank disbursal.", "Apply Personal Loan Online", "Step-by-step digital flow", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/short-term-salaried-loan-india", "Short-Term Personal Loan for Salaried Professionals in India", "Evaluate short-tenure salaried loans responsibly—balancing EMI affordability, APR transparency, and timely repayment.", "Short-Term Salaried Loan", "Transparent tenure & APR", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/instant-loan-for-salaried-employees", "Instant Loan for Salaried Employees: Eligibility & Bank Credit Rules", "Check income stability, salary-account verification, and digital KYC requirements for salaried personal credit.", "Loan for Salaried Staff", "Income & digital KYC guide", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+].map(([path, title, description, shortLabel, shortSub, hubPath, hubTitle, image]) => ({
+  path,
+  title,
+  description,
+  hubPath,
+  hubTitle,
+  shortLabel,
+  shortSub,
+  image,
+}));
+
+const TRENDING_CITY_INTENTS = [
+  ["instant-loan-online", "Instant Loan Online", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["rbi-approved-loan-app", "RBI Approved Loan App", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
+  ["small-ticket-personal-loan", "Small Ticket Personal Loan", "/loan-by-amount", "Personal Loans by Amount", TRENDING_GUIDE_IMAGE],
+  ["emergency-cash-loan", "Emergency Cash Loan", "/loan-purpose", "Loan Purpose Guides", TRENDING_GUIDE_IMAGE],
+  ["salary-advance-loan", "Salary Advance Loan", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+] as const;
+
+export const TRENDING_CITY_PSEO_PAGES: GuidePageEntry[] = PSEO_CITIES.flatMap(([citySlug, city]) =>
+  TRENDING_CITY_INTENTS.map(([slug, label, hubPath, hubTitle, image]) => ({
+    path: `/${slug}-in-${citySlug}`,
+    title: `${label} in ${city} — Digital KYC & KFS Guide`,
+    description: `Check eligibility, digital e-KYC, KFS transparency, and regulated NBFC safety checks for ${label.toLowerCase()} in ${city}.`,
+    hubPath,
+    hubTitle,
+    shortLabel: `${label} — ${city}`,
+    shortSub: `${city} digital guide`,
+    city,
+    citySlug,
+    isPseo: true,
+    audience: "Salaried Employees",
+    image,
+  }))
+);
+
+const CREDIT_SCORE_HUB: GuidePageEntry = {
+  path: "/credit-score-guides",
+  title: "Credit Score Guides",
+  description: "Understand credit scores, personal loan eligibility, soft vs hard credit checks, and ways to build a stronger credit profile.",
+  hubPath: "/credit-score-guides",
+  hubTitle: "Credit Score Guides",
+  shortLabel: "Credit Score Guides",
+  shortSub: "Credit score & eligibility insights",
+  image: "/images/core-ai/cibil-guides.png",
+};
+
+function toCreditScoreVariant(page: GuidePageEntry): GuidePageEntry | null {
+  const newPath = page.path.replace(/cibil(?:-score)?/gi, "credit-score");
+  if (newPath === page.path) return null;
+  const swapText = (s: string) => s.replace(/CIBIL\s*Score|CIBIL/g, "Credit Score");
+  const baseSlug = flattenedSlug(page.basePath ?? page.path);
+  return {
+    ...page,
+    path: newPath,
+    title: swapText(page.title),
+    description: swapText(page.description),
+    shortLabel: swapText(page.shortLabel),
+    shortSub: swapText(page.shortSub),
+    hubPath: page.hubPath === "/cibil-guides" ? "/credit-score-guides" : page.hubPath,
+    hubTitle: page.hubTitle === "CIBIL Score Guides" ? "Credit Score Guides" : page.hubTitle,
+    image: page.image ?? `/images/core-ai/${baseSlug}.png`,
+  };
+}
+
+const BASE_SUBPAGES_FOR_CREDIT_VARIANTS: GuidePageEntry[] = [
+  ...CORE_GUIDE_SUBPAGES,
+  ...PSEO_GUIDE_PAGES,
+  ...EXTRA_CIBIL_PSEO_PAGES,
+  ...TRUST_PSEO_PAGES,
+  ...TRUST_CITY_PSEO_PAGES,
+  ...TRENDING_FINTECH_PSEO_PAGES,
+  ...TRENDING_CITY_PSEO_PAGES,
+];
+const BASE_PATH_SET = new Set(BASE_SUBPAGES_FOR_CREDIT_VARIANTS.map((p) => p.path));
+
+export const CREDIT_SCORE_CORE_PAGES: GuidePageEntry[] = CIBIL_PAGES.map(toCreditScoreVariant).filter((p): p is GuidePageEntry => p !== null);
+
+export const CREDIT_SCORE_PSEO_PAGES: GuidePageEntry[] = BASE_SUBPAGES_FOR_CREDIT_VARIANTS
+  .map(toCreditScoreVariant)
+  .filter((p): p is GuidePageEntry => {
+    if (!p || BASE_PATH_SET.has(p.path)) return false;
+    BASE_PATH_SET.add(p.path);
+    return true;
+  });
+
+export const GUIDE_SUBPAGES: GuidePageEntry[] = [...BASE_SUBPAGES_FOR_CREDIT_VARIANTS, ...CREDIT_SCORE_PSEO_PAGES];
+
+export const ALL_GUIDE_PAGES: GuidePageEntry[] = [...GUIDE_HUBS, CREDIT_SCORE_HUB, ...GUIDE_SUBPAGES];
 const GUIDE_PAGE_MAP = new Map(ALL_GUIDE_PAGES.map((page) => [page.path, page]));
 
 export const TOP_LEVEL_GUIDE_SLUGS = [
   ...GUIDE_HUBS.map((p) => p.path.slice(1)),
+  CREDIT_SCORE_HUB.path.slice(1),
   ...CIBIL_PAGES.map((p) => p.path.slice(1)),
   ...CALCULATOR_PAGES.map((p) => p.path.slice(1)),
   ...BORROWER_PAGES.map((p) => p.path.slice(1)),
   ...SALARIED_GUIDE_PAGES.map((p) => p.path.slice(1)),
   ...PSEO_GUIDE_PAGES.map((p) => p.path.slice(1)),
+  ...EXTRA_CIBIL_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRUST_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRUST_CITY_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRENDING_FINTECH_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRENDING_CITY_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...CREDIT_SCORE_PSEO_PAGES.map((p) => p.path.slice(1)),
 ];
 
 export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
@@ -315,6 +676,9 @@ export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
 }
 
 export function getRelatedGuides(hubPath: string, currentPath: string): GuidePageEntry[] {
+  if (hubPath === "/credit-score-guides") {
+    return CREDIT_SCORE_CORE_PAGES.filter((p) => p.path !== currentPath);
+  }
   return CORE_GUIDE_SUBPAGES.filter((p) => p.hubPath === hubPath && p.path !== currentPath);
 }
 
