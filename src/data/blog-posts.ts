@@ -12,6 +12,36 @@ export interface LoanCentralBlogPost {
 
 export const BLOG_POSTS: LoanCentralBlogPost[] = [
   {
+    id: "minimum-credit-score-required-for-personal-loan",
+    category: "Credit Score",
+    readingTime: "5 min read",
+    title: "Minimum Credit Score Required for a Personal Loan in India",
+    summary:
+      "Check the minimum credit score required for a salaried personal loan (typically 650–670+), score bands (300–900), and how LoanCentral partners evaluate eligibility.",
+    image: "/images/minimum-credit-score-required-for-personal-loan.jpg",
+    badge: "670+ Score Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Minimum Credit Score & Score Ranges (300–900)",
+        points: [
+          "Most banks and RBI-registered NBFCs prefer a credit score of 650 to 700+ for unsecured personal loans; salaried borrowers around 600–670+ may still qualify based on income stability.",
+          "750–900 (Excellent): Highest approval confidence and faster paperless verification.",
+          "650–749 (Good to Very Good): Strong salaried eligibility when existing EMIs (FOIR) stay below 40%–50% of take-home pay.",
+          "550–649 (Fair / Low): Assessed case-by-case on bank-credited salary (₹30,000+ monthly) and recent repayment discipline.",
+        ],
+      },
+      {
+        heading: "Salaried Eligibility, KFS & Zero Advance Fees",
+        points: [
+          "Designed for salaried Indian residents earning at least ₹30,000/month with short-term loans up to ₹60,000.",
+          "Requires valid PAN, Aadhaar e-KYC, and recent bank statements — never pay any upfront cash deposit before disbursal.",
+          "Review your Key Fact Statement (KFS) for exact APR, fees, and EMI schedule, or test numbers on our EMI Calculator (/emi-calculator/), ₹50,000 Loan Guide (/personal-loan/50000/), and Delhi Guide (/personal-loan-in-delhi/).",
+        ],
+      },
+    ],
+  },
+  {
     id: "is-loancentral-app-registered-with-rbi",
     category: "RBI Compliance",
     readingTime: "4 min read",
