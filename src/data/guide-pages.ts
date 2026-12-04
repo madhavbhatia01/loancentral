@@ -318,13 +318,8 @@ const LOW_CIBIL_INTENTS = [
   ["salary-loan", "Salary Loan"],
 ] as const;
 
-function cibilBaseImage(score?: number): string {
-  if (!score) return "/images/core-ai/personal-loan-for-low-credit-score.png";
-  if (score <= 580) return "/images/core-ai/personal-loan-with-550-cibil-score.png";
-  if (score <= 620) return "/images/core-ai/personal-loan-with-600-cibil-score.png";
-  if (score <= 680) return "/images/core-ai/personal-loan-with-650-cibil-score.png";
-  if (score <= 730) return "/images/core-ai/personal-loan-with-700-cibil-score.png";
-  return "/images/core-ai/personal-loan-with-750-cibil-score.png";
+function cibilBaseImage(_score?: number): string {
+  return "/assets/guides/loan-amount.jpg";
 }
 
 export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
