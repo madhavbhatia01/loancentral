@@ -575,6 +575,7 @@ const TRENDING_CITY_INTENTS = [
   ["small-ticket-personal-loan", "Small Ticket Personal Loan", "/loan-by-amount", "Personal Loans by Amount", TRENDING_GUIDE_IMAGE],
   ["emergency-cash-loan", "Emergency Cash Loan", "/loan-purpose", "Loan Purpose Guides", TRENDING_GUIDE_IMAGE],
   ["salary-advance-loan", "Salary Advance Loan", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["minimum-credit-score-required-for-personal-loan", "Minimum Credit Score Required for a Personal Loan", "/credit-score-guides", "Credit Score Guides", "/assets/guides/loan-amount.jpg"],
 ] as const;
 
 export const TRENDING_CITY_PSEO_PAGES: GuidePageEntry[] = PSEO_CITIES.flatMap(([citySlug, city]) =>
@@ -623,6 +624,73 @@ function toCreditScoreVariant(page: GuidePageEntry): GuidePageEntry | null {
   };
 }
 
+const NEW_BLOG_PSEO_TOPICS = [
+  ["minimum-credit-score-required-for-personal-loan", "Minimum Credit Score Required for a Personal Loan", "/credit-score-guides", "Credit Score Guides"],
+  ["how-to-check-if-loan-app-is-rbi-approved", "How to Check If a Loan App Is RBI Approved", "/loan-app-safety", "Loan-App Safety Reviews"],
+  ["what-is-key-fact-statement-kfs-in-personal-loans", "What Is Key Fact Statement (KFS) in Personal Loans", "/loan-app-safety", "Loan-App Safety Reviews"],
+  ["account-aggregator-for-instant-personal-loans", "Account Aggregator for Instant Personal Loans", "/borrower-guides", "Borrower Guides"],
+  ["soft-enquiry-vs-hard-enquiry-credit-score", "Soft Enquiry vs Hard Enquiry on Credit Score", "/credit-score-guides", "Credit Score Guides"],
+  ["how-to-avoid-fake-instant-loan-app-scams", "How to Avoid Fake Instant Loan App Scams", "/loan-app-safety", "Loan-App Safety Reviews"],
+  ["personal-loan-with-low-credit-score-options", "Personal Loan with Low Credit Score Options", "/credit-score-guides", "Credit Score Guides"],
+  ["pan-aadhaar-ekyc-for-personal-loans", "PAN & Aadhaar e-KYC for Personal Loans", "/borrower-guides", "Borrower Guides"],
+  ["personal-loan-rejection-reasons-and-fixes", "Personal Loan Rejection Reasons & Fixes", "/borrower-guides", "Borrower Guides"],
+  ["flat-vs-reducing-interest-rate-personal-loan", "Flat vs Reducing Balance Interest Rate", "/lender-comparisons", "Lender & Rate Comparisons"],
+  ["what-is-foir-in-personal-loan-eligibility", "What Is FOIR in Personal Loan Eligibility", "/borrower-guides", "Borrower Guides"],
+] as const;
+
+export const BLOG_100_PSEO_PAGES: GuidePageEntry[] = NEW_BLOG_PSEO_TOPICS.flatMap(([slug, title, hubPath, hubTitle]) =>
+  PSEO_CITIES.flatMap(([citySlug, city]) =>
+    PSEO_AUDIENCES.map(([audienceSlug, audience]) => ({
+      path: `/${slug}-for-${audienceSlug}-in-${citySlug}`,
+      title: `${title} for ${audience} in ${city}`,
+      description: `${title} tailored for ${audience.toLowerCase()} in ${city} with RBI-compliant digital KYC, KFS clarity, and zero upfront fees.`,
+      hubPath,
+      hubTitle,
+      shortLabel: `${title} — ${city}`,
+      shortSub: `${audience} local guide`,
+      city,
+      citySlug,
+      audience,
+      isPseo: true,
+      image: `/images/${slug}.jpg`,
+    }))
+  )
+);
+
+const NON_CITY_PSEO_MODIFIERS = [
+  ["for-it-employees", "IT & Tech Employees"],
+  ["for-teachers", "Teachers & Educators"],
+  ["for-doctors", "Doctors & Clinicians"],
+  ["for-nurses", "Nurses & Healthcare Staff"],
+  ["for-bank-employees", "Bank Employees"],
+  ["for-corporate-staff", "Corporate Salaried Staff"],
+  ["for-medical-emergency", "Medical Emergency"],
+  ["for-wedding-expenses", "Wedding Expenses"],
+  ["for-education-fees", "Education Fees"],
+  ["for-debt-consolidation", "Debt Consolidation"],
+  ["for-home-renovation", "Home Renovation"],
+  ["for-600-credit-score", "600 Credit Score"],
+  ["for-650-credit-score", "650 Credit Score"],
+  ["for-700-credit-score", "700 Credit Score"],
+  ["for-750-credit-score", "750 Credit Score"],
+  ["for-first-time-applicants", "First-Time Applicants"],
+] as const;
+
+export const BLOG_NON_CITY_PSEO_PAGES: GuidePageEntry[] = NEW_BLOG_PSEO_TOPICS.flatMap(([slug, title, hubPath, hubTitle]) =>
+  NON_CITY_PSEO_MODIFIERS.map(([modSlug, modLabel]) => ({
+    path: `/${slug}-${modSlug}`,
+    title: `${title} (${modLabel})`,
+    description: `${title} tailored for ${modLabel.toLowerCase()} with RBI-compliant digital KYC, KFS clarity, and zero upfront fees.`,
+    hubPath,
+    hubTitle,
+    shortLabel: `${title} — ${modLabel}`,
+    shortSub: `${modLabel} guide`,
+    isPseo: true,
+    audience: modLabel,
+    image: `/images/${slug}.jpg`,
+  }))
+);
+
 const BASE_SUBPAGES_FOR_CREDIT_VARIANTS: GuidePageEntry[] = [
   ...CORE_GUIDE_SUBPAGES,
   ...PSEO_GUIDE_PAGES,
@@ -631,6 +699,8 @@ const BASE_SUBPAGES_FOR_CREDIT_VARIANTS: GuidePageEntry[] = [
   ...TRUST_CITY_PSEO_PAGES,
   ...TRENDING_FINTECH_PSEO_PAGES,
   ...TRENDING_CITY_PSEO_PAGES,
+  ...BLOG_100_PSEO_PAGES,
+  ...BLOG_NON_CITY_PSEO_PAGES,
 ];
 const BASE_PATH_SET = new Set(BASE_SUBPAGES_FOR_CREDIT_VARIANTS.map((p) => p.path));
 

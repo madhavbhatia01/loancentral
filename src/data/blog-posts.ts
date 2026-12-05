@@ -12,6 +12,306 @@ export interface LoanCentralBlogPost {
 
 export const BLOG_POSTS: LoanCentralBlogPost[] = [
   {
+    id: "how-to-check-if-loan-app-is-rbi-approved",
+    category: "RBI Compliance",
+    readingTime: "4 min read",
+    title: "How to Check If a Loan App Is RBI Approved in India",
+    summary:
+      "Step-by-step checklist to verify if a digital loan app partners with an RBI-registered NBFC, check the DLA directory, and review your Key Fact Statement.",
+    image: "/images/how-to-check-if-loan-app-is-rbi-approved.jpg",
+    badge: "RBI-Verified Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'Check the app or website footer for the exact RBI-registered NBFC or bank partner name — the RBI registers banks and NBFCs, not standalone app brand names.',
+          'Verify the NBFC registration on the official RBI NBFC directory or RBI Digital Lending Apps (DLA) list before sharing PAN or Aadhaar.',
+          'Confirm that your Key Fact Statement (KFS) names the same regulated NBFC and that funds are disbursed directly from that NBFC to your bank account.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'How do I verify if a loan app is RBI approved? — Check the named NBFC partner in the app disclosure or Key Fact Statement (KFS) and cross-verify it on the official RBI NBFC/DLA directory.',
+          'Can an app be registered with RBI without an NBFC? — No. Digital Lending Apps (DLAs) operate either as an RBI-registered NBFC/bank or as a Lending Service Provider (LSP) partnered with one.',
+          'Does a verified RBI app ask for upfront fees? — No. Regulated lenders never demand advance cash deposits or security fees before disbursal.',
+          'What should I check in the Key Fact Statement? — Verify the exact APR, processing fee, tenure, total repayment, and the regulated lender name.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "what-is-key-fact-statement-kfs-in-personal-loans",
+    category: "Loan Transparency",
+    readingTime: "4 min read",
+    title: "What Is Key Fact Statement (KFS) in Personal Loans & Why It Matters",
+    summary:
+      "Understand the RBI-mandated Key Fact Statement (KFS) in personal loans: APR, processing fees, cooling-off period, and lender disclosures before e-signing.",
+    image: "/images/what-is-key-fact-statement-kfs-in-personal-loans.jpg",
+    badge: "RBI KFS Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'A Key Fact Statement (KFS) is an RBI-mandated standardized summary given to every borrower before executing a loan agreement.',
+          'It clearly lists the Annual Percentage Rate (APR), processing fees, total interest, repayment schedule, cooling-off period, and the regulated NBFC name.',
+          'Never give OTP or e-sign consent until you have read the KFS and confirmed there are zero hidden charges.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Is a Key Fact Statement mandatory for digital personal loans? — Yes. Under RBI Digital Lending Guidelines, regulated lenders must provide a clear KFS before loan execution.',
+          'What is the difference between interest rate and APR in a KFS? — APR reflects the true annualized cost of borrowing including both the interest rate and applicable processing fees.',
+          'What is the cooling-off period in a KFS? — It is a short window after disbursal during which a borrower can exit the loan by repaying principal and proportionate APR without penalty.',
+          'Does the KFS show who the actual lender is? — Yes, the KFS must explicitly state the name of the RBI-registered NBFC or bank.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-aggregator-for-instant-personal-loans",
+    category: "Digital KYC",
+    readingTime: "4 min read",
+    title: "Account Aggregator (AA) for Instant Personal Loans: Safe Paperless Verification",
+    summary:
+      "Learn how RBI-licensed Account Aggregator (AA) consent lets salaried borrowers share encrypted bank statements securely for faster personal loan checks.",
+    image: "/images/account-aggregator-for-instant-personal-loans.jpg",
+    badge: "Paperless AA Flow",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'The Account Aggregator (AA) framework is an RBI-regulated consent-first system that transfers encrypted bank statement data directly from your bank to the lender.',
+          'Unlike screen-scraping or sharing net-banking passwords, AA uses explicit OTP consent and lets you view, pause, or revoke data access anytime.',
+          'Using AA speeds up salaried income verification without uploading PDFs or visiting a branch.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Is Account Aggregator safe for personal loans? — Yes. Account Aggregators are RBI-regulated entities that transfer end-to-end encrypted data only with your explicit OTP consent.',
+          'Do I need to share my net-banking password with AA? — No. AA never asks for or stores your net-banking login password.',
+          'Can an Account Aggregator read or store my bank balance? — No. AAs are data-blind conduits; only the consented lender can decrypt the statement for underwriting.',
+          'How does AA help salaried loan applicants? — It verifies regular bank-credited salary within seconds, eliminating manual PDF uploads.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "soft-enquiry-vs-hard-enquiry-credit-score",
+    category: "Credit Score",
+    readingTime: "4 min read",
+    title: "Soft Enquiry vs Hard Enquiry: How Loan Checks Affect Your Credit Score",
+    summary:
+      "Understand the difference between soft credit checks and hard enquiries when checking personal loan eligibility, and how to protect your credit score.",
+    image: "/images/soft-enquiry-vs-hard-enquiry-credit-score.jpg",
+    badge: "Credit Bureau Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'A soft enquiry occurs during indicative eligibility checks or when you check your own credit score — it has zero negative impact on your score.',
+          'A hard enquiry is recorded on your credit report when a lender formally evaluates your submitted loan application.',
+          'Submitting multiple formal loan applications in a short period creates multiple hard enquiries and can temporarily lower your score.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Does checking personal loan eligibility affect my credit score? — Indicative soft checks do not affect your score; only a formal lender application triggers a hard enquiry.',
+          'How many points does a hard enquiry reduce? — A single hard enquiry typically has a minor temporary impact, while several enquiries in a few weeks can hurt approval odds.',
+          'How long does a hard enquiry stay on a credit report? — Hard enquiries remain visible on credit bureau reports for up to 24 months, though their scoring impact fades sooner.',
+          'Can I check my own credit score without hurting it? — Yes. Checking your own score is always a soft enquiry.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "how-to-avoid-fake-instant-loan-app-scams",
+    category: "Borrower Safety",
+    readingTime: "5 min read",
+    title: "How to Spot & Avoid Fake Instant Loan App Scams in India",
+    summary:
+      "Protect yourself from fake instant loan apps in India: spot advance-fee traps, unverified APK downloads, and predatory contact/gallery permissions.",
+    image: "/images/how-to-avoid-fake-instant-loan-app-scams.jpg",
+    badge: "Scam Prevention",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'Never install loan apps from WhatsApp, Telegram, or SMS APK links — use verified web portals or official app stores and check the named RBI-registered NBFC.',
+          'Legitimate regulated lenders never ask for upfront "processing", "GST", "insurance", or "security" transfers before disbursing a loan.',
+          'Under RBI rules, compliant apps cannot access your phone contact list, photo gallery, or call logs.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'What is the biggest sign of a fake loan app? — Asking for any advance cash payment before disbursal or demanding access to your contacts and photo gallery.',
+          'Do genuine RBI-regulated lenders ask for security deposits? — No. Regulated lenders never require upfront cash deposits prior to loan disbursal.',
+          'Should I download a loan APK sent on WhatsApp? — Never. Unverified APK files can steal personal data and are a common vector for illegal lending scams.',
+          'What permissions are safe for a digital lending app? — Only one-time camera/location/microphone permissions needed for video KYC or e-KYC, never contacts or gallery.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "personal-loan-with-low-credit-score-options",
+    category: "Credit Score",
+    readingTime: "5 min read",
+    title: "Personal Loan with Low Credit Score: Realistic Salaried Options & Tips",
+    summary:
+      "Explore realistic salaried personal loan steps when your credit score is below 650, how NBFCs review bank statements, and habits to rebuild your score.",
+    image: "/images/personal-loan-with-low-credit-score-options.jpg",
+    badge: "Low Score Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'A lower credit score (550–649) does not automatically block every option, though lenders look closely at steady bank-credited salary and recent repayment behaviour.',
+          'Keep requested loan amounts modest, clear any small overdue card/loan dues first, and avoid multiple simultaneous applications.',
+          'Always verify the regulated NBFC name and Key Fact Statement (KFS) — never trust "guaranteed approval" claims.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Can a salaried employee get a personal loan with a low credit score? — Possibly, depending on bank-credited salary stability, clean recent repayments, and the regulated lender’s policy.',
+          'What score is considered low for personal loans? — Scores below 650 are generally treated as fair or low by most banks and NBFCs.',
+          'Does a higher salary help offset a lower credit score? — Steady bank-credited income and low existing obligations support your profile, though approval is never guaranteed.',
+          'Should I apply to many apps to test my luck? — No. Multiple formal applications add hard enquiries and further reduce your credit score.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "pan-aadhaar-ekyc-for-personal-loans",
+    category: "Digital KYC",
+    readingTime: "4 min read",
+    title: "PAN & Aadhaar e-KYC for Personal Loans: Step-by-Step Digital Guide",
+    summary:
+      "Learn how paperless PAN verification and Aadhaar OTP e-KYC work for personal loans in India, why both are required, and how your data stays protected.",
+    image: "/images/pan-aadhaar-ekyc-for-personal-loans.jpg",
+    badge: "Paperless KYC",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'Paperless digital e-KYC uses your PAN card for identity/credit-bureau matching and Aadhaar OTP verification for address confirmation.',
+          'Make sure your mobile number is linked to your Aadhaar so OTP verification completes smoothly in seconds.',
+          'Under RBI guidelines, your KYC data is encrypted and shared only with the regulated lending partner after your consent.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Why is PAN mandatory for a personal loan? — PAN links your identity to credit bureau records (CIBIL, Experian, Equifax, CRIF) and prevents duplicate profiles.',
+          'How does Aadhaar OTP e-KYC work? — An OTP is sent to your Aadhaar-linked mobile number to verify identity and current address digitally without physical photocopies.',
+          'What if my mobile number is not linked to Aadhaar? — You may need to update your mobile number at an Aadhaar Seva Kendra or use alternative DigiLocker/OVD verification if supported.',
+          'Is it safe to complete Aadhaar e-KYC online? — Yes, when done on a regulated platform using UIDAI-compliant OTP/DigiLocker flows without sharing your Aadhaar PDF openly.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "personal-loan-rejection-reasons-and-fixes",
+    category: "Eligibility Guide",
+    readingTime: "5 min read",
+    title: "Top Personal Loan Rejection Reasons for Salaried Employees & How to Fix Them",
+    summary:
+      "Find out why salaried personal loan applications get rejected—from mismatched KYC and frequent job switches to high credit utilization—and how to fix them.",
+    image: "/images/personal-loan-rejection-reasons-and-fixes.jpg",
+    badge: "Approval Tips",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'Common rejection triggers include recent overdue bills, high credit card utilization, multiple recent hard enquiries, or mismatched PAN/Aadhaar details.',
+          'Wait at least 60–90 days after fixing a rejection reason before reapplying so your updated credit report reflects improvements.',
+          'Verify salary credits appear clearly in your primary bank statement before submitting a fresh application.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Why was my personal loan rejected despite having a salary? — Lenders also check existing debt obligations, recent credit enquiries, employer/salary continuity, and KYC name/DOB alignment.',
+          'Does a name mismatch between PAN and Aadhaar cause rejection? — Yes. Even minor spelling or date-of-birth mismatches can stall automated e-KYC checks.',
+          'How long should I wait before reapplying after a rejection? — Wait 60–90 days while addressing overdue balances or utilization rather than reapplying immediately.',
+          'Does high credit card usage cause loan rejection? — Yes. Using over 50%–70% of your card limit signals credit stress even if you pay the minimum due.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "flat-vs-reducing-interest-rate-personal-loan",
+    category: "Loan Transparency",
+    readingTime: "4 min read",
+    title: "Flat vs Reducing Balance Interest Rate: Which Personal Loan Costs Less?",
+    summary:
+      "Compare flat interest rates vs reducing-balance interest rates in personal loans so you spot the true borrowing cost inside your Key Fact Statement (KFS).",
+    image: "/images/flat-vs-reducing-interest-rate-personal-loan.jpg",
+    badge: "Rate Comparison",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'A flat interest rate charges interest on the original full principal throughout the entire loan tenure, even as you repay principal each month.',
+          'A reducing-balance rate calculates interest only on the remaining unpaid principal, making the true cost significantly lower for the same headline percentage.',
+          'Always compare offers using the Annual Percentage Rate (APR) inside the Key Fact Statement (KFS) rather than headline flat numbers.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'Which is cheaper: flat rate or reducing balance rate? — For the same headline percentage, a reducing-balance rate is significantly cheaper because interest drops as principal is repaid.',
+          'Why do some lenders advertise flat rates? — Flat rates appear numerically lower than their equivalent reducing-balance APR, which can mislead borrowers who do not check the KFS.',
+          'How do I know which method a lender is using? — Check the APR and total repayment amount disclosed in your RBI-mandated Key Fact Statement (KFS).',
+          'Does RBI require APR disclosure? — Yes. Regulated lenders must disclose the annualized APR in the KFS so borrowers can compare true costs.'
+        ],
+      },
+    ],
+  },
+  {
+    id: "what-is-foir-in-personal-loan-eligibility",
+    category: "Eligibility Guide",
+    readingTime: "4 min read",
+    title: "What Is FOIR in Personal Loan Eligibility & How Lenders Calculate It",
+    summary:
+      "Learn what FOIR (Fixed Obligation to Income Ratio) means in personal loan underwriting, what percentage lenders prefer, and how to improve your eligibility.",
+    image: "/images/what-is-foir-in-personal-loan-eligibility.jpg",
+    badge: "Underwriting Metric",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "Key Takeaways for Salaried Borrowers",
+        points: [
+          'FOIR (Fixed Obligation to Income Ratio) measures what percentage of your monthly take-home salary goes toward existing fixed debt obligations.',
+          'Most regulated lenders prefer a total FOIR (including the proposed new loan) of 40% to 50% or lower so repayment stays comfortable.',
+          'Closing small active consumer loans or reducing credit card balances lowers your FOIR and strengthens eligibility.'
+        ],
+      },
+      {
+        heading: "Quick Answers & Compliance Checklist",
+        points: [
+          'What does FOIR stand for in personal loans? — FOIR stands for Fixed Obligation to Income Ratio — total monthly debt obligations divided by net monthly income.',
+          'What is a good FOIR percentage for loan approval? — Lenders generally prefer a FOIR of 40%–50% or below, leaving enough income for living expenses.',
+          'Are utility bills included in FOIR? — No. FOIR tracks formal credit obligations such as existing loan EMIs and credit card dues.',
+          'How can I lower my FOIR before applying? — Pay off small outstanding balances, avoid taking new buy-now-pay-later plans, and keep credit card bills low.'
+        ],
+      },
+    ],
+  },
+  {
     id: "minimum-credit-score-required-for-personal-loan",
     category: "Credit Score",
     readingTime: "5 min read",
@@ -23,20 +323,20 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     date: "Dec 2026",
     sections: [
       {
-        heading: "Minimum Credit Score & Score Ranges (300–900)",
+        heading: "Minimum Credit Score & Score Ranges (550–900)",
         points: [
           "Most banks and RBI-registered NBFCs prefer a credit score of 650 to 700+ for unsecured personal loans; salaried borrowers around 600–670+ may still qualify based on income stability.",
           "750–900 (Excellent): Highest approval confidence and faster paperless verification.",
-          "650–749 (Good to Very Good): Strong salaried eligibility when existing EMIs (FOIR) stay below 40%–50% of take-home pay.",
-          "550–649 (Fair / Low): Assessed case-by-case on bank-credited salary (₹30,000+ monthly) and recent repayment discipline.",
+          "650–749 (Good to Very Good): Strong salaried eligibility when existing obligations stay manageable.",
+          "550–649 (Fair / Low): Assessed case-by-case on regular bank-credited salary and recent repayment discipline.",
         ],
       },
       {
         heading: "Salaried Eligibility, KFS & Zero Advance Fees",
         points: [
-          "Designed for salaried Indian residents earning at least ₹30,000/month with short-term loans up to ₹60,000.",
+          "Designed for salaried Indian residents with regular monthly bank-credited income.",
           "Requires valid PAN, Aadhaar e-KYC, and recent bank statements — never pay any upfront cash deposit before disbursal.",
-          "Review your Key Fact Statement (KFS) for exact APR, fees, and EMI schedule, or test numbers on our EMI Calculator (/emi-calculator/), ₹50,000 Loan Guide (/personal-loan/50000/), and Delhi Guide (/personal-loan-in-delhi/).",
+          "Review your Key Fact Statement (KFS) for exact APR, fees, and repayment terms, or explore our ₹50,000 Loan Guide (/personal-loan/50000/) and Delhi Guide (/personal-loan-in-delhi/).",
         ],
       },
     ],
