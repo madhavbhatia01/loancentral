@@ -1,0 +1,3 @@
+import{CITIES}from"@/src/data/cities";
+export const dynamic="force-static";
+export function GET(){const base="https://loancentral.in",today="2026-11-26",paths=["/","/personal-loan","/loans-by-cities",...CITIES.map(c=>`/personal-loan-in-${c.slug}`)];const body=paths.map(p=>`<url><loc>${base}${p}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${p==="/"?"1.0":"0.8"}</priority></url>`).join("");return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`,{headers:{"Content-Type":"application/xml; charset=utf-8"}})}
