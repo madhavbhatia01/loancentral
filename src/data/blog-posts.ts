@@ -462,7 +462,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     id: "personal-loan-for-low-cibil-score",
     category: "Credit & Eligibility",
     readingTime: "5 min read",
-    title: "Personal Loan for Low CIBIL Score: Eligibility, Limits & Recovery Guide",
+    title: "Personal Loan for Low CIBIL Score",
     summary:
       "How salaried borrowers can evaluate personal loan options even with a low CIBIL score, without falling for fake guarantees.",
     image: "/images/personal-loan-for-low-cibil-score-salaried.jpg",
