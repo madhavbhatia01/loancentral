@@ -458,4 +458,33 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
       },
     ],
   },
+  {
+    id: "personal-loan-for-low-cibil-score-salaried",
+    category: "Credit & Eligibility",
+    readingTime: "5 min read",
+    title: "Personal Loan for Low CIBIL Score: Eligibility, Limits & Recovery Guide",
+    summary:
+      "How salaried borrowers with a ₹30,000+ monthly income can evaluate personal loans up to ₹60,000 even with a low CIBIL score, without falling for fake guarantees.",
+    image: "/images/personal-loan-for-low-cibil-score-salaried.jpg",
+    badge: "Salaried Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "What Counts as a Low CIBIL Score for Salaried Borrowers?",
+        points: [
+          "A CIBIL score below 650 is generally treated as sub-prime by RBI-regulated banks and NBFCs.",
+          "Salaried applicants earning at least ₹30,000 per month may still be evaluated for smaller short-term loans up to ₹60,000 based on bank statement cashflow and FOIR.",
+          "Avoid any app promising 'guaranteed approval' regardless of credit history—regulated lenders always assess repayment capacity.",
+        ],
+      },
+      {
+        heading: "How to Improve Approval Odds & Rebuild Your Score",
+        points: [
+          "Keep your Fixed Obligation to Income Ratio (FOIR) under 40–45% before applying.",
+          "Check your Key Fact Statement (KFS) for exact APR, processing fees, and repayment schedule.",
+          "Use internal tools like /personal-loan-in-delhi/, /personal-loan/50000/, and /emi-calculator/ to plan affordable EMIs.",
+        ],
+      },
+    ],
+  },
 ];
