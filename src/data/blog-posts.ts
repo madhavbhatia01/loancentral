@@ -554,16 +554,17 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     const intentPosts = intents.map(([id, title]) =>
       mkPost(id, title, `${title} for salaried borrowers with transparent KFS disclosures.`)
     );
-    const scorePosts = [];
-    for (let s = 451; s <= 900; s++) {
-      scorePosts.push(
-        mkPost(
-          `personal-loan-for-${s}-cibil-score`,
-          `Personal Loan for ${s} CIBIL Score`,
-          `Eligibility, realistic loan options, and repayment tips for salaried borrowers with a ${s} CIBIL score.`
-        )
-      );
-    }
+    const keyScores = [
+      500, 511, 512, 513, 520, 530, 540, 550, 560, 570, 580, 590,
+      600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 720, 750, 800, 850, 900
+    ];
+    const scorePosts = keyScores.map((s) =>
+      mkPost(
+        `personal-loan-for-${s}-cibil-score`,
+        `Personal Loan for ${s} CIBIL Score`,
+        `Eligibility, realistic loan options, and repayment tips for salaried borrowers with a ${s} CIBIL score.`
+      )
+    );
     return [...cityPosts, ...intentPosts, ...scorePosts];
   })(),
 ];
