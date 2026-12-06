@@ -11,7 +11,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
     (p) =>
       !p.id.startsWith("personal-loan-for-low-cibil-score-in-") &&
       !/^personal-loan-for-\d+-cibil-score$/.test(p.id) &&
-      !p.id.endsWith("-for-low-cibil-score") &&
+
       !p.id.endsWith("-high-cibil-score") &&
       !p.id.endsWith("-personal-loan-online") &&
       !p.id.endsWith("-salaried-employees")
