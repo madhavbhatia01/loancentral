@@ -249,13 +249,13 @@ export default function HtmlSitemapPage() {
                 6. Guides, Calculators, Glossary &amp; Safety Reviews
               </h2>
               <p className="text-xs text-slate-500">
-                {ALL_GUIDE_PAGES.length} educational guides, calculators, CIBIL guides, glossary terms &amp; comparisons
+                Top {Math.min(300, ALL_GUIDE_PAGES.length)} of {ALL_GUIDE_PAGES.length} educational guides, calculators, CIBIL guides, glossary terms &amp; comparisons
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-            {ALL_GUIDE_PAGES.map((g) => (
+            {ALL_GUIDE_PAGES.slice(0, 300).map((g) => (
               <Link
                 key={g.path}
                 href={`${g.path}/`}
