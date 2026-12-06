@@ -5,28 +5,29 @@ import { buildCityMetadata, CityGuidePage, type CityPageVariant } from "@/src/li
 import { TOP_LEVEL_GUIDE_SLUGS, buildGuideMetadata, getGuidePage } from "@/src/data/guide-pages";
 import GuideTemplatePage from "@/components/GuideTemplatePage";
 
-const SALARY_TIERS = [30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 90000, 100000];
+const SALARY_TIERS = [30000, 40000, 50000, 60000];
 const INTENTS: Array<{ prefix: string; variant: CityPageVariant }> = [
   { prefix: "personal-loan", variant: "personal" },
   { prefix: "instant-personal-loan", variant: "instant-personal" },
   { prefix: "instant-loan", variant: "instant" },
   { prefix: "salary-loan", variant: "salary" },
-  { prefix: "urgent-loan", variant: "urgent" },
   { prefix: "emergency-loan", variant: "emergency" },
-  { prefix: "quick-personal-loan", variant: "quick-personal" },
-  { prefix: "online-personal-loan", variant: "online-personal" },
-  { prefix: "paperless-personal-loan", variant: "paperless-personal" },
-  { prefix: "digital-personal-loan", variant: "digital-personal" },
 ];
 
 export function generateStaticParams() {
-  const cityParams = CITIES.flatMap((city) => [
-    { cityAlias: `instant-personal-loan-in-${city.slug}` },
-    { cityAlias: `instant-loan-in-${city.slug}` },
-    ...INTENTS.flatMap(({ prefix }) => SALARY_TIERS.map((salary) => ({
-      cityAlias: `${prefix}-in-${city.slug}-for-${salary}-salary`,
-    }))),
-  ]);
+  const cityParams = [
+    ...CITIES.flatMap((city) => [
+      { cityAlias: `instant-personal-loan-in-${city.slug}` },
+      { cityAlias: `instant-loan-in-${city.slug}` },
+    ]),
+    ...CITIES.slice(0, 60).flatMap((city) =>
+      INTENTS.flatMap(({ prefix }) =>
+        SALARY_TIERS.map((salary) => ({
+          cityAlias: `${prefix}-in-${city.slug}-for-${salary}-salary`,
+        }))
+      )
+    ),
+  ];
   const guideParams = TOP_LEVEL_GUIDE_SLUGS.map((slug) => ({ cityAlias: slug }));
   return [...cityParams, ...guideParams];
 }

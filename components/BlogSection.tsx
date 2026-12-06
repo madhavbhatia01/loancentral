@@ -7,7 +7,19 @@ import { ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
 
 export default function BlogSection({ compact = false }: { compact?: boolean }) {
-  const articles = BLOG_POSTS;
+  const articles = BLOG_POSTS.filter(
+    (p) =>
+      !p.id.startsWith("personal-loan-for-low-cibil-score-in-") &&
+      !/^personal-loan-for-\d+-cibil-score$/.test(p.id) &&
+      !p.id.endsWith("-for-low-cibil-score") &&
+      !p.id.endsWith("-high-cibil-score") &&
+      !p.id.endsWith("-personal-loan-online") &&
+      !p.id.endsWith("-salaried-employees")
+  ).sort((a, b) => {
+    if (a.id === "personal-loan-for-low-cibil-score") return -1;
+    if (b.id === "personal-loan-for-low-cibil-score") return 1;
+    return 0;
+  });
 
   return (
     <section

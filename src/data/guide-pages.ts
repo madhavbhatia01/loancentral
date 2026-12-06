@@ -726,13 +726,13 @@ export const TOP_LEVEL_GUIDE_SLUGS = [
   ...CALCULATOR_PAGES.map((p) => p.path.slice(1)),
   ...BORROWER_PAGES.map((p) => p.path.slice(1)),
   ...SALARIED_GUIDE_PAGES.map((p) => p.path.slice(1)),
-  ...PSEO_GUIDE_PAGES.map((p) => p.path.slice(1)),
-  ...EXTRA_CIBIL_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...PSEO_GUIDE_PAGES.slice(0, 500).map((p) => p.path.slice(1)),
+  ...EXTRA_CIBIL_PSEO_PAGES.slice(0, 300).map((p) => p.path.slice(1)),
   ...TRUST_PSEO_PAGES.map((p) => p.path.slice(1)),
-  ...TRUST_CITY_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRUST_CITY_PSEO_PAGES.slice(0, 300).map((p) => p.path.slice(1)),
   ...TRENDING_FINTECH_PSEO_PAGES.map((p) => p.path.slice(1)),
-  ...TRENDING_CITY_PSEO_PAGES.map((p) => p.path.slice(1)),
-  ...CREDIT_SCORE_PSEO_PAGES.map((p) => p.path.slice(1)),
+  ...TRENDING_CITY_PSEO_PAGES.slice(0, 300).map((p) => p.path.slice(1)),
+  ...CREDIT_SCORE_PSEO_PAGES.slice(0, 200).map((p) => p.path.slice(1)),
 ];
 
 export function getGuidePage(pagePath: string): GuidePageEntry | undefined {
