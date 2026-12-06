@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import EMICalculator from "@/components/EMICalculator";
+import LoanCentralLogo from "@/components/LoanCentralLogo";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
 
 export function generateStaticParams() {
@@ -49,9 +50,16 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <p className="text-base text-slate-600 leading-relaxed">{post.summary}</p>
         </header>
 
-        <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs">
-          <img src={post.image} alt={post.title} className="w-full h-auto max-h-[460px] object-cover block" />
-        </div>
+        <a
+          href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=${encodeURIComponent(post.id)}`}
+          className="block relative group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs"
+          aria-label={`Apply on Credit91 — ${post.title}`}
+        >
+          <img src={post.image} alt={post.title} className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
+          <span className="absolute top-3 left-3 inline-flex items-center">
+            <LoanCentralLogo size="sm" lightMode />
+          </span>
+        </a>
 
         <div className="space-y-5">
           {post.sections.map((sec, idx) => (
@@ -100,6 +108,41 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 </summary>
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed">{a}</p>
               </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3 shadow-sm">
+          <h2 className="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-teal-600 pl-3">
+            Related Guides &amp; References
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {[
+              { href: "/blog/instant-loan-for-low-cibil-score", label: "Instant Loan for Low CIBIL Score" },
+              { href: "/blog/emergency-loan-for-low-cibil-score", label: "Emergency Loan for Low CIBIL Score" },
+              { href: "/blog/personal-loan-for-low-cibil-score-in-delhi", label: "Personal Loan for Low CIBIL Score in Delhi" },
+              { href: "/blog/personal-loan-for-511-cibil-score", label: "Personal Loan for 511 CIBIL Score" },
+              { href: "/blog/personal-loan-for-512-cibil-score", label: "Personal Loan for 512 CIBIL Score" },
+              { href: "/blog/personal-loan-for-513-cibil-score", label: "Personal Loan for 513 CIBIL Score" },
+            ].map((ref) => (
+              <Link
+                key={ref.href}
+                href={ref.href}
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-sm font-semibold text-slate-800 hover:border-teal-500 hover:bg-teal-50/50 transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-9 h-9 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center flex-shrink-0 text-teal-700" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                  </span>
+                  <span className="truncate">{ref.label}</span>
+                </div>
+                <ArrowRight className="w-4 h-4 text-teal-600 flex-shrink-0" />
+              </Link>
             ))}
           </div>
         </section>

@@ -459,12 +459,12 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     ],
   },
   {
-    id: "personal-loan-for-low-cibil-score-salaried",
+    id: "personal-loan-for-low-cibil-score",
     category: "Credit & Eligibility",
     readingTime: "5 min read",
     title: "Personal Loan for Low CIBIL Score: Eligibility, Limits & Recovery Guide",
     summary:
-      "How salaried borrowers with a ₹30,000+ monthly income can evaluate personal loans up to ₹60,000 even with a low CIBIL score, without falling for fake guarantees.",
+      "How salaried borrowers can evaluate personal loan options even with a low CIBIL score, without falling for fake guarantees.",
     image: "/images/personal-loan-for-low-cibil-score-salaried.jpg",
     badge: "Salaried Guide",
     date: "Dec 2026",
@@ -473,18 +473,97 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
         heading: "What Counts as a Low CIBIL Score for Salaried Borrowers?",
         points: [
           "A CIBIL score below 650 is generally treated as sub-prime by RBI-regulated banks and NBFCs.",
-          "Salaried applicants earning at least ₹30,000 per month may still be evaluated for smaller short-term loans up to ₹60,000 based on bank statement cashflow and FOIR.",
+          "Salaried applicants with steady bank-credited income may still be evaluated for short-term personal loans based on bank statement cashflow and repayment capacity.",
           "Avoid any app promising 'guaranteed approval' regardless of credit history—regulated lenders always assess repayment capacity.",
         ],
       },
       {
         heading: "How to Improve Approval Odds & Rebuild Your Score",
         points: [
-          "Keep your Fixed Obligation to Income Ratio (FOIR) under 40–45% before applying.",
+          "Keep your existing monthly obligations low relative to your net income before applying.",
           "Check your Key Fact Statement (KFS) for exact APR, processing fees, and repayment schedule.",
-          "Use internal tools like /personal-loan-in-delhi/, /personal-loan/50000/, and /emi-calculator/ to plan affordable EMIs.",
+          "Use internal tools like /personal-loan-in-delhi/ and /emi-calculator/ to plan affordable EMIs.",
         ],
       },
     ],
   },
+  ...(() => {
+    const cities = [
+      "delhi", "mumbai", "bengaluru", "hyderabad", "chennai", "pune", "kolkata", "ahmedabad", "jaipur", "lucknow",
+      "surat", "nagpur", "indore", "bhopal", "patna", "chandigarh", "kochi", "coimbatore", "visakhapatnam", "vadodara",
+      "ludhiana", "agra", "nashik", "faridabad", "meerut", "rajkot", "varanasi", "amritsar", "noida", "gurugram"
+    ];
+    const intents: Array<[string, string]> = [
+      ["instant-loan-for-low-cibil-score", "Instant Loan for Low CIBIL Score"],
+      ["emergency-loan-for-low-cibil-score", "Emergency Loan for Low CIBIL Score"],
+      ["urgent-loan-for-low-cibil-score", "Urgent Loan for Low CIBIL Score"],
+      ["short-term-loan-for-low-cibil-score", "Short-Term Loan for Low CIBIL Score"],
+      ["paperless-loan-for-low-cibil-score", "Paperless Loan for Low CIBIL Score"],
+      ["digital-loan-for-low-cibil-score", "Digital Loan for Low CIBIL Score"],
+      ["quick-loan-for-low-cibil-score", "Quick Loan for Low CIBIL Score"],
+      ["small-personal-loan-for-low-cibil-score", "Small Personal Loan for Low CIBIL Score"],
+      ["online-loan-for-low-cibil-score", "Online Loan for Low CIBIL Score"],
+      ["medical-loan-for-low-cibil-score", "Medical Loan for Low CIBIL Score"],
+      ["salary-loan-for-low-cibil-score", "Salary Loan for Low CIBIL Score"],
+      ["mini-personal-loan-for-low-cibil-score", "Mini Personal Loan for Low CIBIL Score"],
+      ["20000-loan-for-low-cibil-score", "₹20,000 Loan for Low CIBIL Score"],
+      ["30000-loan-for-low-cibil-score", "₹30,000 Loan for Low CIBIL Score"],
+      ["40000-loan-for-low-cibil-score", "₹40,000 Loan for Low CIBIL Score"],
+      ["50000-loan-for-low-cibil-score", "₹50,000 Loan for Low CIBIL Score"],
+      ["60000-loan-for-low-cibil-score", "₹60,000 Loan for Low CIBIL Score"],
+      ["personal-loan-without-high-cibil-score", "Personal Loan Without High CIBIL Score"],
+      ["low-cibil-score-personal-loan-online", "Low CIBIL Score Personal Loan Online"],
+      ["low-cibil-score-loan-for-salaried-employees", "Low CIBIL Score Loan for Salaried Employees"],
+    ];
+    const pSEOImages = [
+      "/images/personal-loan-for-low-cibil-score-salaried.jpg",
+      "/images/personal-loan-with-low-credit-score-options.jpg",
+      "/images/what-is-foir-in-personal-loan-eligibility.jpg",
+      "/images/how-to-check-if-loan-app-is-rbi-approved.jpg",
+      "/images/hum-loan-approved.png",
+    ];
+    let imgIdx = 0;
+    const mkPost = (id: string, title: string, summary: string) => ({
+      id,
+      category: "Credit & Eligibility",
+      readingTime: "4 min read",
+      title,
+      summary,
+      image: pSEOImages[imgIdx++ % pSEOImages.length],
+      badge: "Salaried Guide",
+      date: "Dec 2026",
+      sections: [
+        {
+          heading: "Eligibility & Guidelines for Salaried Borrowers",
+          points: [
+            "Salaried earners with steady bank-credited monthly income can be evaluated for short-term personal loans.",
+            "Regulated NBFCs review repayment capacity, recent bank statements, and PAN/Aadhaar e-KYC—never false guaranteed-approval claims.",
+            "Compare /personal-loan-in-delhi/ and /emi-calculator/ before applying.",
+          ],
+        },
+      ],
+    });
+    const cityPosts = cities.map((c) => {
+      const name = c.charAt(0).toUpperCase() + c.slice(1);
+      return mkPost(
+        `personal-loan-for-low-cibil-score-in-${c}`,
+        `Personal Loan for Low CIBIL Score in ${name}`,
+        `How salaried borrowers in ${name} can evaluate personal loan options with a low CIBIL score.`
+      );
+    });
+    const intentPosts = intents.map(([id, title]) =>
+      mkPost(id, title, `${title} for salaried borrowers with transparent KFS disclosures.`)
+    );
+    const scorePosts = [];
+    for (let s = 451; s <= 900; s++) {
+      scorePosts.push(
+        mkPost(
+          `personal-loan-for-${s}-cibil-score`,
+          `Personal Loan for ${s} CIBIL Score`,
+          `Eligibility, realistic loan options, and repayment tips for salaried borrowers with a ${s} CIBIL score.`
+        )
+      );
+    }
+    return [...cityPosts, ...intentPosts, ...scorePosts];
+  })(),
 ];

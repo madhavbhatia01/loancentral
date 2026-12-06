@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 import "./hum-theme.css";
 import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
@@ -60,6 +61,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} overflow-x-clip`}>
       <body className="hum-site antialiased hm-bg-paper hm-text-ink min-h-screen flex flex-col overflow-x-clip w-full">
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
+        <CookieConsent />
       </body>
     </html>
   );
