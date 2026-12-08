@@ -13,6 +13,8 @@ export function GET() {
   ];
   const body = [
     `${base}/sitemap-pages.xml`,
+    `${base}/sitemap-blog.xml`,
+    `${base}/sitemap-app-topics.xml`,
     `${base}/sitemap-guides.xml`,
     ...templateSlugs.map((slug) => `${base}/sitemap-template-${slug}.xml`),
   ]

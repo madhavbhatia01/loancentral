@@ -41,3 +41,5 @@ User-agent: Cohere-AI
 Allow: /
 
 Sitemap: https://loancentral.in/sitemap.xml
+Sitemap: https://loancentral.in/sitemap-blog.xml
+Sitemap: https://loancentral.in/sitemap-app-topics.xml

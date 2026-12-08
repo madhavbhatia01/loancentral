@@ -15,9 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = BLOG_POSTS.find((p) => p.id === slug);
   if (!post) return { title: "Blog Not Found | LoanCentral" };
   return {
-    title: `${post.title} | LoanCentral`,
+    title: slug === "loancentral-app" ? "LoanCentral App | Official Source, Safety & FAQs" : `${post.title} | LoanCentral`,
     description: post.summary,
     alternates: { canonical: `https://loancentral.in/blog/${post.id}/` },
+    openGraph: { title: post.title, description: post.summary, url: `https://loancentral.in/blog/${post.id}/`, type: "article", images: [{ url: `https://loancentral.in${post.image}`, width: slug === "loancentral-app" ? 1672 : 1200, height: slug === "loancentral-app" ? 941 : 630, alt: post.title }] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.summary, images: [`https://loancentral.in${post.image}`] },
   };
 }
 
@@ -27,6 +29,47 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   if (!post) notFound();
 
   const applyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=website&utm_campaign=${encodeURIComponent(post.id)}`;
+
+  if (slug === "loancentral-app") {
+    const url = "https://loancentral.in/blog/loancentral-app/";
+    const faqs = [
+      ["Where can I continue?", "Use Apply Now on this page to continue through the application flow."],
+      ["Is the picture a real app screenshot?", "No. It is a conceptual illustration."],
+      ["Is LoanCentral App real or a fraud?", "The name alone cannot prove authenticity. Verify the official site, publisher, lender identity, privacy policy and KFS; avoid unsolicited links."],
+      ["Is the app itself RBI registered?", "RBI regulates lenders such as banks and NBFCs. Check the named lender independently."],
+      ["Is approval guaranteed?", "No. The lender evaluates each application and determines any offer."],
+      ["What is a KFS?", "The Key Fact Statement summarises key borrowing costs and terms before you accept."],
+      ["What permissions should I check?", "Review each requested permission and the privacy policy before consenting."],
+      ["Does the calculator show an actual offer?", "No. It is a hypothetical estimate to compare with the actual KFS."]
+    ];
+    const schema = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+      { "@type": "BlogPosting", headline: post.title, description: post.summary, mainEntityOfPage: url, datePublished: "2026-12-08", image: `https://loancentral.in${post.image}`, author: { "@type": "Organization", name: "LoanCentral Editorial Team" } },
+      { "@type": "FAQPage", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+    ] }).replace(/</g, "\\u003c");
+    const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`;
+    return <main className="min-h-screen bg-slate-50 text-slate-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      <article className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <nav aria-label="Breadcrumb" className="text-sm mb-8"><Link href="/">Home</Link> / <Link href="/blog/">Blog</Link> / LoanCentral App</nav>
+        <header className="grid md:grid-cols-2 gap-8 items-center">
+          <div><span className="text-xs uppercase tracking-widest font-bold text-teal-700">App information</span><h1 className="text-5xl sm:text-7xl font-black tracking-tight leading-none mt-3">LoanCentral App</h1><p className="text-xl font-semibold leading-snug mt-5">Review the app, lender and terms before you decide.</p><p className="text-slate-600 leading-relaxed mt-4">{post.summary}</p><div className="grid grid-cols-2 gap-2 sm:gap-3 mt-6"><a data-app-cta className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-800 text-white font-bold" href="https://apply.credit91.com/login?utm_source=loancentral&utm_medium=blog&utm_campaign=loancentral_app&utm_content=apply_now" target="_blank" rel="noopener noreferrer">Apply Now</a><a className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-50 text-teal-900 font-bold" href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div></div>
+          <figure><img src={post.image} width="1200" height="630" alt="Illustration of a professional holding a phone with a conceptual LoanCentral interface" className="w-full h-auto aspect-[16/10] object-cover rounded-3xl shadow-xl" /><figcaption className="text-xs text-slate-600 mt-2">Illustration only; not an actual app screenshot.</figcaption></figure>
+        </header>
+        <section className="bg-teal-50 border-l-4 border-teal-700 rounded-2xl p-6 my-9"><strong>Quick answer</strong><p className="leading-relaxed mt-2">Use <b>Apply Now</b> to continue through the application flow. Check the publisher, lender and Key Fact Statement before proceeding.</p></section>
+        <div className="grid md:grid-cols-3 gap-4">
+          <section className="rounded-2xl bg-blue-50 p-6"><span className="font-bold text-blue-700">01 · Source</span><h2 className="font-black text-xl mt-3">Check the publisher</h2><ul className="list-disc pl-5 leading-relaxed mt-3 space-y-2"><li>Use the buttons above to continue through the application flow.</li><li>Review permissions and privacy policy.</li><li>Avoid unsolicited download links.</li></ul></section>
+          <section className="rounded-2xl bg-emerald-50 p-6"><span className="font-bold text-emerald-700">02 · Identity</span><h2 className="font-black text-xl mt-3">Find the lender</h2><ul className="list-disc pl-5 leading-relaxed mt-3 space-y-2"><li>Check its legal name in disclosures and KFS.</li><li>Verify lender status independently.</li><li>Pause if the information is unclear.</li></ul></section>
+          <section className="rounded-2xl bg-amber-50 p-6"><span className="font-bold text-amber-800">03 · Cost</span><h2 className="font-black text-xl mt-3">Review all terms</h2><ul className="list-disc pl-5 leading-relaxed mt-3 space-y-2"><li>Compare annual percentage rate and fees.</li><li>Read the repayment schedule and total cost.</li><li>An application does not guarantee an offer.</li></ul></section>
+        </div>
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">Sources</h2><ul className="list-disc pl-5 mt-3 space-y-2"><li><a className="underline" href="https://loancentral.in/">LoanCentral official website</a></li><li><a className="underline" href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12848">RBI Digital Lending Directions, 2025</a></li><li><a className="underline" href="https://rbi.org.in/commonman/images/FAME202426022024.pdf">RBI financial awareness guidance</a></li></ul></section>
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">Explore a repayment scenario</h2><p className="mt-2 text-slate-600">Hypothetical inputs only; compare with the actual lender KFS.</p><div className="mt-5"><EMICalculator compact /></div></section>
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">LoanCentral App questions</h2><div className="mt-4 divide-y divide-slate-200">{faqs.map(([question, answer]) => <details key={question} className="py-3"><summary className="cursor-pointer min-h-11 font-bold">{question}</summary><p className="text-slate-600 leading-relaxed mt-2">{answer}</p></details>)}</div></section>
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">Explore more questions</h2><p className="mt-2 text-slate-600">Browse focused answers about safety, lender details, costs and repayment.</p><Link className="inline-flex mt-3 text-teal-800 font-bold underline" href="/blog/loancentral-app/topics/">View all LoanCentral App topics</Link></section>
+        <footer className="bg-teal-900 text-white rounded-2xl p-6 mt-8"><p className="font-semibold">Ready to continue or share this page?</p><div className="grid grid-cols-2 gap-2 sm:gap-3 mt-4"><a data-app-cta className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-white text-teal-900 font-bold" href="https://apply.credit91.com/login?utm_source=loancentral&utm_medium=blog&utm_campaign=loancentral_app&utm_content=apply_now" target="_blank" rel="noopener noreferrer">Apply Now</a><a className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-50 text-teal-900 font-bold" href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div></footer>
+        <script dangerouslySetInnerHTML={{__html:"document.querySelectorAll('[data-app-cta]').forEach(function(link){link.addEventListener('click',function(){var url=new URL(link.href);var query=new URLSearchParams(location.search);var campaign=query.get('utm_campaign')||query.get('campaignid')||query.get('campaign_id');if(campaign)url.searchParams.set('utm_campaign',campaign);['utm_term','gclid'].forEach(function(key){var value=query.get(key);if(value)url.searchParams.set(key,value)});link.href=url.toString()})})"}} />
+      </article>
+    </main>;
+  }
 
   return (
     <main className="min-h-screen bg-slate-50 py-10 sm:py-14 text-slate-900">

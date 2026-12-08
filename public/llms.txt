@@ -9,6 +9,7 @@
 - **Disclosures:** Final loan amount, approval, APR, interest rates, fees, and repayment terms are decided by the RBI-regulated lending partner and disclosed in the Key Fact Statement (KFS).
 
 ## Core Pages & Guides
+- [LoanCentral App](https://loancentral.in/blog/loancentral-app/)
 - [Home](https://loancentral.in/)
 - [Personal Loan Hub](https://loancentral.in/personal-loan/)
 - [Loans by Cities](https://loancentral.in/loans-by-cities/)
@@ -26,6 +27,7 @@
 
 ## XML Sitemaps
 - https://loancentral.in/sitemap.xml
+- https://loancentral.in/sitemap-blog.xml
 
 ## Trust, RBI Verification & Credit Score Guides
 - https://loancentral.in/is-loancentral-genuine/
@@ -38,3 +40,4 @@
 - https://loancentral.in/blog/how-to-check-if-loan-app-is-rbi-approved/
 - https://loancentral.in/blog/what-is-key-fact-statement-kfs-in-personal-loans/
 - https://loancentral.in/blog/account-aggregator-for-instant-personal-loans/
+# LoanCentral App topic questions: https://loancentral.in/blog/loancentral-app/topics/

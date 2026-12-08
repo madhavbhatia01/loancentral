@@ -1,0 +1,702 @@
+[
+  {
+    "slug": "official-download",
+    "title": "Where is the official download?",
+    "answer": "Use the action link on the main app article and check the destination and publisher before installing.",
+    "action": "Compare the destination with the brand details shown in the application flow.",
+    "group": "Getting started"
+  },
+  {
+    "slug": "android-install",
+    "title": "How do I install it on Android?",
+    "answer": "Follow the current installation route shown by the application flow. Do not use an APK received in a message.",
+    "action": "Confirm the publisher, permissions and privacy details before installing.",
+    "group": "Getting started"
+  },
+  {
+    "slug": "publisher-check",
+    "title": "How do I check the publisher?",
+    "answer": "Read the publisher name on the installation screen and compare it with the brand’s own disclosures.",
+    "action": "Pause if the publisher or support details do not match.",
+    "group": "Getting started"
+  },
+  {
+    "slug": "app-update",
+    "title": "How should I update the app?",
+    "answer": "Use the same trusted channel used for installation. An unsolicited update link may be unsafe.",
+    "action": "Review release details and newly requested permissions before updating.",
+    "group": "Getting started"
+  },
+  {
+    "slug": "first-login",
+    "title": "What should I check before logging in?",
+    "answer": "Check the web address or app publisher before entering a password or one-time code.",
+    "action": "Never share a one-time code with someone who calls or messages you.",
+    "group": "Getting started"
+  },
+  {
+    "slug": "real-or-fraud",
+    "title": "Is it real or a fraud?",
+    "answer": "A name or search result cannot prove authenticity. Check the publisher, official disclosures, lender and support route.",
+    "action": "Treat unsolicited links and requests for advance cash as warning signs.",
+    "group": "Identity and trust"
+  },
+  {
+    "slug": "lender-name",
+    "title": "Who is the lender?",
+    "answer": "The lender should be named in the application disclosures and Key Fact Statement, or KFS.",
+    "action": "Read the lender’s legal name before accepting any offer.",
+    "group": "Identity and trust"
+  },
+  {
+    "slug": "rbi-registration",
+    "title": "Is the app RBI registered?",
+    "answer": "RBI regulates lenders such as banks and NBFCs. An app name alone is not proof of a lending licence.",
+    "action": "Check the named lender independently using official regulatory information.",
+    "group": "Identity and trust"
+  },
+  {
+    "slug": "company-details",
+    "title": "Which company operates it?",
+    "answer": "Check the legal entity, privacy policy, support details and lender disclosures in the current flow.",
+    "action": "Do not assume the marketing brand and the lending entity have the same legal role.",
+    "group": "Identity and trust"
+  },
+  {
+    "slug": "customer-support",
+    "title": "How do I find genuine support?",
+    "answer": "Use support details shown on a verified brand page or in the current application flow.",
+    "action": "Avoid phone numbers supplied only in comments, ads or forwarded messages.",
+    "group": "Identity and trust"
+  },
+  {
+    "slug": "permissions",
+    "title": "Which permissions should I review?",
+    "answer": "Read every permission request and the privacy policy before consenting.",
+    "action": "Decline or investigate access that is unclear or unrelated to the service.",
+    "group": "Privacy and security"
+  },
+  {
+    "slug": "apk-safety",
+    "title": "Is an APK link safe?",
+    "answer": "An APK sent through chat or SMS is difficult to verify and can be replaced by an impersonator.",
+    "action": "Use a verified installation route and confirm the publisher.",
+    "group": "Privacy and security"
+  },
+  {
+    "slug": "sms-link",
+    "title": "Should I trust an SMS download link?",
+    "answer": "A message can impersonate a familiar brand. Its sender name is not proof that the link is genuine.",
+    "action": "Open the known application flow yourself instead of following the message.",
+    "group": "Privacy and security"
+  },
+  {
+    "slug": "phishing",
+    "title": "How can I spot a fake page?",
+    "answer": "Check the full domain, unusual spelling, pressure to act and requests for codes or advance payment.",
+    "action": "Stop and use known support details if anything looks inconsistent.",
+    "group": "Privacy and security"
+  },
+  {
+    "slug": "lost-phone",
+    "title": "What if my phone is lost?",
+    "answer": "Secure the device and accounts using your device and account recovery controls.",
+    "action": "Contact verified support if you suspect someone accessed an application.",
+    "group": "Privacy and security"
+  },
+  {
+    "slug": "kfs",
+    "title": "What is the Key Fact Statement?",
+    "answer": "The KFS presents important loan terms and costs before acceptance.",
+    "action": "Compare its lender name, annual percentage rate, charges and repayment schedule.",
+    "group": "Costs and disclosures"
+  },
+  {
+    "slug": "apr",
+    "title": "How do I compare APR?",
+    "answer": "Annual percentage rate helps compare borrowing costs when disclosed consistently.",
+    "action": "Read it alongside fees, tenure and total repayment in the KFS.",
+    "group": "Costs and disclosures"
+  },
+  {
+    "slug": "processing-fee",
+    "title": "Where are processing fees shown?",
+    "answer": "Any applicable processing fee should appear in the lender’s disclosures and KFS.",
+    "action": "Do not rely on an ad headline for the final cost.",
+    "group": "Costs and disclosures"
+  },
+  {
+    "slug": "total-cost",
+    "title": "How do I find total repayment?",
+    "answer": "Review the payment schedule and all disclosed charges, then compare the total with your budget.",
+    "action": "Keep a copy of the final terms before accepting.",
+    "group": "Costs and disclosures"
+  },
+  {
+    "slug": "late-charge",
+    "title": "What happens if I pay late?",
+    "answer": "Late payment consequences depend on the contract and lender policy.",
+    "action": "Read the KFS and agreement for due dates, charges and support options.",
+    "group": "Costs and disclosures"
+  },
+  {
+    "slug": "emi-estimate",
+    "title": "How can I estimate an EMI?",
+    "answer": "A calculator can model a monthly payment from amount, rate and tenure, but it is not an offer.",
+    "action": "Compare the estimate with the actual KFS and your monthly commitments.",
+    "group": "Repayment planning"
+  },
+  {
+    "slug": "tenure-choice",
+    "title": "How should I choose a tenure?",
+    "answer": "A longer tenure can reduce a monthly payment while increasing overall interest for the same rate.",
+    "action": "Compare both monthly affordability and total repayment.",
+    "group": "Repayment planning"
+  },
+  {
+    "slug": "due-date",
+    "title": "Where do I find the due date?",
+    "answer": "The final repayment schedule should state each due date.",
+    "action": "Check that the dates fit your salary cycle before accepting.",
+    "group": "Repayment planning"
+  },
+  {
+    "slug": "autopay",
+    "title": "What should I check before autopay?",
+    "answer": "Understand the debit amount, date, account and mandate terms before authorising autopay.",
+    "action": "Keep enough funds available and retain the mandate details.",
+    "group": "Repayment planning"
+  },
+  {
+    "slug": "early-repayment",
+    "title": "Can I repay early?",
+    "answer": "Prepayment terms depend on the lender and loan agreement.",
+    "action": "Check whether any charge or notice period applies.",
+    "group": "Repayment planning"
+  },
+  {
+    "slug": "documents",
+    "title": "Which documents might be requested?",
+    "answer": "Identity, address, income and bank records may be requested depending on the lender’s process.",
+    "action": "Provide documents only through a verified application flow.",
+    "group": "Application steps"
+  },
+  {
+    "slug": "salary-proof",
+    "title": "Why might salary proof be needed?",
+    "answer": "A lender may use income records to assess repayment capacity.",
+    "action": "Check what is requested and avoid sending records to unknown contacts.",
+    "group": "Application steps"
+  },
+  {
+    "slug": "kyc",
+    "title": "What happens during KYC?",
+    "answer": "Know Your Customer checks verify identity under the lender’s process.",
+    "action": "Review consent screens and use only the verified flow.",
+    "group": "Application steps"
+  },
+  {
+    "slug": "application-status",
+    "title": "How can I check application status?",
+    "answer": "Use the status route shown in the current application flow or verified support.",
+    "action": "An application submission does not mean approval.",
+    "group": "Application steps"
+  },
+  {
+    "slug": "rejected-application",
+    "title": "What if my application is declined?",
+    "answer": "The lender makes its own eligibility decision; a decline does not establish a universal rule.",
+    "action": "Review any explanation offered and avoid repeated applications without understanding the cause.",
+    "group": "Application steps"
+  },
+  {
+    "slug": "bank-vs-app",
+    "title": "How does an app compare with a bank?",
+    "answer": "An app is a delivery channel; the actual lender and disclosed terms determine the loan.",
+    "action": "Compare lender identity, APR, fees, support and repayment terms.",
+    "group": "Comparisons"
+  },
+  {
+    "slug": "card-vs-loan",
+    "title": "Should I compare a card with a loan?",
+    "answer": "Both can carry costs and different repayment structures.",
+    "action": "Compare total payable, due dates and your ability to repay each option.",
+    "group": "Comparisons"
+  },
+  {
+    "slug": "short-vs-long",
+    "title": "Is a short or long term better?",
+    "answer": "The suitable term depends on monthly affordability and total cost.",
+    "action": "Model both scenarios and read the final lender schedule.",
+    "group": "Comparisons"
+  },
+  {
+    "slug": "flat-vs-reducing",
+    "title": "What is flat versus reducing interest?",
+    "answer": "The calculation basis affects the effective borrowing cost.",
+    "action": "Use disclosed APR and total payable rather than comparing headline rates alone.",
+    "group": "Comparisons"
+  },
+  {
+    "slug": "multiple-offers",
+    "title": "How do I compare two offers?",
+    "answer": "Read each KFS side by side, including lender, APR, fees, dates and total repayment.",
+    "action": "Choose only after checking both cost and monthly affordability.",
+    "group": "Comparisons"
+  },
+  {
+    "slug": "login-problem",
+    "title": "What if login does not work?",
+    "answer": "Check the address, connection and account recovery route before retrying.",
+    "action": "Use verified support; never share a password or one-time code.",
+    "group": "Common problems"
+  },
+  {
+    "slug": "otp-problem",
+    "title": "What if an OTP does not arrive?",
+    "answer": "Check the registered number and wait for the normal resend option.",
+    "action": "Do not ask a third party to collect or forward your code.",
+    "group": "Common problems"
+  },
+  {
+    "slug": "payment-problem",
+    "title": "What if a repayment is not reflected?",
+    "answer": "Keep the transaction reference and check the lender’s official support route.",
+    "action": "Avoid paying a second time until you understand the first payment’s status.",
+    "group": "Common problems"
+  },
+  {
+    "slug": "complaint",
+    "title": "How do I raise a complaint?",
+    "answer": "Use the lender’s grievance contact stated in the KFS or official disclosures.",
+    "action": "Save dates, transaction references and responses for follow-up.",
+    "group": "Common problems"
+  },
+  {
+    "slug": "data-request",
+    "title": "How can I ask about my data?",
+    "answer": "Read the privacy policy for contact and request procedures.",
+    "action": "Use verified support and share only information needed to identify the request.",
+    "group": "Common problems"
+  },
+  {
+    "slug": "medical-expense",
+    "title": "What about medical expenses?",
+    "answer": "Separate the immediate bill from follow-up care and insurance reimbursement.",
+    "action": "Borrow only after checking total cost and repayment room.",
+    "group": "Use cases"
+  },
+  {
+    "slug": "travel-expense",
+    "title": "What about travel expenses?",
+    "answer": "A discretionary trip should fit comfortably within the repayment budget.",
+    "action": "Compare saving, a card and a loan before deciding.",
+    "group": "Use cases"
+  },
+  {
+    "slug": "education-expense",
+    "title": "What about education expenses?",
+    "answer": "Check fee dates, alternatives and whether repayment starts before any expected benefit.",
+    "action": "Compare the full repayment schedule with household cash flow.",
+    "group": "Use cases"
+  },
+  {
+    "slug": "home-repair",
+    "title": "What about home repairs?",
+    "answer": "Separate urgent safety work from optional improvements.",
+    "action": "Get a realistic estimate and allow room for unexpected costs.",
+    "group": "Use cases"
+  },
+  {
+    "slug": "wedding-expense",
+    "title": "What about wedding expenses?",
+    "answer": "A single event should not crowd out essential monthly commitments.",
+    "action": "Set a budget and compare total repayment before applying.",
+    "group": "Use cases"
+  },
+  {
+    "slug": "affordability",
+    "title": "How can I check affordability?",
+    "answer": "Compare the proposed monthly payment with take-home income, essential expenses and existing debts.",
+    "action": "Leave room for emergencies before accepting a schedule.",
+    "group": "Before deciding"
+  },
+  {
+    "slug": "credit-score",
+    "title": "Does credit score affect a decision?",
+    "answer": "A lender may consider credit history along with income and other information.",
+    "action": "Do not assume a single score guarantees acceptance or rejection.",
+    "group": "Before deciding"
+  },
+  {
+    "slug": "existing-emis",
+    "title": "What if I already have EMIs?",
+    "answer": "Existing obligations reduce the cash available for another repayment.",
+    "action": "List every due date and test the combined monthly amount.",
+    "group": "Before deciding"
+  },
+  {
+    "slug": "warning-signs",
+    "title": "What are warning signs?",
+    "answer": "Unclear lender identity, undisclosed charges, pressure to act and advance-cash demands warrant caution.",
+    "action": "Stop until you can verify the source and final terms.",
+    "group": "Before deciding"
+  },
+  {
+    "slug": "before-accepting",
+    "title": "What should I read before accepting?",
+    "answer": "Read the KFS, agreement, privacy policy and repayment schedule.",
+    "action": "Check lender identity, total cost, due dates and grievance contact.",
+    "group": "Before deciding"
+  },
+  {
+    "slug": "device-compatibility",
+    "title": "Will it work on my phone?",
+    "answer": "Compatibility depends on the current installation route and device requirements.",
+    "action": "Check requirements before downloading and avoid unofficial modified versions.",
+    "group": "Device and installation"
+  },
+  {
+    "slug": "storage-space",
+    "title": "What if my phone has little storage?",
+    "answer": "Low storage can interrupt installation or updates.",
+    "action": "Free space using your device settings before retrying a verified installation.",
+    "group": "Device and installation"
+  },
+  {
+    "slug": "app-or-web",
+    "title": "Should I use the app or web flow?",
+    "answer": "Use whichever current route the verified application flow provides for your device.",
+    "action": "Check the domain or publisher before entering personal information.",
+    "group": "Device and installation"
+  },
+  {
+    "slug": "connection-error",
+    "title": "What if installation loses connection?",
+    "answer": "A failed connection can leave a download incomplete.",
+    "action": "Reconnect safely and retry through the verified route rather than an unsolicited link.",
+    "group": "Device and installation"
+  },
+  {
+    "slug": "uninstall",
+    "title": "How do I remove the app?",
+    "answer": "Device settings can remove an installed app, but uninstalling may not close a loan or erase records.",
+    "action": "Check account and data-request procedures separately.",
+    "group": "Device and installation"
+  },
+  {
+    "slug": "lender-disclosure",
+    "title": "Where should lender details appear?",
+    "answer": "Look for the legal lender name in the KFS and application disclosures.",
+    "action": "Compare the name with official lender information before acceptance.",
+    "group": "Lender verification"
+  },
+  {
+    "slug": "nbfc-check",
+    "title": "How can I check an NBFC?",
+    "answer": "Verify the named non-bank lender against official RBI information rather than relying on a logo.",
+    "action": "Use the lender’s exact legal name from the KFS.",
+    "group": "Lender verification"
+  },
+  {
+    "slug": "partner-role",
+    "title": "What is a lending partner?",
+    "answer": "A marketing or technology brand may connect applicants with a separate lender.",
+    "action": "Read who evaluates the application and who owns the loan.",
+    "group": "Lender verification"
+  },
+  {
+    "slug": "support-identity",
+    "title": "How can I verify a support agent?",
+    "answer": "A caller’s claimed role or profile picture is not proof of identity.",
+    "action": "Use the contact route in official disclosures and never share codes.",
+    "group": "Lender verification"
+  },
+  {
+    "slug": "offer-source",
+    "title": "How do I verify an offer?",
+    "answer": "An offer should be checked in the verified application flow and its KFS.",
+    "action": "Do not accept terms supplied only through a message or call.",
+    "group": "Lender verification"
+  },
+  {
+    "slug": "data-sharing",
+    "title": "What should I know about data sharing?",
+    "answer": "Read the privacy notice to see what data is requested and with whom it may be shared.",
+    "action": "Review consent choices before submitting documents.",
+    "group": "Consent and personal data"
+  },
+  {
+    "slug": "contacts-access",
+    "title": "Should an app access my contacts?",
+    "answer": "Consider whether a permission is necessary for the stated purpose and what the privacy notice says.",
+    "action": "Pause and contact verified support if a request seems unrelated.",
+    "group": "Consent and personal data"
+  },
+  {
+    "slug": "camera-access",
+    "title": "Why might camera access be requested?",
+    "answer": "A verified identity flow may use the camera for document or face capture.",
+    "action": "Grant access only after checking the publisher and consent screen.",
+    "group": "Consent and personal data"
+  },
+  {
+    "slug": "location-access",
+    "title": "Why might location be requested?",
+    "answer": "Location requests should be explained in the privacy notice or consent screen.",
+    "action": "Understand the reason before granting ongoing access.",
+    "group": "Consent and personal data"
+  },
+  {
+    "slug": "withdraw-consent",
+    "title": "Can I change a permission later?",
+    "answer": "Phone settings usually allow permission changes; data already supplied may need a separate request.",
+    "action": "Read the privacy policy for account and data controls.",
+    "group": "Consent and personal data"
+  },
+  {
+    "slug": "apr-vs-rate",
+    "title": "Is APR the same as the interest rate?",
+    "answer": "APR is intended to express borrowing cost more broadly than a headline interest rate.",
+    "action": "Compare the disclosed APR and total repayment in each KFS.",
+    "group": "More cost questions"
+  },
+  {
+    "slug": "fee-timing",
+    "title": "When might a fee be charged?",
+    "answer": "Timing and amount depend on the lender’s disclosed terms.",
+    "action": "Read the KFS before agreeing and avoid advance-cash requests from individuals.",
+    "group": "More cost questions"
+  },
+  {
+    "slug": "bounce-charge",
+    "title": "What is a payment bounce charge?",
+    "answer": "A failed scheduled debit may have consequences described in the agreement.",
+    "action": "Check the lender’s disclosed charges and keep funds ready by the due date.",
+    "group": "More cost questions"
+  },
+  {
+    "slug": "foreclosure-charge",
+    "title": "Is there a foreclosure charge?",
+    "answer": "Early closure terms vary by loan and lender.",
+    "action": "Check the agreement for any charge or notice requirement before paying early.",
+    "group": "More cost questions"
+  },
+  {
+    "slug": "tax-on-fees",
+    "title": "Are taxes included in the displayed cost?",
+    "answer": "The final disclosure should explain applicable charges and taxes.",
+    "action": "Compare the complete payable amount rather than a single headline fee.",
+    "group": "More cost questions"
+  },
+  {
+    "slug": "schedule-copy",
+    "title": "Where can I keep the repayment schedule?",
+    "answer": "Save the final schedule and KFS after acceptance.",
+    "action": "Set reminders using the dates and amounts in the actual agreement.",
+    "group": "Managing repayment"
+  },
+  {
+    "slug": "missed-emi",
+    "title": "What if I miss an EMI?",
+    "answer": "Missed payment consequences depend on the lender’s agreement and applicable rules.",
+    "action": "Contact verified lender support promptly and keep a record of any arrangement.",
+    "group": "Managing repayment"
+  },
+  {
+    "slug": "mandate-change",
+    "title": "Can I change a debit mandate?",
+    "answer": "Mandate changes depend on the lender and payment setup.",
+    "action": "Follow the lender’s verified instructions and confirm when a change takes effect.",
+    "group": "Managing repayment"
+  },
+  {
+    "slug": "part-payment",
+    "title": "Can I make a part payment?",
+    "answer": "Part-payment rights and effects depend on the agreement.",
+    "action": "Ask for a revised schedule and check any applicable charges.",
+    "group": "Managing repayment"
+  },
+  {
+    "slug": "loan-closure",
+    "title": "How do I confirm loan closure?",
+    "answer": "After final payment, obtain confirmation through the lender’s official process.",
+    "action": "Keep the receipt and any closure document for your records.",
+    "group": "Managing repayment"
+  },
+  {
+    "slug": "employment-details",
+    "title": "Why is employment information requested?",
+    "answer": "A lender may use employment details to understand income stability and eligibility.",
+    "action": "Submit accurate information through the verified flow.",
+    "group": "Application details"
+  },
+  {
+    "slug": "bank-statements",
+    "title": "Why might bank statements be requested?",
+    "answer": "A lender may review credits and obligations when assessing repayment capacity.",
+    "action": "Read the consent screen and avoid sending statements through chat.",
+    "group": "Application details"
+  },
+  {
+    "slug": "address-proof",
+    "title": "What if my address changed?",
+    "answer": "Identity and address requirements depend on the lender’s KYC process.",
+    "action": "Use the update route shown in the verified application flow.",
+    "group": "Application details"
+  },
+  {
+    "slug": "esign",
+    "title": "What should I check before e-signing?",
+    "answer": "An electronic signature can confirm agreement to loan terms.",
+    "action": "Read the KFS and contract fully before signing.",
+    "group": "Application details"
+  },
+  {
+    "slug": "co-applicant",
+    "title": "Is a co-applicant needed?",
+    "answer": "Whether a co-applicant is allowed or required depends on the product and lender.",
+    "action": "Do not add another person without understanding their obligations and consent.",
+    "group": "Application details"
+  },
+  {
+    "slug": "fake-agent",
+    "title": "What if an agent asks for a code?",
+    "answer": "No one should need your one-time code to explain an offer or provide support.",
+    "action": "End the interaction and use verified support.",
+    "group": "Scam prevention"
+  },
+  {
+    "slug": "advance-fee-request",
+    "title": "What if someone asks for an advance fee?",
+    "answer": "An individual demanding advance cash before a loan is a warning sign.",
+    "action": "Pause and verify the lender’s disclosed terms through official channels.",
+    "group": "Scam prevention"
+  },
+  {
+    "slug": "screen-sharing",
+    "title": "Should I share my screen with support?",
+    "answer": "Screen sharing can expose passwords, codes and personal information.",
+    "action": "Do not allow remote control or share sensitive screens with an unverified caller.",
+    "group": "Scam prevention"
+  },
+  {
+    "slug": "cloned-app",
+    "title": "How do I spot a cloned app?",
+    "answer": "A copied icon or similar name can be used to impersonate a brand.",
+    "action": "Check the publisher, destination and support details.",
+    "group": "Scam prevention"
+  },
+  {
+    "slug": "guaranteed-approval",
+    "title": "Can anyone guarantee approval?",
+    "answer": "A marketing claim cannot replace the lender’s eligibility assessment.",
+    "action": "Be cautious of anyone promising a certain outcome for a fee.",
+    "group": "Scam prevention"
+  },
+  {
+    "slug": "status-delay",
+    "title": "Why might an application take longer?",
+    "answer": "Identity checks, lender review or missing information can affect timing.",
+    "action": "Use the verified status route and avoid assuming a delay means approval.",
+    "group": "After submitting"
+  },
+  {
+    "slug": "duplicate-application",
+    "title": "What if I submitted twice?",
+    "answer": "Duplicate submissions may create confusion during review.",
+    "action": "Use verified support to confirm the active application before retrying.",
+    "group": "After submitting"
+  },
+  {
+    "slug": "offer-changed",
+    "title": "What if the final offer differs from an estimate?",
+    "answer": "Estimates are not binding lender offers.",
+    "action": "Compare the final KFS with your budget before accepting or declining.",
+    "group": "After submitting"
+  },
+  {
+    "slug": "cancel-application",
+    "title": "Can I stop before accepting?",
+    "answer": "Options depend on the stage of the lender’s process.",
+    "action": "Read the current terms and use verified support if you want to stop.",
+    "group": "After submitting"
+  },
+  {
+    "slug": "save-records",
+    "title": "Which records should I save?",
+    "answer": "Keep the submitted consent, KFS, agreement, schedule and payment receipts.",
+    "action": "Store them securely and avoid forwarding personal copies unnecessarily.",
+    "group": "After submitting"
+  },
+  {
+    "slug": "emergency-buffer",
+    "title": "Should I keep an emergency buffer?",
+    "answer": "A repayment plan should leave room for essential unexpected expenses.",
+    "action": "Test whether the payment still fits after a difficult month.",
+    "group": "Budget situations"
+  },
+  {
+    "slug": "variable-income",
+    "title": "What if income changes monthly?",
+    "answer": "Use a cautious income estimate rather than your best month.",
+    "action": "Compare proposed payments with your lower-income periods.",
+    "group": "Budget situations"
+  },
+  {
+    "slug": "family-commitments",
+    "title": "How do family costs affect affordability?",
+    "answer": "Dependants and regular household bills reduce available repayment room.",
+    "action": "List those costs before judging a monthly payment.",
+    "group": "Budget situations"
+  },
+  {
+    "slug": "seasonal-expense",
+    "title": "What if large bills come later?",
+    "answer": "Annual or seasonal bills can make a comfortable monthly plan difficult.",
+    "action": "Add future known expenses to your repayment calendar.",
+    "group": "Budget situations"
+  },
+  {
+    "slug": "debt-priority",
+    "title": "Should I repay existing debt first?",
+    "answer": "The choice depends on cost, due dates and your financial situation.",
+    "action": "Compare all obligations and seek independent advice if the trade-off is unclear.",
+    "group": "Budget situations"
+  },
+  {
+    "slug": "phone-number-change",
+    "title": "What if my phone number changes?",
+    "answer": "The account update route depends on the verified service process.",
+    "action": "Contact official support before losing access to the registered number.",
+    "group": "Account access"
+  },
+  {
+    "slug": "email-change",
+    "title": "What if my email address changes?",
+    "answer": "Use the account update process provided by the verified service.",
+    "action": "Confirm any change through a trusted channel and keep records.",
+    "group": "Account access"
+  },
+  {
+    "slug": "password-reset",
+    "title": "How do I reset a password?",
+    "answer": "Use the recovery option in the verified application flow.",
+    "action": "Do not follow reset links from unsolicited messages.",
+    "group": "Account access"
+  },
+  {
+    "slug": "language-help",
+    "title": "What if I need help understanding terms?",
+    "answer": "Ask verified support for an explanation before accepting.",
+    "action": "Do not agree to a KFS or contract you cannot understand.",
+    "group": "Account access"
+  },
+  {
+    "slug": "accessibility-help",
+    "title": "What if I need an accessible route?",
+    "answer": "Contact verified support about available accessible formats or assistance.",
+    "action": "Make sure you can review and consent to the final terms yourself.",
+    "group": "Account access"
+  }
+]

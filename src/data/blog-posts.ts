@@ -12,6 +12,41 @@ export interface LoanCentralBlogPost {
 
 export const BLOG_POSTS: LoanCentralBlogPost[] = [
   {
+    id: "loancentral-app",
+    category: "App guide",
+    readingTime: "5 min read",
+    title: "LoanCentral App",
+    summary: "Learn about the LoanCentral App, check the lender and loan terms, and explore repayment before deciding.",
+    image: "/images/loancentral-app-guide.png",
+    badge: "Borrower guide",
+    date: "Dec 2026",
+    sections: [
+      { heading: "Find and verify the official source", points: [
+        "Use the buttons on this page to continue through the application flow. Check the publisher before installing. The article photo is an illustration.",
+        "Read the privacy policy and decide whether requested permissions are appropriate."
+      ] },
+      { heading: "Review the actual lender and terms", points: [
+        "Check the lender identity and Key Fact Statement (KFS) before accepting any offer.",
+        "Compare the annual percentage rate, fees, repayment schedule and total payable with your budget. An application does not guarantee approval."
+      ] },
+      { heading: "Questions to ask", points: [
+        "Where can I continue? — Use Apply Now on this page.",
+        "Is the photograph a real screenshot? — No, it is an illustrative concept.",
+        "Is a loan guaranteed? — No, the lender reviews each application.",
+        "Who is the lender? — Check the official disclosures and KFS.",
+        "What is a KFS? — It summarises key terms and borrowing cost.",
+        "What permissions are needed? — Review each request and the privacy policy.",
+        "What does the calculator show? — A hypothetical estimate, not an offer.",
+        "What if a link seems suspicious? — Return to the official website."
+      ] },
+      { heading: "References", points: [
+        "Official LoanCentral website: https://loancentral.in/",
+        "RBI Digital Lending Directions, 2025: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12848",
+        "RBI financial awareness: https://rbi.org.in/commonman/images/FAME202426022024.pdf"
+      ] }
+    ]
+  },
+  {
     id: "how-to-check-if-loan-app-is-rbi-approved",
     category: "RBI Compliance",
     readingTime: "4 min read",
