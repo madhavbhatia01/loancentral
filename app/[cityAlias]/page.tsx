@@ -28,7 +28,7 @@ export function generateStaticParams() {
       )
     ),
   ];
-  const guideParams = TOP_LEVEL_GUIDE_SLUGS.map((slug) => ({ cityAlias: slug }));
+  const guideParams = [...new Set(TOP_LEVEL_GUIDE_SLUGS)].filter((slug) => !slug.includes("/")).map((slug) => ({ cityAlias: slug }));
   return [...cityParams, ...guideParams];
 }
 
