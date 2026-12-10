@@ -17,7 +17,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     readingTime: "5 min read",
     title: "LoanCentral App",
     summary: "Learn about the LoanCentral App, check the lender and loan terms, and explore repayment before deciding.",
-    image: "/images/loancentral-app-guide.png",
+    image: "/images/loancentral-app-guide.jpg",
     badge: "Borrower guide",
     date: "Dec 2026",
     sections: [
@@ -440,7 +440,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     title: "Understanding 30, 40, and 50-Day Loans: How Bullet Repayment Works",
     summary:
       "Explore how single-repayment salaried credit differs from multi-year EMIs and keeps your finances aligned with salary schedule.",
-    image: "/images/hum-documents-verified.png",
+    image: "/images/hum-documents-verified.jpg",
     badge: "Loan Approved Screen",
     date: "Nov 2026",
     sections: [
@@ -460,7 +460,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     title: "Family Budgeting & Mid-Month Cash Flow Gaps Without Multi-Year Debt",
     summary:
       "Actionable budgeting strategies for salaried families facing unexpected medical or emergency expenses before month-end.",
-    image: "/images/hum-money-received.png",
+    image: "/images/hum-money-received.jpg",
     badge: "Family Sanctioned",
     date: "Nov 2026",
     sections: [
@@ -480,7 +480,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     title: "Consent-First Borrowing: What RBI Digital Lending Norms Mean for You",
     summary:
       "Understand why explicit OTP consent, upfront fee disclosure, and regulated NBFC origination protect you from predatory apps.",
-    image: "/images/hum-loan-approved.png",
+    image: "/images/hum-loan-approved.jpg",
     badge: "e-KYC Verified",
     date: "Nov 2026",
     sections: [
@@ -500,7 +500,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
     title: "Personal Loan for Low CIBIL Score",
     summary:
       "How salaried borrowers can evaluate personal loan options even with a low CIBIL score, without falling for fake guarantees.",
-    image: "/images/personal-loan-for-low-cibil-score-salaried.jpg",
+    image: "/images/personal-loan-for-low-cibil-score-salaried.optimized.jpg",
     badge: "Salaried Guide",
     date: "Dec 2026",
     sections: [
@@ -551,11 +551,11 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
       ["low-cibil-score-loan-for-salaried-employees", "Low CIBIL Score Loan for Salaried Employees"],
     ];
     const pSEOImages = [
-      "/images/personal-loan-for-low-cibil-score-salaried.jpg",
+      "/images/personal-loan-for-low-cibil-score-salaried.optimized.jpg",
       "/images/personal-loan-with-low-credit-score-options.jpg",
       "/images/what-is-foir-in-personal-loan-eligibility.jpg",
       "/images/how-to-check-if-loan-app-is-rbi-approved.jpg",
-      "/images/hum-loan-approved.png",
+      "/images/hum-loan-approved.jpg",
     ];
     let imgIdx = 0;
     const mkPost = (id: string, title: string, summary: string) => ({

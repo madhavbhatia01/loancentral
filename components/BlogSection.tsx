@@ -48,7 +48,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
 
         {/* Blog Cards Grid: Strictly 1 card per row on mobile (<768px), 3 cols on desktop (>=1024px) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((post, idx) => {
+          {articles.map((post) => {
             return (
               <article
                 key={post.id}
@@ -60,7 +60,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                     src={post.image}
                     alt={post.title}
                     fill
-                    priority={idx === 0}
+                    loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center"
                   />

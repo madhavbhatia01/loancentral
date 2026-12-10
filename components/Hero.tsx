@@ -107,7 +107,7 @@ export default function Hero({ onApplyClick }: HeroProps) {
           <div className="lg:col-span-6 w-full space-y-2.5">
             <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border hm-border-rule shadow-lg aspect-[16/10] sm:aspect-[16/10] hm-bg-paper-deep">
               <Image
-                src="/images/hum-hero-loan-disbursed.png"
+                src="/images/hum-hero-loan-disbursed.jpg"
                 alt="Happy salaried professional showing a phone with loan disbursed confirmation"
                 fill
                 priority
