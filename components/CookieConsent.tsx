@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const STORAGE_KEY = "lc_cookie_consent_v1";
+export const COOKIE_CONSENT_STORAGE_KEY = "lc_cookie_consent_v1";
+export const COOKIE_CONSENT_ACCEPTED_EVENT = "lc-cookie-consent-accepted";
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
+      if (!localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY)) {
         setVisible(true);
       }
     } catch {
@@ -20,8 +21,9 @@ export default function CookieConsent() {
 
   const accept = () => {
     try {
-      localStorage.setItem(STORAGE_KEY, "accepted");
+      localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, "accepted");
     } catch {}
+    window.dispatchEvent(new Event(COOKIE_CONSENT_ACCEPTED_EVENT));
     setVisible(false);
   };
 

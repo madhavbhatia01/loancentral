@@ -4,6 +4,7 @@ import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 import "./hum-theme.css";
 import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
+import GoogleTagManager from "@/components/GoogleTagManager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -60,6 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} overflow-x-clip`}>
       <body className="hum-site antialiased hm-bg-paper hm-text-ink min-h-screen flex flex-col overflow-x-clip w-full">
+        <GoogleTagManager />
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
         <CookieConsent />
       </body>
