@@ -7,7 +7,7 @@ import {
   type CookieConsentChoice,
 } from "@/components/CookieConsent";
 
-const GTM_ID = "GTM-5W6NWSGH";
+const GA4_MEASUREMENT_ID = "G-Y7JTYK3GRV";
 
 declare global {
   interface Window {
@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-export default function GoogleTagManager() {
+export default function GoogleAnalytics() {
   useEffect(() => {
     let initialized = false;
 
@@ -37,44 +37,57 @@ export default function GoogleTagManager() {
       });
     };
 
-    const initialize = () => {
-      if (initialized) {
-        applyConsent("granted");
-        return;
-      }
+    const sendPageView = (pagePath = `${window.location.pathname}${window.location.search}`) => {
+      window.gtag?.("event", "page_view", {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: pagePath,
+      });
+    };
 
-      if (document.querySelector(`script[data-gtm-id="${GTM_ID}"]`)) {
-        initialized = true;
+    const initialize = () => {
+      ensureGtag();
+      const hasGoogleTag = Boolean(
+        document.querySelector(`script[data-ga4-id="${GA4_MEASUREMENT_ID}"]`),
+      );
+
+      if (!initialized && !hasGoogleTag) {
+        window.gtag!("consent", "default", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
         applyConsent("granted");
-        return;
+        window.gtag!("js", new Date());
+        window.gtag!("config", GA4_MEASUREMENT_ID);
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.dataset.ga4Id = GA4_MEASUREMENT_ID;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
+        document.head.appendChild(script);
+      } else {
+        applyConsent("granted");
       }
 
       initialized = true;
-      ensureGtag();
-      window.gtag!("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-      applyConsent("granted");
-      window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
-
-      const script = document.createElement("script");
-      script.async = true;
-      script.dataset.gtmId = GTM_ID;
-      script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-      document.head.appendChild(script);
     };
 
     const handleConsentChange = (event: Event) => {
       const choice = (event as CustomEvent<CookieConsentChoice>).detail;
       if (choice === "accepted") {
+        const hadGoogleTag = Boolean(
+          document.querySelector(`script[data-ga4-id="${GA4_MEASUREMENT_ID}"]`),
+        );
         initialize();
-      } else if (choice === "rejected") {
-        if (initialized || document.querySelector(`script[data-gtm-id="${GTM_ID}"]`)) {
-          applyConsent("denied");
-        }
+        if (hadGoogleTag) sendPageView();
+      } else if (
+        choice === "rejected" &&
+        (initialized ||
+          document.querySelector(`script[data-ga4-id="${GA4_MEASUREMENT_ID}"]`))
+      ) {
+        applyConsent("denied");
       }
     };
 
