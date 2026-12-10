@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import LoanCentralLogo from "./LoanCentralLogo";
 import { ShieldCheck, Scale, Zap } from "lucide-react";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function Footer() {
   const loanTypes = [
@@ -110,6 +111,7 @@ export default function Footer() {
         <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
           <p>&copy; {new Date().getFullYear()} LoanCentral Technologies. All rights reserved.</p>
           <p>
+            <CookieSettingsButton /> &middot;{" "}
             <Link href="/sitemap/" className="hover:text-blue-600">HTML Sitemap</Link> &middot;{" "}
             <Link href="/privacy/" className="hover:text-blue-600">Privacy</Link> &middot;{" "}
             <Link href="/terms/" className="hover:text-blue-600">Terms</Link>

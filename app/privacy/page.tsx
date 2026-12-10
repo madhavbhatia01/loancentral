@@ -83,6 +83,16 @@ export default function PrivacyPage() {
             </p>
           </div>
 
+          <div className="space-y-3">
+            <h2 className="text-lg font-bold hm-text-ink flex items-center gap-2">
+              <Eye className="w-5 h-5 hm-text-blue" />
+              6. Cookies &amp; Optional Analytics
+            </h2>
+            <p>
+              LoanCentral uses browser storage to remember your cookie choice. Optional analytics starts only after you select “Accept analytics.” If you later select “Reject optional,” we update Google’s consent signals to deny analytics and advertising storage. You can change your choice at any time using “Cookie settings” in the site footer. These choices do not affect essential site functions or loan-application consent.
+            </p>
+          </div>
+
         </div>
       </div>
     </div>
