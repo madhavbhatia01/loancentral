@@ -12,10 +12,10 @@ export default function PrivacyPage() {
             Legal &amp; Data Protection
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold hm-text-ink">
-            Consent-First Privacy Policy
+            Privacy Policy
           </h1>
           <p className="text-xs hm-text-muted">
-            Last Updated: August 2026 | Compliant with RBI Digital Lending Guidelines
+            Last Updated: 10 December 2026
           </p>
         </div>
 
@@ -86,10 +86,11 @@ export default function PrivacyPage() {
           <div className="space-y-3">
             <h2 className="text-lg font-bold hm-text-ink flex items-center gap-2">
               <Eye className="w-5 h-5 hm-text-blue" />
-              6. Cookies &amp; Optional Analytics
+              6. Website Analytics &amp; Cookies
             </h2>
             <p>
-              LoanCentral uses browser storage to remember your cookie choice. Optional analytics starts only after you select “Accept analytics.” If you later select “Reject optional,” we update Google’s consent signals to deny analytics and advertising storage. You can change your choice at any time using “Cookie settings” in the site footer. These choices do not affect essential site functions or loan-application consent.
+              LoanCentral uses Google Analytics 4 to measure website visits and usage automatically. This may collect page views, session statistics, approximate location, browser and device information, and interactions with pages. Google Analytics uses first-party cookies, including the “_ga” cookie, to distinguish visitors and sessions. Advertising storage, Google Signals and ad personalization are disabled. Analytics runs by default, but you can turn it off at any time using “Turn off analytics” in the site footer; your preference is saved in this browser. For details about Google’s data processing, see{" "}
+              <a href="https://policies.google.com/privacy" className="underline text-blue-700" target="_blank" rel="noreferrer">Google’s Privacy Policy</a>.
             </p>
           </div>
 

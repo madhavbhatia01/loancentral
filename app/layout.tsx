@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
-import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 import "./hum-theme.css";
 import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
@@ -63,7 +62,6 @@ export default function RootLayout({
       <body className="hum-site antialiased hm-bg-paper hm-text-ink min-h-screen flex flex-col overflow-x-clip w-full">
         <GoogleAnalytics />
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
-        <CookieConsent />
       </body>
     </html>
   );
