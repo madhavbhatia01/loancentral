@@ -67,9 +67,9 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                   />
                   {post.id !== "best-site-for-personal-loan" && <Link href={`/blog/${post.id}/`} className="absolute inset-0" aria-label={`Read ${post.title}`} />}
                   {post.id === "best-site-for-personal-loan" && (
-                    <span className="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-slate-950/20 to-transparent">
+                    <span className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/25 to-transparent">
                       <span className="absolute left-3 top-3 sm:left-4 sm:top-4"><LoanCentralLogo size="sm" lightMode /></span>
-                      <a href="https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=best-site-for-personal-loan&utm_content=check_now_image" target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" className="absolute inset-y-0 left-0 flex w-[60%] flex-col items-start justify-end gap-2 pb-3 pl-3 pt-10 sm:pl-4"><span className="max-w-[13ch] text-white text-[18px] sm:text-2xl font-black leading-[1.08] drop-shadow-md">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-black text-slate-950">Check Now →</span></a>
+                      <a href="https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=best-site-for-personal-loan&utm_content=check_now_image" target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" className="absolute inset-y-0 left-0 flex w-[52%] min-w-0 flex-col items-start justify-end gap-2 pb-3 pl-3 pt-10 sm:pl-4"><span className="max-w-[10ch] text-white text-[16px] sm:text-[clamp(16px,2vw,24px)] font-black leading-[1.05] drop-shadow-md">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-black text-white shadow-md">Check Now →</span></a>
                     </span>
                   )}
                 </div>
