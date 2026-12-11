@@ -8,14 +8,14 @@ export default function LoanFor30kSalary() {
     <SalaryLoanPage
       salaryAmount={30000}
       salaryFormatted="₹30,000"
-      maxLoanAmount={60000}
-      maxLoanFormatted="₹60,000"
+      maxLoanAmount={75000}
+      maxLoanFormatted="₹75,000"
       imagePath="/images/salary-30k-approved.jpg"
       imageAlt="Happy Indian professional showing phone screen with ₹30,000 loan approved"
       heroHeadline="Instant Personal Loans for ₹30,000 Salary"
-      heroSubtitle="Get ₹10,000 to ₹60,000 personal credit with your monthly salary of ₹30,000. Settle comfortably in a single bullet repayment at 30, 40, or 50 days aligned with your next paycheck."
+      heroSubtitle="Get ₹10,000 to ₹75,000 personal credit with your monthly salary of ₹30,000. Settle comfortably in a single bullet repayment at 30, 40, or 50 days aligned with your next paycheck."
       keyHighlights={[
-        "Pre-qualified loan limits up to ₹60,000 for ₹30,000 net monthly earners.",
+        "Pre-qualified loan limits up to ₹75,000 for ₹30,000 net monthly earners.",
         "Zero multi-year EMI locks—repay in 1 bullet settlement on salary day.",
         "Transparent fee breakdown shown before you sign the digital agreement.",
         "Consent-first verification: no bureau enquiry without explicit OTP.",
@@ -29,7 +29,7 @@ export default function LoanFor30kSalary() {
       faqs={[
         {
           q: "How much loan can I get on a ₹30,000 monthly salary?",
-          a: "With a verified net take-home salary of ₹30,000, you are eligible to apply for ₹10,000 up to ₹60,000 for 30, 40, or 50 days based on partner NBFC credit policy.",
+          a: "With a verified net take-home salary of ₹30,000, you are eligible to apply for ₹10,000 up to ₹75,000 for 30, 40, or 50 days based on partner NBFC credit policy.",
         },
         {
           q: "What is the repayment structure on a 30k salary loan?",

@@ -78,10 +78,10 @@ const AMOUNT_PAGES: GuidePageEntry[] = [30000, 50000, 60000].map((amount) => ({
 }));
 
 const SALARIED_GUIDE_PAGES: GuidePageEntry[] = [
-  ["salary-loan-on-30000-monthly-income", "Personal Loan on ₹30,000 Monthly Salary", "Eligibility, documents, and repayment planning up to ₹60,000 for ₹30,000+ salaried applicants.", "₹30,000 Salary Loan Guide", "Minimum salary tier overview"],
+  ["salary-loan-on-30000-monthly-income", "Personal Loan on ₹30,000 Monthly Salary", "Eligibility, documents, and repayment planning up to ₹75,000 for ₹30,000+ salaried applicants.", "₹30,000 Salary Loan Guide", "Minimum salary tier overview"],
   ["salary-loan-on-40000-monthly-income", "Personal Loan on ₹40,000 Monthly Salary", "Eligibility checks, EMI planning, and documentation for ₹40,000 monthly salary earners.", "₹40,000 Salary Loan Guide", "Salaried repayment planning"],
   ["salary-loan-on-50000-monthly-income", "Personal Loan on ₹50,000 Monthly Salary", "Compare tenure comfort and total cost for salaried applicants earning ₹50,000 per month.", "₹50,000 Salary Loan Guide", "Balanced tenure & affordability"],
-  ["salary-loan-on-60000-monthly-income", "Personal Loan on ₹60,000 Monthly Salary", "Understand lender review, KYC, and safe borrowing up to ₹60,000 on a ₹60,000 salary.", "₹60,000 Salary Loan Guide", "Up to ₹60,000 short-term credit"],
+  ["salary-loan-on-60000-monthly-income", "Personal Loan on ₹75,000 Monthly Salary", "Understand lender review, KYC, and safe borrowing up to ₹75,000 on a ₹75,000 salary.", "₹75,000 Salary Loan Guide", "Up to ₹75,000 short-term credit"],
   ["personal-loan-for-salaried-women", "Personal Loan for Salaried Women", "Transparent personal loan checklist and RBI-safety guide for salaried women applicants.", "Salaried Women Guide", "Women salary & KYC checklist"],
 ].map(([slug, title, description, shortLabel, shortSub]) => ({
   path: `/${slug}`,
@@ -326,7 +326,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
   ...EXTRA_CIBIL_SCORES.map((score) => ({
     path: `/personal-loan-with-${score}-cibil-score`,
     title: `Personal Loan with ${score} CIBIL Score`,
-    description: `Eligibility checks, documents, affordability, and safer borrowing steps up to ₹60,000 for salaried applicants with a ${score} CIBIL score.`,
+    description: `Eligibility checks, documents, affordability, and safer borrowing steps up to ₹75,000 for salaried applicants with a ${score} CIBIL score.`,
     hubPath: "/cibil-guides",
     hubTitle: "CIBIL Score Guides",
     shortLabel: `${score} CIBIL Score Guide`,
@@ -337,7 +337,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
   {
     path: "/personal-loan-for-salaried-with-low-cibil-score",
     title: "Personal Loan for Salaried Persons with Low CIBIL Score",
-    description: "Practical eligibility, salary-slip verification, and RBI-safe borrowing steps up to ₹60,000 for salaried applicants with a low CIBIL score.",
+    description: "Practical eligibility, salary-slip verification, and RBI-safe borrowing steps up to ₹75,000 for salaried applicants with a low CIBIL score.",
     hubPath: "/cibil-guides",
     hubTitle: "CIBIL Score Guides",
     shortLabel: "Salaried Low CIBIL Guide",
@@ -348,7 +348,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     {
       path: `/personal-loan-in-${citySlug}-for-low-cibil-score`,
       title: `Personal Loan in ${city} for Low CIBIL Score`,
-      description: `Explore low-CIBIL personal loan options up to ₹60,000 for salaried residents in ${city}, with KYC and lender safety checks.`,
+      description: `Explore low-CIBIL personal loan options up to ₹75,000 for salaried residents in ${city}, with KYC and lender safety checks.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `Low CIBIL Loan in ${city}`,
@@ -362,7 +362,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     {
       path: `/personal-loan-for-salaried-with-low-cibil-score-in-${citySlug}`,
       title: `Personal Loan for Salaried with Low CIBIL Score in ${city}`,
-      description: `Salaried personal loan guide up to ₹60,000 in ${city} for applicants with a low CIBIL score, covering salary credits and KFS checks.`,
+      description: `Salaried personal loan guide up to ₹75,000 in ${city} for applicants with a low CIBIL score, covering salary credits and KFS checks.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `Salaried Low CIBIL — ${city}`,
@@ -376,7 +376,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     {
       path: `/personal-loan-for-women-with-low-cibil-score-in-${citySlug}`,
       title: `Personal Loan for Women with Low CIBIL Score in ${city}`,
-      description: `Salaried women personal loan guide up to ₹60,000 in ${city} for applicants with a low CIBIL score.`,
+      description: `Salaried women personal loan guide up to ₹75,000 in ${city} for applicants with a low CIBIL score.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `Women Low CIBIL — ${city}`,
@@ -391,7 +391,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
       {
         path: `/personal-loan-with-${score}-cibil-score-in-${citySlug}`,
         title: `Personal Loan with ${score} CIBIL Score in ${city}`,
-        description: `Review eligibility, documents, and repayment planning up to ₹60,000 for a ${score} CIBIL score in ${city}.`,
+        description: `Review eligibility, documents, and repayment planning up to ₹75,000 for a ${score} CIBIL score in ${city}.`,
         hubPath: "/cibil-guides",
         hubTitle: "CIBIL Score Guides",
         shortLabel: `${score} CIBIL in ${city}`,
@@ -406,7 +406,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
       {
         path: `/personal-loan-for-salaried-with-${score}-cibil-score-in-${citySlug}`,
         title: `Personal Loan for Salaried with ${score} CIBIL Score in ${city}`,
-        description: `Salaried personal loan guide up to ₹60,000 in ${city} for applicants with a ${score} CIBIL score.`,
+        description: `Salaried personal loan guide up to ₹75,000 in ${city} for applicants with a ${score} CIBIL score.`,
         hubPath: "/cibil-guides",
         hubTitle: "CIBIL Score Guides",
         shortLabel: `Salaried ${score} CIBIL — ${city}`,
@@ -422,7 +422,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     ...LOW_CIBIL_SALARIES.map((salary) => ({
       path: `/personal-loan-in-${citySlug}-on-${salary}-salary-for-low-cibil-score`,
       title: `Personal Loan in ${city} on ₹${salary.toLocaleString("en-IN")} Salary for Low CIBIL Score`,
-      description: `Explore personal loan options up to ₹60,000 in ${city} on a ₹${salary.toLocaleString("en-IN")} monthly salary with a low CIBIL score.`,
+      description: `Explore personal loan options up to ₹75,000 in ${city} on a ₹${salary.toLocaleString("en-IN")} monthly salary with a low CIBIL score.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `₹${salary.toLocaleString("en-IN")} Low CIBIL — ${city}`,
@@ -436,7 +436,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     ...LOW_CIBIL_PURPOSES.map(([purposeSlug, purposeLabel]) => ({
       path: `/personal-loan-for-${purposeSlug}-with-low-cibil-score-in-${citySlug}`,
       title: `${purposeLabel} Loan with Low CIBIL Score in ${city}`,
-      description: `Plan a ${purposeLabel.toLowerCase()} personal loan up to ₹60,000 in ${city} with a low CIBIL score.`,
+      description: `Plan a ${purposeLabel.toLowerCase()} personal loan up to ₹75,000 in ${city} with a low CIBIL score.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `${purposeLabel} Low CIBIL — ${city}`,
@@ -450,7 +450,7 @@ export const EXTRA_CIBIL_PSEO_PAGES: GuidePageEntry[] = [
     ...LOW_CIBIL_INTENTS.map(([intentSlug, intentLabel]) => ({
       path: `/${intentSlug}-in-${citySlug}-with-low-cibil-score`,
       title: `${intentLabel} in ${city} with Low CIBIL Score`,
-      description: `Check eligibility and RBI-safe steps for an ${intentLabel.toLowerCase()} up to ₹60,000 in ${city} with a low CIBIL score.`,
+      description: `Check eligibility and RBI-safe steps for an ${intentLabel.toLowerCase()} up to ₹75,000 in ${city} with a low CIBIL score.`,
       hubPath: "/cibil-guides",
       hubTitle: "CIBIL Score Guides",
       shortLabel: `${intentLabel} Low CIBIL — ${city}`,
@@ -546,13 +546,13 @@ export const TRENDING_FINTECH_PSEO_PAGES: GuidePageEntry[] = [
   ["/rbi-approved-loan-app", "RBI Approved Loan Apps in India: How to Verify Digital Lenders", "Compare how RBI-registered NBFC lending apps verify KYC digitally, share transparent KFS disclosures, and avoid advance-fee scams.", "RBI Approved Loan Apps", "Verify regulated NBFC apps", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
   ["/safe-personal-loan-apps-india", "Safe Personal Loan Apps in India: Privacy & Zero Advance Fee Check", "Checklist for choosing safe RBI-compliant personal loan apps in India without contact harvesting or upfront deposit traps.", "Safe Personal Loan Apps", "Privacy & zero upfront fee", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
   ["/key-fact-statement-kfs-loan-guide", "Key Fact Statement (KFS) in Loan Apps: Check APR & Fees Upfront", "Learn how to inspect RBI-mandated Key Fact Statements for exact APR, processing fee, tenure, and total repayment before e-signing.", "Key Fact Statement Guide", "Check APR & fees upfront", "/loan-app-safety", "Loan-App Safety Reviews", TRUST_IMAGE],
-  ["/instant-loan-online", "Instant Loan Online in India: Fast Paperless Approval Guide", "Understand how instant digital personal loans up to ₹60,000 work for salaried individuals using Aadhaar e-KYC and PAN verification.", "Instant Loan Online", "Fast paperless salaried guide", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
-  ["/small-ticket-personal-loan", "Small Ticket Personal Loan (Up to ₹60,000) for Salaried Employees", "Compare short-term small-ticket personal loans up to ₹60,000 designed for unexpected month-end expenses and medical needs.", "Small Ticket Loan", "Up to ₹60,000 salaried guide", "/loan-by-amount", "Personal Loans by Amount", TRENDING_GUIDE_IMAGE],
+  ["/instant-loan-online", "Instant Loan Online in India: Fast Paperless Approval Guide", "Understand how instant digital personal loans up to ₹75,000 work for salaried individuals using Aadhaar e-KYC and PAN verification.", "Instant Loan Online", "Fast paperless salaried guide", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/small-ticket-personal-loan", "Small Ticket Personal Loan (Up to ₹75,000) for Salaried Employees", "Compare short-term small-ticket personal loans up to ₹75,000 designed for unexpected month-end expenses and medical needs.", "Small Ticket Loan", "Up to ₹75,000 salaried guide", "/loan-by-amount", "Personal Loans by Amount", TRENDING_GUIDE_IMAGE],
   ["/emergency-cash-loan-india", "Emergency Cash Loan in India: Safe Same-Day Disbursal Checklist", "Steps to get an emergency personal loan quickly with direct bank disbursal while avoiding predatory instant-cash apps.", "Emergency Cash Loan", "Safe urgent funding checklist", "/loan-purpose", "Loan Purpose Guides", TRENDING_GUIDE_IMAGE],
   ["/quick-disbursal-personal-loan", "Quick Disbursal Personal Loan via Direct Bank Transfer", "See what speeds up digital loan verification—clean salary-credit bank statements, verified PAN-Aadhaar, and clear e-NACH setup.", "Quick Disbursal Loan", "Direct bank transfer checklist", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
   ["/aadhaar-pan-personal-loan", "Personal Loan Using PAN & Aadhaar e-KYC: Process & Rules", "Learn how paperless Aadhaar OTP e-KYC and PAN verification streamline salaried loan applications without physical visits.", "Aadhaar & PAN Loan Guide", "Paperless e-KYC process", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
   ["/account-aggregator-instant-loan", "Paperless Personal Loan via Account Aggregator & Bank Statement", "How RBI-licensed Account Aggregator consent lets salaried applicants share encrypted bank statements securely in seconds.", "Account Aggregator Loan", "Consent-based bank verification", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
-  ["/salary-advance-loan-india", "Salary Advance Personal Loan for Corporate & Salaried Staff", "Bridge month-end cash flow gaps safely with regulated short-term salary advance personal loans up to ₹60,000.", "Salary Advance Loan", "Month-end cash gap planning", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
+  ["/salary-advance-loan-india", "Salary Advance Personal Loan for Corporate & Salaried Staff", "Bridge month-end cash flow gaps safely with regulated short-term salary advance personal loans up to ₹75,000.", "Salary Advance Loan", "Month-end cash gap planning", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
   ["/pre-approved-personal-loan-check", "Pre-Approved Personal Loan Offers: Soft Enquiry vs Hard CIBIL Check", "Understand how indicative soft checks differ from formal hard credit bureau enquiries before accepting any pre-approved offer.", "Pre-Approved Loan Guide", "Soft vs hard bureau checks", "/cibil-guides", "CIBIL Score Guides", TRENDING_GUIDE_IMAGE],
   ["/personal-loan-without-physical-paperwork", "100% Paperless Digital Personal Loan Without Physical Documents", "How digital KYC, CKYC, and net-banking salary verification eliminate physical branch visits for salaried borrowers.", "100% Paperless Loan", "Zero physical branch paperwork", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],
   ["/personal-loan-apply-online-india", "Personal Loan Apply Online in India: Step-by-Step Digital Guide", "Complete application walkthrough covering eligibility checks, KFS review, e-NACH mandate setup, and bank disbursal.", "Apply Personal Loan Online", "Step-by-step digital flow", "/borrower-guides", "Borrower Guides", TRENDING_GUIDE_IMAGE],

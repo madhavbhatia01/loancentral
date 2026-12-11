@@ -105,7 +105,7 @@ function createPhoneScreenSvg(w, h) {
 
         <!-- Row 3: Loan Range -->
         <text x="10" y="68" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">LOAN RANGE</text>
-        <text x="${w - 46}" y="68" text-anchor="end" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#0F172A">₹10,000 – ₹60,000</text>
+        <text x="${w - 46}" y="68" text-anchor="end" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#0F172A">₹10,000 – ₹75,000</text>
 
         <line x1="10" y1="76" x2="${w - 46}" y2="76" stroke="#CBD5E1" stroke-width="0.6" stroke-dasharray="2 2" />
 

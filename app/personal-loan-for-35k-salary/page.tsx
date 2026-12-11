@@ -8,12 +8,12 @@ export default function LoanFor35kSalary() {
     <SalaryLoanPage
       salaryAmount={35000}
       salaryFormatted="₹35,000"
-      maxLoanAmount={60000}
-      maxLoanFormatted="₹60,000"
+      maxLoanAmount={75000}
+      maxLoanFormatted="₹75,000"
       imagePath="/images/salary-35k-approved.jpg"
       imageAlt="Happy Indian professional showing smartphone screen with approved loan"
       heroHeadline="Instant Personal Loans for ₹35,000 Salary"
-      heroSubtitle="Unlock ₹10,000 to ₹60,000 personal credit tailored for ₹35,000 salary earners. Enjoy seamless paperless verification and single bullet settlement on day 30, 40, or 50."
+      heroSubtitle="Unlock ₹10,000 to ₹75,000 personal credit tailored for ₹35,000 salary earners. Enjoy seamless paperless verification and single bullet settlement on day 30, 40, or 50."
       keyHighlights={[
         "Instant approval pathway for salaried employees earning ₹35,000/month.",
         "Choose flexible terms of 30, 40, or 50 days matching your exact salary schedule.",
@@ -29,7 +29,7 @@ export default function LoanFor35kSalary() {
       faqs={[
         {
           q: "What is the maximum loan limit on a ₹35,000 salary?",
-          a: "Eligible borrowers earning ₹35,000 monthly can access up to ₹60,000 with tenures of 30, 40, or 50 days.",
+          a: "Eligible borrowers earning ₹35,000 monthly can access up to ₹75,000 with tenures of 30, 40, or 50 days.",
         },
         {
           q: "Will taking this loan lock me into multi-year interest payments?",

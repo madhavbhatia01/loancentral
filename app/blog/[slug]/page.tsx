@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import EMICalculator from "@/components/EMICalculator";
 import LoanCentralLogo from "@/components/LoanCentralLogo";
+import BestLoanSiteExplorer from "@/components/BestLoanSiteExplorer";
+import { bestLoanSitePages } from "@/src/data/best-loan-site-pages";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
 
 export function generateStaticParams() {
@@ -29,6 +31,16 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   if (!post) notFound();
 
   const applyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=website&utm_campaign=${encodeURIComponent(post.id)}`;
+  const imageApplyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog&utm_campaign=${encodeURIComponent(post.id)}&utm_content=check_now_image`;
+  const isBestSiteGuide = post.id === "best-site-for-personal-loan";
+  const bestSiteRelatedSlugs = [
+    "best-site-for-personal-loan-in-india", "best-site-for-personal-loan-in-delhi", "best-site-for-personal-loan-in-mumbai",
+    "best-site-for-short-term-personal-loan-in-india", "best-site-for-one-month-personal-loan-in-india",
+    "best-site-for-seven-days-personal-loan-in-india", "best-site-for-forty-days-personal-loan-in-india",
+    "best-site-for-fifty-days-personal-loan-in-india", "best-site-for-salaried-personal-loan-in-india",
+    "best-site-for-women-personal-loan-in-india",
+  ];
+  const bestSiteRelated = bestSiteRelatedSlugs.map((relatedSlug) => bestLoanSitePages.find((page) => page.slug === relatedSlug)).filter((page) => page !== undefined);
 
   if (slug === "loancentral-app") {
     const url = "https://loancentral.in/blog/loancentral-app/";
@@ -94,15 +106,33 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </header>
 
         <a
-          href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=${encodeURIComponent(post.id)}`}
+          href={isBestSiteGuide ? imageApplyUrl : `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=${encodeURIComponent(post.id)}`}
           className="block relative group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs"
-          aria-label={`Apply on Credit91 — ${post.title}`}
+          aria-label={isBestSiteGuide ? "Check options on Credit91" : `Apply on Credit91 — ${post.title}`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <img src={post.image} alt={post.title} className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src={post.image} alt={isBestSiteGuide ? "Young family comparing personal loan information together at home" : post.title} className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
           <span className="absolute top-3 left-3 inline-flex items-center">
             <LoanCentralLogo size="sm" lightMode />
           </span>
+          {isBestSiteGuide && <span className="absolute inset-y-0 left-0 flex w-[43%] flex-col items-start justify-center gap-3 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent pl-3 sm:gap-5 sm:pl-7"><span className="max-w-[12ch] text-left text-lg font-black leading-tight text-white drop-shadow-lg sm:text-4xl">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="inline-flex min-h-10 items-center gap-1 rounded-full bg-amber-300 px-3 py-2 text-xs font-black text-slate-950 shadow-lg transition group-hover:scale-105 group-hover:bg-amber-200 sm:min-h-11 sm:px-5 sm:text-base">Check Now <ArrowRight className="h-4 w-4" /></span></span>}
         </a>
+
+        {isBestSiteGuide && <section className="overflow-hidden rounded-3xl border border-teal-200 bg-gradient-to-br from-white via-teal-50 to-blue-50 p-5 text-slate-900 shadow-sm sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">Featured platform to consider</p>
+          <h2 className="mt-2 text-2xl font-black leading-tight sm:text-3xl">Could Credit91 be your best option?</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">Credit91 offers a digital application journey through lending partners. It publishes its platform role, partner disclosures and loan terms to review before deciding. Your actual offer depends on the lender’s assessment.</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[
+              ["No upfront deposit", "Credit91 says it does not charge upfront membership fees or security deposits."],
+              ["Digital process", "Applications, verification and documents can be handled online; timing depends on the lender."],
+              ["Check the KFS", "The lending partner provides the actual APR, fees, tenure and repayment terms before acceptance."],
+            ].map(([heading, body]) => <div key={heading} className="rounded-2xl border border-teal-200 bg-white p-4 shadow-sm"><CheckCircle2 className="h-5 w-5 text-teal-600" /><h3 className="mt-3 font-bold">{heading}</h3><p className="mt-2 text-xs leading-relaxed text-slate-600">{body}</p></div>)}
+          </div>
+          <details className="mt-5 rounded-xl border border-teal-200 bg-white p-4"><summary className="cursor-pointer font-semibold">Will Credit91 check my CIBIL score?</summary><p className="mt-2 text-sm leading-relaxed text-slate-600">Credit91’s terms say it or its lending partner may verify information through credit information companies with applicable consent. A formal lender assessment may include a credit check; never assume “no CIBIL check.”</p></details>
+          <div className="mt-5 flex flex-wrap items-center gap-3"><a href={imageApplyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-5 py-3 font-black text-slate-950 hover:bg-amber-200">Check Now <ArrowRight className="h-4 w-4" /></a><a href="https://credit91.com/disclaimer/" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-700 underline hover:text-teal-900">Read Credit91 disclosures</a></div>
+        </section>}
 
         <div className="space-y-5">
           {post.sections.map((sec, idx) => (
@@ -116,7 +146,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                   </li>
                 ))}
               </ul>
-              {idx === 0 && (
+              {idx === 0 && post.id !== "best-site-for-personal-loan" && (
                 <div className="pt-2 space-y-2">
                   <div className="flex justify-between text-xs font-bold text-slate-700">
                     <span>RBI Digital Lending &amp; KFS Compliance Score</span>
@@ -131,19 +161,33 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           ))}
         </div>
 
+        {post.id === "best-site-for-personal-loan" && <>
+          <BestLoanSiteExplorer />
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm">
+            <h2 className="text-xl font-black text-slate-900">What to compare before choosing</h2>
+            <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm"><thead><tr className="border-b border-slate-200 text-slate-600"><th className="py-3 pr-4">Check</th><th className="py-3">Where to find it</th></tr></thead><tbody className="divide-y divide-slate-100">{[["Actual lender", "Legal disclosures and KFS"], ["APR and fees", "KFS, not a banner rate"], ["Monthly and total repayment", "KFS repayment schedule"], ["Complaint contact", "Lender and platform support pages"], ["Data use", "Privacy policy and consent screen"]].map(([label, where]) => <tr key={label}><th className="py-3 pr-4 font-semibold">{label}</th><td className="py-3 text-slate-600">{where}</td></tr>)}</tbody></table></div>
+            <p className="mt-4 text-sm text-slate-600">Credit91 says it is a lending service provider, not a bank or NBFC. You can <a className="font-semibold text-teal-700 underline" href="https://credit91.com/terms/" target="_blank" rel="noopener noreferrer">review its terms</a> and compare any actual lender offer with alternatives. No independent ranking establishes a single best site for everyone.</p>
+          </section>
+        </>}
+
         <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3 shadow-sm">
           <h2 className="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-teal-600 pl-3">
             Frequently Asked Questions
           </h2>
           <div className="divide-y divide-slate-200">
-            {[
+            {(post.id === "best-site-for-personal-loan" ? [
+              ["Is there one best site for a personal loan?", "No. The right choice depends on the actual lender offer, total cost, repayment capacity and service information."],
+              ["Is Credit91 itself a lender?", "No. Credit91 describes itself as a lending service provider; its lending partners decide whether to make an offer and on what terms."],
+              ["What matters more than a low advertised rate?", "Compare the APR, fees, repayment schedule and total payable in the lender's Key Fact Statement (KFS)."],
+              ["Can a personal loan site guarantee approval or a short tenure?", "No. Eligibility and available tenures depend on the lending partner's assessment and written offer."],
+            ] : [
               ["How does RBI registration work for LoanCentral?", "LoanCentral (loancentral.in) is a digital Lending Service Provider (LSP) partnering with RBI-registered NBFCs. The exact NBFC name is disclosed in your Key Fact Statement (KFS)."],
               ["What is a Key Fact Statement (KFS)?", "An RBI-mandated upfront summary showing your exact APR, processing fee, tenure, and total repayment before you give consent."],
               ["Does checking eligibility affect my credit score?", "Initial soft eligibility checks do not reduce your credit score; only a formal lender application triggers a hard enquiry."],
               ["What documents are required for paperless digital KYC?", "Valid PAN card, Aadhaar for OTP e-KYC, and recent bank statements showing regular salary credits."],
               ["Does LoanCentral charge any upfront or advance fee?", "No. Regulated NBFC lenders never ask for advance cash deposits or upfront fees prior to loan disbursal."],
               ["How is the loan disbursed and how can I escalate a complaint?", "Funds are credited directly from the regulated NBFC to your verified bank account, and unresolved issues can be escalated to the lender's grievance officer or RBI CMS."],
-            ].map(([q, a]) => (
+            ]).map(([q, a]) => (
               <details key={q} className="py-3 group">
                 <summary className="font-bold text-sm sm:text-base text-slate-900 cursor-pointer flex items-center justify-between gap-3">
                   <span>{q}</span>
@@ -157,17 +201,17 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
         <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 space-y-3 shadow-sm">
           <h2 className="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-teal-600 pl-3">
-            Related Guides &amp; References
+            {isBestSiteGuide ? "Explore by location and need" : "Related Guides & References"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {[
+            {(isBestSiteGuide ? bestSiteRelated.map((page) => ({ href: `/blog/best-site/${page.slug}/`, label: page.title })) : [
               { href: "/blog/instant-loan-for-low-cibil-score", label: "Instant Loan for Low CIBIL Score" },
               { href: "/blog/emergency-loan-for-low-cibil-score", label: "Emergency Loan for Low CIBIL Score" },
               { href: "/blog/personal-loan-for-low-cibil-score-in-delhi", label: "Personal Loan for Low CIBIL Score in Delhi" },
               { href: "/blog/personal-loan-for-511-cibil-score", label: "Personal Loan for 511 CIBIL Score" },
               { href: "/blog/personal-loan-for-512-cibil-score", label: "Personal Loan for 512 CIBIL Score" },
               { href: "/blog/personal-loan-for-513-cibil-score", label: "Personal Loan for 513 CIBIL Score" },
-            ].map((ref) => (
+            ]).map((ref) => (
               <Link
                 key={ref.href}
                 href={ref.href}

@@ -5,7 +5,7 @@ import FintechLoanPage from "@/components/FintechLoanPage";
 export const metadata: Metadata = {
   title: "Personal Loan | Transparent Online Personal Loans for Salaried | LoanCentral",
   description:
-    "Apply online for transparent personal loans from ₹5,000 to ₹60,000 for salaried employees in India. Real-time EMI calculator, 100% paperless digital e-KYC, and instant disbursal via Credit 91.",
+    "Apply online for transparent personal loans from ₹5,000 to ₹75,000 for salaried employees in India. Real-time EMI calculator, 100% paperless digital e-KYC, and instant disbursal via Credit 91.",
   keywords: [
     "personal loan",
     "personal loans for salaried",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Personal Loan | Transparent Online Personal Loans for Salaried | LoanCentral",
     description:
-      "Access transparent personal loans from ₹5,000 to ₹60,000. 100% digital verification, real-time EMI estimation, and zero advance fees via regulated lending partner Credit 91.",
+      "Access transparent personal loans from ₹5,000 to ₹75,000. 100% digital verification, real-time EMI estimation, and zero advance fees via regulated lending partner Credit 91.",
     url: "https://loancentral.in/personal-loan/",
     siteName: "LoanCentral",
     locale: "en_IN",
@@ -51,7 +51,7 @@ export default function PersonalLoanHubPage() {
     "@type": "FinancialProduct",
     name: "Personal Loan for Salaried Professionals",
     description:
-      "Digital personal credit from ₹5,000 to ₹60,000 for salaried employees across India with flexible repayment tenures from 3 to 36 months or salary-cycle bullet repayments via regulated lending partner Credit 91.",
+      "Digital personal credit from ₹5,000 to ₹75,000 for salaried employees across India with flexible repayment tenures from 3 to 36 months or salary-cycle bullet repayments via regulated lending partner Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -65,7 +65,7 @@ export default function PersonalLoanHubPage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 5000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
     feesAndCommissionsSpecification:
       "Transparent annual percentage rate (APR) typically ranging from 18% to 36% per annum disclosed in Key Fact Statement. Zero upfront fees.",
@@ -107,7 +107,7 @@ export default function PersonalLoanHubPage() {
         name: "What is the maximum personal loan amount available?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Salaried borrowers can apply for loan amounts ranging between ₹5,000 and ₹60,000 based on their monthly salary and credit profile.",
+          text: "Salaried borrowers can apply for loan amounts ranging between ₹5,000 and ₹75,000 based on their monthly salary and credit profile.",
         },
       },
       {

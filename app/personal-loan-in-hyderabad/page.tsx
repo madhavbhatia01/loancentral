@@ -14,7 +14,7 @@ export default function HyderabadLoanPage() {
         stateName="Telangana"
         avgApprovalTime="10 Minutes"
         highlights={[
-          "personal loans from ₹10,000 to ₹60,000 for salaried tech and corporate professionals in Hyderabad.",
+          "personal loans from ₹10,000 to ₹75,000 for salaried tech and corporate professionals in Hyderabad.",
           "Single bullet settlement at 30, 40, or 50 days matching your monthly salary deposit.",
           "Paperless Aadhaar e-KYC and digital bank verification.",
           "Zero hidden platform fees and consent-first credit verification."

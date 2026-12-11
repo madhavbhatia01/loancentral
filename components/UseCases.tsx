@@ -16,7 +16,7 @@ export default function UseCases({ onApplyClick }: UseCasesProps) {
       icon: Wallet,
       tag: "Month-End Support",
       desc: "Cover unexpected mid-month expenses or delayed payments until your upcoming salary credit.",
-      amountRange: "₹10,000 – ₹60,000",
+      amountRange: "₹10,000 – ₹75,000",
       idealTenure: "30 or 40 Days",
     },
     {
@@ -24,7 +24,7 @@ export default function UseCases({ onApplyClick }: UseCasesProps) {
       icon: Stethoscope,
       tag: "Healthcare",
       desc: "Immediate funds for diagnostic tests, pharmacy bills, or emergency hospital room deposits.",
-      amountRange: "₹15,000 – ₹60,000",
+      amountRange: "₹15,000 – ₹75,000",
       idealTenure: "30, 40, or 50 Days",
     },
     {
@@ -40,7 +40,7 @@ export default function UseCases({ onApplyClick }: UseCasesProps) {
       icon: GraduationCap,
       tag: "Tuition / Exam",
       desc: "Pay semester fees, competitive exam application costs, or certification upskilling expenses.",
-      amountRange: "₹20,000 – ₹60,000",
+      amountRange: "₹20,000 – ₹75,000",
       idealTenure: "40 or 50 Days",
     },
     {

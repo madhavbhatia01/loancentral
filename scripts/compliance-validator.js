@@ -20,7 +20,7 @@ const PROHIBITED_PATTERNS = [
   { pattern: /no\s+verification\b/i, reason: "Prohibited claim: 'no verification'." },
   { pattern: /no\s+credit\s+assessment\b/i, reason: "Prohibited claim: 'no credit assessment'." },
   { pattern: /best\s+loan\s+company/i, reason: "Unsubstantiated claim: 'best loan company'." },
-  { pattern: /3,?000,?000/i, reason: "Out of range loan amount: ₹3,000,000 exceeds maximum product limit of ₹60,000." },
+  { pattern: /3,?000,?000/i, reason: "Out of range loan amount: ₹3,000,000 exceeds maximum product limit of ₹75,000." },
   { pattern: /(loans?\s+for|open\s+to|eligible\s+for|targeted\s+to)\s+self-employed/i, reason: "Product restriction: self-employed targeting not permitted on salaried city pages." },
   { pattern: /\bpay[- ]?days?\b/i, reason: "Forbidden regulatory red-flag term: 'payday'. Must use 'salary schedule', 'salary credit date', or 'single bullet settlement'." },
   { pattern: /\b(bridge\s+(your\s+)?(salary|gap|capital|funds?)|salary\s+gap\s+bridge|bridge\s+loans?)\b/i, reason: "Prohibited complex jargon: 'bridge'. Use simple, clear language like 'urgent expenses' or 'quick funds before next salary'." },

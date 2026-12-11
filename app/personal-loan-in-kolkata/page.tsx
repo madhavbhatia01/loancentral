@@ -14,7 +14,7 @@ export default function KolkataLoanPage() {
         stateName="West Bengal"
         avgApprovalTime="15 Minutes"
         highlights={[
-          "personal loans from ₹10,000 to ₹60,000 for salaried employees across Kolkata.",
+          "personal loans from ₹10,000 to ₹75,000 for salaried employees across Kolkata.",
           "Single bullet settlement at 30, 40, or 50 days.",
           "Paperless e-KYC with zero hidden charges.",
           "Direct transfer to salary bank account."

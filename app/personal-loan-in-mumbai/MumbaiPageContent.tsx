@@ -8,7 +8,7 @@ export default function MumbaiPageContent() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const highlights = [
-  "Transparent personal credit from ₹10,000 to ₹60,000 for salaried Mumbai professionals (min. ₹30,000 salary).",
+  "Transparent personal credit from ₹10,000 to ₹75,000 for salaried Mumbai professionals (min. ₹30,000 salary).",
   "Single bullet repayment across flexible tenures from 7 days up to 40–50 days timed to salary schedule.",
   "Paperless DigiLocker e-KYC and digital bank verification within minutes.",
   "100% upfront disclosure of APR and fees with zero advance fees.",

@@ -607,7 +607,7 @@ export default function FintechLoanPage({
               </div>
               <h3 className="text-base font-bold text-slate-900">Enter Loan Details</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Select your required loan amount (₹5,000–₹60,000) and repayment tenure using the EMI calculator.
+                Select your required loan amount (₹5,000–₹75,000) and repayment tenure using the EMI calculator.
               </p>
             </div>
 

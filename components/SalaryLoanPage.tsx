@@ -19,8 +19,8 @@ import RepaymentEstimator from "./RepaymentEstimator";
 interface SalaryLoanPageProps {
   salaryAmount: number; // e.g. 30000
   salaryFormatted: string; // e.g. "₹30,000"
-  maxLoanAmount: number; // e.g. 60000
-  maxLoanFormatted: string; // e.g. "₹60,000"
+  maxLoanAmount: number; // e.g. 75000
+  maxLoanFormatted: string; // e.g. "₹75,000"
   imagePath?: string;
   imageAlt?: string;
   heroHeadline: string;

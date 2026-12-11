@@ -12,6 +12,50 @@ export interface LoanCentralBlogPost {
 
 export const BLOG_POSTS: LoanCentralBlogPost[] = [
   {
+    id: "best-site-for-personal-loan",
+    category: "Borrower Guide",
+    readingTime: "6 min read",
+    title: "Best Site for a Personal Loan?",
+    summary: "There is no single best personal loan site for everyone. Learn how to verify the lender, compare the APR and total cost, and protect your information before applying.",
+    image: "/images/best-site-for-personal-loan.png",
+    badge: "Comparison Guide",
+    date: "Dec 2026",
+    sections: [
+      {
+        heading: "What Makes a Personal Loan Site Worth Considering?",
+        points: [
+          "The best option depends on your needs, repayment capacity and the actual offer. A familiar website name or attractive banner cannot tell you which loan is cheapest or suitable.",
+          "Look for the legal name of the bank or NBFC that would lend to you. A comparison platform or lending service provider is not necessarily the lender.",
+          "Check for a clear privacy policy, customer support details and a way to raise a complaint before sharing sensitive information."
+        ]
+      },
+      {
+        heading: "Compare the Offer, Not Just the Website",
+        points: [
+          "Read the Key Fact Statement (KFS) before accepting an offer. Compare the annual percentage rate (APR), processing fees, repayment schedule, penal charges and total amount payable.",
+          "A lower advertised interest rate may not mean a lower total cost. Compare offers using the same amount and repayment period, and check the final lender documents.",
+          "Choose a monthly payment that fits alongside rent, bills and existing debt. The lender decides eligibility and terms after assessing the application; no site can promise approval."
+        ]
+      },
+      {
+        heading: "Check Safety Before You Apply",
+        points: [
+          "Visit the website directly and verify the named lender through its official channels. Be cautious with links sent through unsolicited messages or lookalike domains.",
+          "Do not pay an advance deposit to an individual or unrelated account to unlock a loan. Stop if a site pressures you to act immediately or withholds the lender name or loan terms.",
+          "Review what personal data the site requests and why. Share documents only when you understand the purpose and the privacy policy."
+        ]
+      },
+      {
+        heading: "A Simple Final Checklist",
+        points: [
+          "Can you identify the actual bank or NBFC and find its grievance contact details?",
+          "Can you read the KFS and compare APR, fees, monthly payments and total repayment with another offer?",
+          "Can you afford the repayment without relying on another loan? If any answer is unclear, pause and verify it before proceeding."
+        ]
+      }
+    ]
+  },
+  {
     id: "loancentral-app",
     category: "App guide",
     readingTime: "5 min read",
@@ -447,7 +491,7 @@ export const BLOG_POSTS: LoanCentralBlogPost[] = [
       {
         heading: "Aligned with Your Monthly Salary",
         points: [
-          "Designed for salaried professionals bridging short-term expenses up to ₹60,000.",
+          "Designed for salaried professionals bridging short-term expenses up to ₹75,000.",
           "Clear due date and total repayment disclosed upfront in your Key Fact Statement (KFS).",
         ],
       },

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import LoanCentralLogo from "./LoanCentralLogo";
-import { Menu, X, ArrowRight, ShieldCheck, ChevronRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronRight } from "lucide-react";
 
 interface NavbarProps {
   onApplyClick?: () => void;
@@ -169,52 +169,6 @@ export default function Navbar({ onApplyClick, onMenuToggle }: NavbarProps) {
               >
                 <X className="w-5 h-5" />
               </button>
-            </div>
-
-            {/* Salaried Highlight Pill inside Drawer */}
-            <div className="mx-5 mt-4 p-3 rounded-xl hm-bg-blue-soft border hm-border-blue flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 hm-text-blue flex-shrink-0" />
-              <div className="text-[11px] leading-tight hm-text-blue font-medium">
-                <strong className="hm-text-blue">Salaried Professionals:</strong> ₹10K–₹60K for 30, 40, or 50 days.
-              </div>
-            </div>
-
-            {/* Quick Salary Bracket Links inside Mobile Drawer */}
-            <div className="mx-5 mt-3 p-3 rounded-xl hm-bg-paper-soft border hm-border-rule">
-              <div className="text-[10px] font-bold hm-text-muted mb-2 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 hm-text-coral" />
-                <span>Loans by Salary Bracket</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                <Link
-                  href="/personal-loan-for-30k-salary"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
-                >
-                  ₹30k Salary
-                </Link>
-                <Link
-                  href="/personal-loan-for-35k-salary"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
-                >
-                  ₹35k Salary
-                </Link>
-                <Link
-                  href="/personal-loan-for-40k-salary"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
-                >
-                  ₹40k Salary
-                </Link>
-                <Link
-                  href="/personal-loan-for-50k-salary"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg hm-bg-card border hm-border-rule hm-text-ink-soft hm-link-hover text-center"
-                >
-                  ₹50k+ Salary
-                </Link>
-              </div>
             </div>
 
             {/* Navigation Rows */}

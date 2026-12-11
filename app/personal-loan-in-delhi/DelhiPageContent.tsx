@@ -8,7 +8,7 @@ export default function DelhiPageContent() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const delhiHighlights = [
-    "Loan options from ₹10,000 to ₹60,000 for salaried employees with ₹30,000+ monthly income.",
+    "Loan options from ₹10,000 to ₹75,000 for salaried employees with ₹30,000+ monthly income.",
     "Repayment structured as a single bullet settlement with flexible tenures from 7 days up to 40 to 50 days on your scheduled salary credit date.",
     "Paperless digital e-KYC using Aadhaar DigiLocker and digital salary account statements.",
     "Zero upfront registration, processing, or subscription charges ever charged.",

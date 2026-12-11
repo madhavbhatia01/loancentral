@@ -14,7 +14,7 @@ export default function ChennaiLoanPage() {
         stateName="Tamil Nadu"
         avgApprovalTime="12 Minutes"
         highlights={[
-          "salaried personal loans from ₹10,000 to ₹60,000 across Chennai.",
+          "salaried personal loans from ₹10,000 to ₹75,000 across Chennai.",
           "Settle on your upcoming salary date in a single bullet repayment.",
           "Paperless e-KYC with zero branch visits.",
           "Disbursal from RBI-regulated NBFC partners directly to bank account."

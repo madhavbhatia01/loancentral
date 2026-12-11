@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
+import LoanCentralLogo from "@/components/LoanCentralLogo";
 
 export default function BlogSection({ compact = false }: { compact?: boolean }) {
   const articles = BLOG_POSTS.filter(
@@ -55,7 +56,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                 className="group relative flex flex-col hm-bg-card rounded-2xl border hm-border-rule shadow-xs hm-hover-border-blue hover:shadow-lg transition-colors duration-300 overflow-hidden"
               >
                 {/* 16:9 Image Area with Person happily showing phone with loan approval */}
-                <Link href={`/blog/${post.id}/`} className="block relative aspect-[16/9] w-full hm-bg-paper-deep overflow-hidden">
+                <div className="block relative aspect-[16/9] w-full hm-bg-paper-deep overflow-hidden">
                   <Image
                     src={post.image}
                     alt={post.title}
@@ -64,7 +65,14 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center"
                   />
-                </Link>
+                  {post.id !== "best-site-for-personal-loan" && <Link href={`/blog/${post.id}/`} className="absolute inset-0" aria-label={`Read ${post.title}`} />}
+                  {post.id === "best-site-for-personal-loan" && (
+                    <span className="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-slate-950/20 to-transparent">
+                      <span className="absolute left-3 top-3 sm:left-4 sm:top-4"><LoanCentralLogo size="sm" lightMode /></span>
+                      <a href="https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=best-site-for-personal-loan&utm_content=check_now_image" target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" className="absolute inset-y-0 left-0 flex w-[60%] flex-col items-start justify-end gap-2 pb-3 pl-3 pt-10 sm:pl-4"><span className="max-w-[13ch] text-white text-[18px] sm:text-2xl font-black leading-[1.08] drop-shadow-md">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="rounded-full bg-amber-300 px-3 py-1.5 text-xs font-black text-slate-950">Check Now →</span></a>
+                    </span>
+                  )}
+                </div>
 
                 {/* Article Content */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -90,7 +98,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
 
                     {/* Summary */}
                     <p className="text-xs sm:text-sm hm-text-ink-soft leading-relaxed line-clamp-3">
-                      {post.summary}
+                      {post.id === "best-site-for-personal-loan" ? "Compare lenders and costs · Explore 500 focused guides" : post.summary}
                     </p>
                   </div>
 

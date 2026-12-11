@@ -5,7 +5,7 @@ import FintechLoanPage from "@/components/FintechLoanPage";
 export const metadata: Metadata = {
   title: "Personal Loan for Women in Hyderabad | HITEC City Salaried Credit | LoanCentral",
   description:
-    "Apply for personal loans for salaried women in Hyderabad from ₹10,000 to ₹60,000 (min. ₹30,000 net monthly salary). 100% digital KYC, zero co-signer, fast disbursal via Credit 91.",
+    "Apply for personal loans for salaried women in Hyderabad from ₹10,000 to ₹75,000 (min. ₹30,000 net monthly salary). 100% digital KYC, zero co-signer, fast disbursal via Credit 91.",
   keywords: [
     "personal loan for women in hyderabad",
     "women personal loan hyderabad",
@@ -50,7 +50,7 @@ export default function WomenLoanHyderabadPage() {
     "@type": "FinancialProduct",
     name: "Personal Loan for Women in Hyderabad",
     description:
-      "Paperless personal loans from ₹10,000 to ₹60,000 for salaried women professionals in Hyderabad (min. ₹30,000 net salary) with instant digital approval via Credit 91.",
+      "Paperless personal loans from ₹10,000 to ₹75,000 for salaried women professionals in Hyderabad (min. ₹30,000 net salary) with instant digital approval via Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -64,7 +64,7 @@ export default function WomenLoanHyderabadPage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 10000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
   };
 
@@ -128,7 +128,7 @@ export default function WomenLoanHyderabadPage() {
       <FintechLoanPage
         pageType="women-city"
         title="Personal Loan for Women in Hyderabad"
-        subtitle="Dedicated personal credit from ₹10,000 to ₹60,000 for salaried women across Hyderabad, HITEC City, and Gachibowli. Zero collateral, no co-signer required, and 100% digital KYC via Credit 91."
+        subtitle="Dedicated personal credit from ₹10,000 to ₹75,000 for salaried women across Hyderabad, HITEC City, and Gachibowli. Zero collateral, no co-signer required, and 100% digital KYC via Credit 91."
         badgeText="Hyderabad Cyberabad Salaried Women Special"
         cityName="Hyderabad"
         stateName="Telangana"

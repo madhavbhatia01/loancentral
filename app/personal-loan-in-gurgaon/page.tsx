@@ -14,7 +14,7 @@ export default function GurgaonLoanPage() {
         stateName="Haryana"
         avgApprovalTime="10 Minutes"
         highlights={[
-          "personal loans from ₹10,000 to ₹60,000 for salaried corporate professionals in Cyber City and Golf Course Road.",
+          "personal loans from ₹10,000 to ₹75,000 for salaried corporate professionals in Cyber City and Golf Course Road.",
           "Single bullet settlement at 30, 40, or 50 days matching salary credit.",
           "Digital paperless onboarding with consent-first credit check.",
           "Instant money transfer upon e-mandate completion."

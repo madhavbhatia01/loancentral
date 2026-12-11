@@ -5,7 +5,7 @@ import FintechLoanPage from "@/components/FintechLoanPage";
 export const metadata: Metadata = {
   title: "Personal Loan for Women | Specialized Credit for Working Women | LoanCentral",
   description:
-    "Tailored personal loans for salaried women in India from ₹10,000 to ₹60,000 (min. ₹30,000 net monthly salary). Zero collateral, no co-signer required, 100% paperless digital verification.",
+    "Tailored personal loans for salaried women in India from ₹10,000 to ₹75,000 (min. ₹30,000 net monthly salary). Zero collateral, no co-signer required, 100% paperless digital verification.",
   keywords: [
     "personal loan for women",
     "women personal loan",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Personal Loan for Women | Specialized Credit for Working Women | LoanCentral",
     description:
-      "Transparent personal credit for salaried women across India from ₹10,000 to ₹60,000 with real-time EMI calculation.",
+      "Transparent personal credit for salaried women across India from ₹10,000 to ₹75,000 with real-time EMI calculation.",
     images: ["https://loancentral.in/images/women-hero-hub.jpg"],
   },
 };
@@ -51,7 +51,7 @@ export default function WomenLoanHubPage() {
     "@type": "FinancialProduct",
     name: "Personal Loan for Salaried Women",
     description:
-      "Personal credit from ₹10,000 to ₹60,000 for salaried women professionals across India (min. ₹30,000 salary) with zero collateral, no co-signer, and transparent pricing via Credit 91.",
+      "Personal credit from ₹10,000 to ₹75,000 for salaried women professionals across India (min. ₹30,000 salary) with zero collateral, no co-signer, and transparent pricing via Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -65,7 +65,7 @@ export default function WomenLoanHubPage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 10000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
     feesAndCommissionsSpecification:
       "Transparent processing fees and APR typically ranging between 18% and 36% per annum disclosed in Key Fact Statement before contract signing. Zero advance fees.",

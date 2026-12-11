@@ -57,8 +57,8 @@ export default function EmiCalculator({ className = "", compact = false }: EmiCa
         <div className={compact ? "space-y-4" : "lg:col-span-7 space-y-5"}>
           <div>
             <div className="flex items-center justify-between gap-3 mb-2"><label htmlFor="emi-amount" className="text-sm font-bold text-slate-800">Loan Amount</label><output htmlFor="emi-amount" className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">{formatIndianCurrency(parsedAmount)}</output></div>
-            <input id="emi-amount" aria-label="Loan amount" type="range" min={10000} max={60000} step={1000} value={parsedAmount} onChange={(e) => setParsedAmount(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
-            <div className="flex justify-between text-[11px] text-slate-500"><span>₹10,000</span><span>₹60,000</span></div>
+            <input id="emi-amount" aria-label="Loan amount" type="range" min={10000} max={75000} step={1000} value={parsedAmount} onChange={(e) => setParsedAmount(Number(e.target.value))} className="w-full min-h-[44px] accent-blue-600 cursor-pointer" />
+            <div className="flex justify-between text-[11px] text-slate-500"><span>₹10,000</span><span>₹75,000</span></div>
           </div>
 
           {/* Interest Rate */}

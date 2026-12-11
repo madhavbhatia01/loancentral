@@ -14,7 +14,7 @@ export default function AhmedabadLoanPage() {
         stateName="Gujarat"
         avgApprovalTime="12 Minutes"
         highlights={[
-          "personal loans from ₹10,000 to ₹60,000 for salaried professionals in Ahmedabad and GIFT City.",
+          "personal loans from ₹10,000 to ₹75,000 for salaried professionals in Ahmedabad and GIFT City.",
           "Single bullet repayment on your salary date (30, 40, or 50 days).",
           "Consent-first verification: no bureau pull without OTP.",
           "Direct bank transfer in under 15 minutes upon approval."

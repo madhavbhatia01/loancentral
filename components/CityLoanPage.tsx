@@ -524,7 +524,7 @@ export default function CityLoanPage({
 
           <div className="hm-text-ink-soft text-sm sm:text-base leading-relaxed space-y-4">
             <p>
-              Traditional personal loans bind applicants to multi-year repayment terms where interest compounds over 12 to 36 months. For small, temporary cash-flow mismatches between ₹10,000 and ₹60,000, long multi-month repayment contracts frequently result in disproportionate interest costs and prolonged financial liability.
+              Traditional personal loans bind applicants to multi-year repayment terms where interest compounds over 12 to 36 months. For small, temporary cash-flow mismatches between ₹10,000 and ₹75,000, long multi-month repayment contracts frequently result in disproportionate interest costs and prolonged financial liability.
             </p>
             <p>
               LoanCentral's partner lending products utilize a <strong>single bullet settlement structure</strong> with flexible tenures from a <strong>minimum of 7 days up to 40–50 days</strong>. You borrow the required amount to resolve your urgent expenditure, and on your scheduled salary credit date, the entire balance is cleared in one single transaction.
@@ -655,7 +655,7 @@ export default function CityLoanPage({
               Interactive Repayment Estimator
             </h2>
             <p className="text-xs sm:text-sm hm-text-muted max-w-xl mx-auto">
-              Simulate your personal credit requirements from ₹10,000 to ₹60,000 across tenures from 7 days up to 40–50 days.
+              Simulate your personal credit requirements from ₹10,000 to ₹75,000 across tenures from 7 days up to 40–50 days.
             </p>
           </div>
 
@@ -726,7 +726,7 @@ export default function CityLoanPage({
           </h2>
 
           <p className="hm-text-ink-soft text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            Apply online for ₹10,000 to ₹60,000. Paperless digital e-KYC, single bullet repayment aligned with your salary schedule, and zero hidden charges.
+            Apply online for ₹10,000 to ₹75,000. Paperless digital e-KYC, single bullet repayment aligned with your salary schedule, and zero hidden charges.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -766,7 +766,7 @@ export default function CityLoanPage({
             LoanCentral Technologies operates strictly as a digital Lending Service Provider (LSP) pursuant to the regulatory framework issued by the Reserve Bank of India (RBI) under the Digital Lending Guidelines. LoanCentral is not a banking company or Non-Banking Financial Company (NBFC) and does not directly underwrite, approve, or disburse credit.
           </p>
           <p>
-            All loan applications, credit limit assignments (₹10,000–₹60,000), single repayment tenures (minimum 7 days up to 40–50 days), annual percentage rates (APR typically 18%–36%), and approvals are governed exclusively by our lending partner Credit 91 based on underwriting verification, DigiLocker e-KYC, and explicit applicant consent. Zero advance fees or registration charges are ever collected by LoanCentral.
+            All loan applications, credit limit assignments (₹10,000–₹75,000), single repayment tenures (minimum 7 days up to 40–50 days), annual percentage rates (APR typically 18%–36%), and approvals are governed exclusively by our lending partner Credit 91 based on underwriting verification, DigiLocker e-KYC, and explicit applicant consent. Zero advance fees or registration charges are ever collected by LoanCentral.
           </p>
           <p className="text-slate-500">
             For grievance redressal or queries regarding LSP practices, please contact our Principal Grievance Officer at <a href="mailto:gro@loancentral.in" className="text-blue-700 hover:underline">gro@loancentral.in</a>.

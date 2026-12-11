@@ -20,7 +20,7 @@ export default function RepaymentEstimator({
   const [inputError, setInputError] = useState<string | null>(null);
 
   const minAmount = 10000;
-  const maxAmount = 60000;
+  const maxAmount = 75000;
   const step = 1000;
 
   // Handle slider changes
@@ -37,7 +37,7 @@ export default function RepaymentEstimator({
     setManualInput(rawVal ? Number(rawVal).toLocaleString("en-IN") : "");
 
     if (!rawVal) {
-      setInputError("Enter an amount between ₹10,000 and ₹60,000");
+      setInputError("Enter an amount between ₹10,000 and ₹75,000");
       return;
     }
 
@@ -45,7 +45,7 @@ export default function RepaymentEstimator({
     if (numericVal < minAmount) {
       setInputError("Minimum loan amount is ₹10,000");
     } else if (numericVal > maxAmount) {
-      setInputError("Maximum loan amount is ₹60,000");
+      setInputError("Maximum loan amount is ₹75,000");
     } else {
       setInputError(null);
       setAmount(numericVal);
@@ -132,7 +132,7 @@ export default function RepaymentEstimator({
               aria-valuemin={minAmount}
               aria-valuemax={maxAmount}
               aria-valuenow={amount}
-              aria-label="Select loan amount between ₹10,000 and ₹60,000"
+              aria-label="Select loan amount between ₹10,000 and ₹75,000"
               className="w-full h-3 sm:h-3.5 hm-bg-paper-deep rounded-lg appearance-none cursor-pointer hm-accent-blue focus:outline-none focus-visible:ring-2 hm-focus transition-colors touch-none"
             />
           </div>
@@ -141,7 +141,7 @@ export default function RepaymentEstimator({
           <div className="flex justify-between items-center text-[11px] font-semibold hm-text-muted">
             <span>Min ₹10,000</span>
             <span className="hm-text-muted">|</span>
-            <span>Max ₹60,000</span>
+            <span>Max ₹75,000</span>
           </div>
 
           {/* 6. Synchronized Numeric Amount Field */}

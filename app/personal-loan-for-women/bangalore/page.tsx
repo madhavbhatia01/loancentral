@@ -5,7 +5,7 @@ import FintechLoanPage from "@/components/FintechLoanPage";
 export const metadata: Metadata = {
   title: "Personal Loan for Women in Bangalore | Tech Corridor Salaried Credit | LoanCentral",
   description:
-    "Apply for personal loans for salaried women in Bangalore from ₹10,000 to ₹60,000 (min. ₹30,000 net monthly salary). 100% digital KYC, zero co-signer, fast disbursal via Credit 91.",
+    "Apply for personal loans for salaried women in Bangalore from ₹10,000 to ₹75,000 (min. ₹30,000 net monthly salary). 100% digital KYC, zero co-signer, fast disbursal via Credit 91.",
   keywords: [
     "personal loan for women in bangalore",
     "women personal loan bangalore",
@@ -50,7 +50,7 @@ export default function WomenLoanBangalorePage() {
     "@type": "FinancialProduct",
     name: "Personal Loan for Women in Bangalore",
     description:
-      "Paperless personal loans from ₹10,000 to ₹60,000 for salaried women professionals in Bangalore (min. ₹30,000 net salary) with instant digital approval via Credit 91.",
+      "Paperless personal loans from ₹10,000 to ₹75,000 for salaried women professionals in Bangalore (min. ₹30,000 net salary) with instant digital approval via Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -64,7 +64,7 @@ export default function WomenLoanBangalorePage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 10000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
   };
 
@@ -128,7 +128,7 @@ export default function WomenLoanBangalorePage() {
       <FintechLoanPage
         pageType="women-city"
         title="Personal Loan for Women in Bangalore"
-        subtitle="Specialized personal credit from ₹10,000 to ₹60,000 for salaried women across Bangalore IT corridors, Whitefield, and ORR. Zero collateral, no co-signer required, and 100% digital KYC via Credit 91."
+        subtitle="Specialized personal credit from ₹10,000 to ₹75,000 for salaried women across Bangalore IT corridors, Whitefield, and ORR. Zero collateral, no co-signer required, and 100% digital KYC via Credit 91."
         badgeText="Bangalore IT Salaried Women Special"
         cityName="Bangalore"
         stateName="Karnataka"

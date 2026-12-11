@@ -58,7 +58,7 @@ export default function MobileStickyCTA({
           <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-emerald-200 flex-shrink-0 bg-emerald-50">
             <Image
               src="/images/women-hero-hub.webp"
-              alt="Get up to ₹60,000"
+              alt="Get up to ₹75,000"
               fill
               sizes="48px"
               className="object-cover"
@@ -68,7 +68,7 @@ export default function MobileStickyCTA({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-emerald-700 font-black text-sm sm:text-base leading-tight">
               <Megaphone className="w-4 h-4 text-amber-500 flex-shrink-0 animate-bounce" />
-              <span>Get up to ₹60,000</span>
+              <span>Get up to ₹75,000</span>
             </div>
             <div className="flex items-center gap-1 text-slate-600 text-xs font-semibold mt-0.5">
               <span>Apply Now · 100% Digital</span>

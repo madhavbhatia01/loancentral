@@ -5,7 +5,7 @@ import WomenLoanPage from "@/components/WomenLoanPage";
 export const metadata: Metadata = {
   title: "Personal Loan for Women in Delhi NCR | Salaried Women | LoanCentral",
   description:
-    "Apply for personal loans for salaried women in Delhi NCR from ₹10,000 to ₹60,000 (min. ₹30,000 monthly income). Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
+    "Apply for personal loans for salaried women in Delhi NCR from ₹10,000 to ₹75,000 (min. ₹30,000 monthly income). Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
   keywords: [
     "personal loan for women in delhi",
     "women personal loan delhi",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Personal Loan for Women in Delhi NCR | Salaried Women | LoanCentral",
     description:
-      "Apply for personal loans for salaried women in Delhi NCR from ₹10,000 to ₹60,000. Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
+      "Apply for personal loans for salaried women in Delhi NCR from ₹10,000 to ₹75,000. Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
     url: "https://loancentral.in/personal-loan-for-women-in-delhi/",
     siteName: "LoanCentral",
     locale: "en_IN",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Personal Loan for Women in Delhi NCR | Salaried Women | LoanCentral",
     description:
-      "Personal credit for salaried women in Delhi NCR from ₹10,000 to ₹60,000 with single bullet repayment.",
+      "Personal credit for salaried women in Delhi NCR from ₹10,000 to ₹75,000 with single bullet repayment.",
     images: ["https://loancentral.in/images/women-delhi-hero.jpg"],
   },
 };
@@ -50,7 +50,7 @@ export default function WomenDelhiLoanPage() {
     "@type": "FinancialProduct",
     name: "Personal Loan for Salaried Women in Delhi",
     description:
-      "Personal credit from ₹10,000 to ₹60,000 for salaried women in Delhi NCR (min. ₹30,000 salary) with single bullet repayment across 7 to 50 days via Credit 91.",
+      "Personal credit from ₹10,000 to ₹75,000 for salaried women in Delhi NCR (min. ₹30,000 salary) with single bullet repayment across 7 to 50 days via Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -64,7 +64,7 @@ export default function WomenDelhiLoanPage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 10000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
     feesAndCommissionsSpecification:
       "Transparent processing fees and APR typically ranging between 18% and 36% per annum disclosed in Key Fact Statement before contract signing. Zero advance fees.",
@@ -139,7 +139,7 @@ export default function WomenDelhiLoanPage() {
         heroImageSrc="/images/women-delhi-hero.webp"
         highlights={[
           "Salaried women professionals in Delhi, Gurgaon, Noida & Faridabad",
-          "Credit limits from ₹10,000 to ₹60,000 (minimum ₹30,000 net monthly salary)",
+          "Credit limits from ₹10,000 to ₹75,000 (minimum ₹30,000 net monthly salary)",
           "Single bullet settlement in 7 to 50 days aligned with your salary schedule",
           "Disbursal via regulated lending partner Credit 91 with zero advance fees",
           "Fast paperless DigiLocker e-KYC without invasive phone permissions",

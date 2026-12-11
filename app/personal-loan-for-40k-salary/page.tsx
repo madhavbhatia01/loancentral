@@ -8,15 +8,15 @@ export default function LoanFor40kSalary() {
     <SalaryLoanPage
       salaryAmount={40000}
       salaryFormatted="₹40,000"
-      maxLoanAmount={60000}
-      maxLoanFormatted="₹60,000"
+      maxLoanAmount={75000}
+      maxLoanFormatted="₹75,000"
       imagePath="/images/salary-40k-professional.jpg"
       imageAlt="Professional woman reviewing digital finances"
       heroHeadline="Instant Personal Loans for ₹40,000 Salary"
-      heroSubtitle="Access instant funds from ₹10,000 to ₹60,000 tailored for ₹40,000 salary professionals. Settle with a single bullet repayment on your chosen 30, 40, or 50 day term."
+      heroSubtitle="Access instant funds from ₹10,000 to ₹75,000 tailored for ₹40,000 salary professionals. Settle with a single bullet repayment on your chosen 30, 40, or 50 day term."
       keyHighlights={[
         "Fast-track verification for professionals earning ₹40,000 monthly.",
-        "Maximum loan limit up to ₹60,000 with flexible single settlement.",
+        "Maximum loan limit up to ₹75,000 with flexible single settlement.",
         "Paperless digital journey with direct bank transfer directly to bank account.",
         "Complete fee and APR visibility before signing.",
       ]}

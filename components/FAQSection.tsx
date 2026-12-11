@@ -13,7 +13,7 @@ export default function FAQSection() {
     },
     {
       q: "What loan amounts and tenures are available?",
-      a: "You can apply for amounts between ₹10,000 and ₹60,000, and choose a repayment period of exactly 30, 40, or 50 days to align precisely with your upcoming salary cycle.",
+      a: "You can apply for amounts between ₹10,000 and ₹75,000, and choose a repayment period of exactly 30, 40, or 50 days to align precisely with your upcoming salary cycle.",
     },
     {
       q: "How does single repayment work compared to regular EMIs?",

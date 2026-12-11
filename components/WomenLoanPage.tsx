@@ -60,7 +60,7 @@ export default function WomenLoanPage({
 
   const defaultHighlights = [
     "Strictly salaried women professionals with minimum ₹30,000 net monthly salary",
-    "Loans from ₹10,000 to ₹60,000 with 100% paperless digital verification",
+    "Loans from ₹10,000 to ₹75,000 with 100% paperless digital verification",
     "Single bullet repayment in 7 to 50 days scheduled on your salary credit date",
     "Exclusive lending partner Credit 91 (direct bank disbursal, zero advance fees)",
     "Strict borrower consent architecture — no contact scraping, no telemarketing calls",
@@ -85,7 +85,7 @@ export default function WomenLoanPage({
     },
     {
       question: `What loan amounts are available and what is the repayment period?`,
-      answer: `Eligible salaried women can access credit limits from ₹10,000 up to ₹60,000. Repayment is structured as a transparent single bullet settlement scheduled on your upcoming salary credit date, with flexible tenures ranging from a minimum of 7 days up to 40–50 days.`,
+      answer: `Eligible salaried women can access credit limits from ₹10,000 up to ₹75,000. Repayment is structured as a transparent single bullet settlement scheduled on your upcoming salary credit date, with flexible tenures ranging from a minimum of 7 days up to 40–50 days.`,
     },
     {
       question: `How does single bullet settlement work compared to regular multi-month EMIs?`,
@@ -149,7 +149,7 @@ export default function WomenLoanPage({
 
               {/* Subtitle */}
               <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">
-                Transparent personal credit for salaried women professionals from ₹10,000 to ₹60,000. Single bullet repayment in 7 to 50 days aligned with your salary schedule. Zero advance fees through lending partner Credit 91.
+                Transparent personal credit for salaried women professionals from ₹10,000 to ₹75,000. Single bullet repayment in 7 to 50 days aligned with your salary schedule. Zero advance fees through lending partner Credit 91.
               </p>
 
               {/* Hero Image Card */}
@@ -192,7 +192,7 @@ export default function WomenLoanPage({
                     <Banknote className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-slate-900">₹10K – ₹60K</div>
+                    <div className="text-sm font-bold text-slate-900">₹10K – ₹75K</div>
                     <div className="text-xs text-slate-500 font-medium">Loan range</div>
                   </div>
                 </div>
@@ -530,7 +530,7 @@ export default function WomenLoanPage({
       {/* 10. Mobile Sticky Apply Bar */}
       <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-xl flex items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] text-slate-500 block leading-tight">₹10K – ₹60K Credit</span>
+          <span className="text-[11px] text-slate-500 block leading-tight">₹10K – ₹75K Credit</span>
           <span className="text-xs font-bold text-slate-900 block leading-tight">Salaried Women</span>
         </div>
         <button

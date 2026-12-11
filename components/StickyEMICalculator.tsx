@@ -80,7 +80,7 @@ export default function StickyEMICalculator({
           id={amountId}
           type="range"
           min={5000}
-          max={60000}
+          max={75000}
           step={1000}
           value={loanAmount}
           onChange={(e) => setLoanAmount(Number(e.target.value))}
@@ -89,7 +89,7 @@ export default function StickyEMICalculator({
         <div className="flex justify-between text-[10px] text-slate-400 font-medium">
           <span>₹5,000</span>
           <span>₹30,000</span>
-          <span>₹60,000</span>
+          <span>₹75,000</span>
         </div>
       </div>
 

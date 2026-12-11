@@ -5,7 +5,7 @@ import DelhiPageContent from "./DelhiPageContent";
 export const metadata: Metadata = {
   title: "Instant Personal Loan in Delhi for Salaried Employees | LoanCentral",
   description:
-    "Apply for personal loans for salaried in Delhi from ₹10,000 to ₹60,000 for salaried employees (min. ₹30,000 monthly income). Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
+    "Apply for personal loans for salaried in Delhi from ₹10,000 to ₹75,000 for salaried employees (min. ₹30,000 monthly income). Single bullet repayment in 7 to 50 days through lending partner Credit 91.",
   keywords: [
     "personal loan in delhi",
     "instant personal loan in delhi",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Instant Personal Loan in Delhi for Salaried Employees | LoanCentral",
     description:
-      "Apply for personal loans for salaried in Delhi from ₹10,000 to ₹60,000. Single bullet repayment from 7 to 50 days aligned with your salary schedule through lending partner Credit 91.",
+      "Apply for personal loans for salaried in Delhi from ₹10,000 to ₹75,000. Single bullet repayment from 7 to 50 days aligned with your salary schedule through lending partner Credit 91.",
     url: "https://loancentral.in/personal-loan-in-delhi/",
     siteName: "LoanCentral",
     locale: "en_IN",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Instant Personal Loan in Delhi for Salaried Employees | LoanCentral",
     description:
-      "personal credit for salaried professionals in Delhi from ₹10,000 to ₹60,000 with transparent single bullet repayment.",
+      "personal credit for salaried professionals in Delhi from ₹10,000 to ₹75,000 with transparent single bullet repayment.",
     images: ["https://loancentral.in/images/delhi-hero.jpg"],
   },
 };
@@ -53,7 +53,7 @@ export default function DelhiLoanPage() {
     "@type": "FinancialProduct",
     name: "salaried Personal Loan for Salaried Employees in Delhi",
     description:
-      "personal credit from ₹10,000 to ₹60,000 for salaried professionals in Delhi (min. ₹30,000 salary) with single bullet repayment across flexible tenures from 7 to 50 days via Credit 91.",
+      "personal credit from ₹10,000 to ₹75,000 for salaried professionals in Delhi (min. ₹30,000 salary) with single bullet repayment across flexible tenures from 7 to 50 days via Credit 91.",
     provider: {
       "@type": "Organization",
       name: "LoanCentral Technologies",
@@ -67,7 +67,7 @@ export default function DelhiLoanPage() {
       "@type": "MonetaryAmount",
       currency: "INR",
       minValue: 10000,
-      maxValue: 60000,
+      maxValue: 75000,
     },
     feesAndCommissionsSpecification:
       "Transparent processing fees and APR typically ranging between 18% and 36% per annum disclosed in Key Fact Statement before contract signing. Zero advance fees.",
