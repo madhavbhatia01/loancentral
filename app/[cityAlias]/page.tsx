@@ -4,15 +4,7 @@ import { CITIES, getCityBySlug } from "@/src/data/cities";
 import { buildCityMetadata, CityGuidePage, type CityPageVariant } from "@/src/lib/city-guide-page";
 import { TOP_LEVEL_GUIDE_SLUGS, buildGuideMetadata, getGuidePage } from "@/src/data/guide-pages";
 import GuideTemplatePage from "@/components/GuideTemplatePage";
-
-const SALARY_TIERS = [30000, 40000, 50000, 60000];
-const INTENTS: Array<{ prefix: string; variant: CityPageVariant }> = [
-  { prefix: "personal-loan", variant: "personal" },
-  { prefix: "instant-personal-loan", variant: "instant-personal" },
-  { prefix: "instant-loan", variant: "instant" },
-  { prefix: "salary-loan", variant: "salary" },
-  { prefix: "emergency-loan", variant: "emergency" },
-];
+import { CITY_SALARY_INTENTS, CITY_SALARY_SLUGS, CITY_SALARY_TIERS } from "@/src/data/city-salary-routes";
 
 export function generateStaticParams() {
   const cityParams = [
@@ -20,21 +12,15 @@ export function generateStaticParams() {
       { cityAlias: `instant-personal-loan-in-${city.slug}` },
       { cityAlias: `instant-loan-in-${city.slug}` },
     ]),
-    ...CITIES.slice(0, 60).flatMap((city) =>
-      INTENTS.flatMap(({ prefix }) =>
-        SALARY_TIERS.map((salary) => ({
-          cityAlias: `${prefix}-in-${city.slug}-for-${salary}-salary`,
-        }))
-      )
-    ),
+    ...CITY_SALARY_SLUGS.map((cityAlias) => ({ cityAlias })),
   ];
   const guideParams = [...new Set(TOP_LEVEL_GUIDE_SLUGS)].filter((slug) => !slug.includes("/")).map((slug) => ({ cityAlias: slug }));
   return [...cityParams, ...guideParams];
 }
 
 function parseAlias(cityAlias: string): { slug: string; variant: CityPageVariant; salary?: number } | null {
-  for (const { prefix, variant } of INTENTS) {
-    const salaryPage = cityAlias.match(new RegExp(`^${prefix}-in-(.+)-for-(${SALARY_TIERS.join("|")})-salary$`));
+  for (const { prefix, variant } of CITY_SALARY_INTENTS) {
+    const salaryPage = cityAlias.match(new RegExp(`^${prefix}-in-(.+)-for-(${CITY_SALARY_TIERS.join("|")})-salary$`));
     if (salaryPage) return { slug: salaryPage[1], variant, salary: Number(salaryPage[2]) };
   }
   const instantPersonal = cityAlias.match(/^instant-personal-loan-in-(.+)$/);
