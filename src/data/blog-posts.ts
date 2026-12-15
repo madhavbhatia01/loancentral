@@ -12,6 +12,22 @@ export interface LoanCentralBlogPost {
 
 export const BLOG_POSTS: LoanCentralBlogPost[] = [
   {
+    id: "personal-loan-up-to-75000-for-salaried-professionals",
+    category: "Salaried Borrower Guide",
+    readingTime: "4 min read",
+    title: "Personal Loan up to ₹75,000 for Salaried Professionals",
+    summary: "Understand eligibility, EMI planning and documents before considering a personal loan up to ₹75,000.",
+    image: "/images/salaried-loan-approved-75000.png",
+    badge: "Salaried guide",
+    date: "Dec 2026",
+    sections: [
+      { heading: "Who may be eligible?", points: ["Lenders generally review regular salary credits, employment continuity, existing EMIs, credit history and verified identity documents.", "The amount, APR and tenure are decided by the lending partner after assessment; ₹75,000 is not a guaranteed approval."] },
+      { heading: "Estimate the repayment first", points: ["Use the EMI calculator to test different amounts and tenures. Keep the instalment comfortable after rent, essentials and existing repayments.", "Read the lender's Key Fact Statement (KFS), APR, fees, due dates and total repayment before accepting any offer."] },
+      { heading: "Documents and safety checks", points: ["Keep PAN, address proof, recent salary slips, bank statements and employment details ready when requested through the verified channel.", "Never pay an advance fee to unlock approval. Confirm the legal lender, privacy policy and grievance contact before sharing documents."] },
+      { heading: "Important reminder", points: ["This guide and the phone image are educational. Approval, pricing and disbursal depend on the regulated lending partner's final checks."] }
+    ]
+  },
+  {
     id: "best-site-for-personal-loan",
     category: "Borrower Guide",
     readingTime: "6 min read",
