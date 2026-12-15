@@ -8,6 +8,7 @@ import { BLOG_POSTS } from "@/src/data/blog-posts";
 import LoanCentralLogo from "@/components/LoanCentralLogo";
 
 export default function BlogSection({ compact = false }: { compact?: boolean }) {
+  const [visible, setVisible] = React.useState(5);
   const articles = BLOG_POSTS.filter(
     (p) =>
       !p.id.startsWith("personal-loan-for-low-cibil-score-in-") &&
@@ -49,7 +50,9 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
 
         {/* Blog Cards Grid: Strictly 1 card per row on mobile (<768px), 3 cols on desktop (>=1024px) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((post) => {
+          {articles.slice(0, visible).map((post) => {
+            const imageCopy = post.id === "personal-loan-up-to-75000-for-salaried-professionals" || post.id === "best-site-for-personal-loan";
+            const imageTitle = post.id === "best-site-for-personal-loan" ? "Best Site for a Personal Loan?" : "Personal Loan up to ₹75,000";
             return (
               <article
                 key={post.id}
@@ -65,13 +68,10 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center"
                   />
-                  {post.id !== "best-site-for-personal-loan" && <Link href={`/blog/${post.id}/`} className="absolute inset-0" aria-label={`Read ${post.title}`} />}
-                  {post.id === "best-site-for-personal-loan" && (
-                    <span className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/25 to-transparent">
-                      <span className="absolute left-3 top-3 sm:left-4 sm:top-4"><LoanCentralLogo size="sm" lightMode /></span>
-                      <a href="https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=best-site-for-personal-loan&utm_content=check_now_image" target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" className="absolute inset-0 flex w-[52%] min-w-0 flex-col items-start justify-end gap-2 pb-3 pl-3 pt-14 sm:pl-4"><span className="max-w-[10ch] text-white text-[14px] sm:text-lg font-black leading-[1.05] drop-shadow-md">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-black text-white shadow-md">Check Now →</span></a>
-                    </span>
-                  )}
+                  {["personal-loan-up-to-75000-for-salaried-professionals", "best-site-for-personal-loan"].includes(post.id) ? <span className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/25 to-transparent">
+                    <img src="/logo-white.png" alt="LoanCentral logo" style={{position:'absolute',top:8,left:10,width:100,height:28,objectFit:'contain',zIndex:2}} />
+                    <a href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" style={{position:'absolute',left:10,bottom:10,top:44,width:'54%',display:'flex',flexDirection:'column',justifyContent:'flex-end',alignItems:'flex-start',gap:6,color:'white'}}><span style={{fontSize:'clamp(13px,1.3vw,20px)',lineHeight:1.1,fontWeight:800,margin:0,textShadow:'0 2px 5px #000'}}>{imageTitle}</span><span style={{borderRadius:24,background:'#059669',padding:'6px 10px',fontSize:11,lineHeight:'14px',fontWeight:800,whiteSpace:'nowrap'}}>Check Now →</span></a>
+                  </span> : <a className="absolute inset-0" href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Check loan options: ${post.title}`} />}
                 </div>
 
                 {/* Article Content */}
@@ -97,7 +97,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                     </h3>
 
                     {/* Summary */}
-                    <p className="text-xs sm:text-sm hm-text-ink-soft leading-relaxed line-clamp-3">
+                    <p className="text-xs sm:text-sm hm-text-ink-soft leading-relaxed line-clamp-1">
                       {post.id === "best-site-for-personal-loan" ? "Compare lenders and costs · Explore 500 focused guides" : post.summary}
                     </p>
                   </div>
@@ -112,7 +112,7 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
             );
           })}
         </div>
-
+        {visible < articles.length && <button type="button" onClick={() => setVisible(count => count + 5)} className="mt-6 rounded-full bg-emerald-700 px-5 py-3 text-sm font-bold text-white">Show 5 more guides</button>}
       </div>
     </section>
   );

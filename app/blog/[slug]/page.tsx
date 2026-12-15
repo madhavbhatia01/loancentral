@@ -30,8 +30,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const post = BLOG_POSTS.find((p) => p.id === slug);
   if (!post) notFound();
 
-  const applyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=website&utm_campaign=${encodeURIComponent(post.id)}`;
-  const imageApplyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog&utm_campaign=${encodeURIComponent(post.id)}&utm_content=check_now_image`;
+  const applyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=website&utm_campaign=youtube_personal_loan&utm_content=${encodeURIComponent(post.id)}`;
+  const imageApplyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${encodeURIComponent(post.id)}`;
   const isBestSiteGuide = post.id === "best-site-for-personal-loan";
   const bestSiteRelatedSlugs = [
     "best-site-for-personal-loan-in-india", "best-site-for-personal-loan-in-delhi", "best-site-for-personal-loan-in-mumbai",
@@ -106,16 +106,16 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </header>
 
         <a
-          href={isBestSiteGuide ? imageApplyUrl : `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_banner&utm_campaign=${encodeURIComponent(post.id)}`}
+          href={imageApplyUrl}
           className="block relative group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs"
           aria-label={isBestSiteGuide ? "Check options on Credit91" : `Apply on Credit91 — ${post.title}`}
           target="_blank"
           rel="noopener noreferrer"
         >
           <img src={post.image} alt={isBestSiteGuide ? "Young family comparing personal loan information together at home" : post.title} className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
-          <span className="absolute top-3 left-3 inline-flex items-center">
+          {post.id === "personal-loan-up-to-75000-for-salaried-professionals" && <span className="absolute top-3 left-3 inline-flex items-center">
             <LoanCentralLogo size="sm" lightMode />
-          </span>
+          </span>}
           {isBestSiteGuide && <span className="absolute inset-y-0 left-0 flex w-[43%] flex-col items-start justify-center gap-3 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent pl-3 sm:gap-5 sm:pl-7"><span className="max-w-[12ch] text-left text-lg font-black leading-tight text-white drop-shadow-lg sm:text-4xl">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="inline-flex min-h-10 items-center gap-1 rounded-full bg-amber-300 px-3 py-2 text-xs font-black text-slate-950 shadow-lg transition group-hover:scale-105 group-hover:bg-amber-200 sm:min-h-11 sm:px-5 sm:text-base">Check Now <ArrowRight className="h-4 w-4" /></span></span>}
         </a>
 
