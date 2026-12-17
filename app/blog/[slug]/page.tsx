@@ -7,6 +7,7 @@ import LoanCentralLogo from "@/components/LoanCentralLogo";
 import BestLoanSiteExplorer from "@/components/BestLoanSiteExplorer";
 import { bestLoanSitePages } from "@/src/data/best-loan-site-pages";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
+import RelatedMarketingGuides from "@/components/RelatedMarketingGuides";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.id }));
@@ -77,6 +78,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">Explore a repayment scenario</h2><p className="mt-2 text-slate-600">Hypothetical inputs only; compare with the actual lender KFS.</p><div className="mt-5"><EMICalculator compact /></div></section>
         <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">LoanCentral App questions</h2><div className="mt-4 divide-y divide-slate-200">{faqs.map(([question, answer]) => <details key={question} className="py-3"><summary className="cursor-pointer min-h-11 font-bold">{question}</summary><p className="text-slate-600 leading-relaxed mt-2">{answer}</p></details>)}</div></section>
         <section className="bg-white border border-slate-200 rounded-2xl p-6 mt-8"><h2 className="text-2xl font-black">Explore more questions</h2><p className="mt-2 text-slate-600">Browse focused answers about safety, lender details, costs and repayment.</p><Link className="inline-flex mt-3 text-teal-800 font-bold underline" href="/blog/loancentral-app/topics/">View all LoanCentral App topics</Link></section>
+        <RelatedMarketingGuides />
         <footer className="bg-teal-900 text-white rounded-2xl p-6 mt-8"><p className="font-semibold">Ready to continue or share this page?</p><div className="grid grid-cols-2 gap-2 sm:gap-3 mt-4"><a data-app-cta className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-white text-teal-900 font-bold" href="https://apply.credit91.com/login?utm_source=loancentral&utm_medium=blog&utm_campaign=loancentral_app&utm_content=apply_now" target="_blank" rel="noopener noreferrer">Apply Now</a><a className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-50 text-teal-900 font-bold" href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div></footer>
         <script dangerouslySetInnerHTML={{__html:"document.querySelectorAll('[data-app-cta]').forEach(function(link){link.addEventListener('click',function(){var url=new URL(link.href);var query=new URLSearchParams(location.search);var campaign=query.get('utm_campaign')||query.get('campaignid')||query.get('campaign_id');if(campaign)url.searchParams.set('utm_campaign',campaign);['utm_term','gclid'].forEach(function(key){var value=query.get(key);if(value)url.searchParams.set(key,value)});link.href=url.toString()})})"}} />
       </article>
