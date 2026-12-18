@@ -51,8 +51,8 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
         {/* Blog Cards Grid: Strictly 1 card per row on mobile (<768px), 3 cols on desktop (>=1024px) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {articles.slice(0, visible).map((post) => {
-            const imageCopy = post.id === "personal-loan-up-to-75000-for-salaried-professionals" || post.id === "best-site-for-personal-loan";
-            const imageTitle = post.id === "best-site-for-personal-loan" ? "Best Site for a Personal Loan?" : "Personal Loan up to ₹75,000";
+            const imageCopy = ["personal-loan-up-to-75000-for-salaried-professionals", "best-site-for-personal-loan", "loancentral-app"].includes(post.id);
+            const imageTitle = post.id === "best-site-for-personal-loan" ? "Best Site for a Personal Loan?" : post.id === "personal-loan-for-low-cibil-score" ? "Low CIBIL Score? We’re here to help" : post.id === "loancentral-app" ? "LoanCentral App" : "Personal Loan up to ₹75,000";
             return (
               <article
                 key={post.id}
@@ -64,14 +64,18 @@ export default function BlogSection({ compact = false }: { compact?: boolean }) 
                     src={post.image}
                     alt={post.title}
                     fill
-                    loading="lazy"
+                    loading={articles.indexOf(post) < 3 ? "eager" : "lazy"}
+                    fetchPriority={articles.indexOf(post) === 0 ? "high" : "auto"}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center"
                   />
-                  {["personal-loan-up-to-75000-for-salaried-professionals", "best-site-for-personal-loan"].includes(post.id) ? <span className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/25 to-transparent">
-                    <img src="/logo-white.png" alt="LoanCentral logo" style={{position:'absolute',top:8,left:10,width:100,height:28,objectFit:'contain',zIndex:2}} />
-                    <a href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label="Check personal loan options on Credit91" style={{position:'absolute',left:10,bottom:10,top:44,width:'54%',display:'flex',flexDirection:'column',justifyContent:'flex-end',alignItems:'flex-start',gap:6,color:'white'}}><span style={{fontSize:'clamp(13px,1.3vw,20px)',lineHeight:1.1,fontWeight:800,margin:0,textShadow:'0 2px 5px #000'}}>{imageTitle}</span><span style={{borderRadius:24,background:'#059669',padding:'6px 10px',fontSize:11,lineHeight:'14px',fontWeight:800,whiteSpace:'nowrap'}}>Check Now →</span></a>
-                  </span> : <a className="absolute inset-0" href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Check loan options: ${post.title}`} />}
+                  {imageCopy ? <span className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/40 to-transparent">
+                    <img src="/logo-white.png" alt="LoanCentral logo" className="loan-blog-card-logo" style={{position:'absolute',top:8,left:10,width:100,height:28,objectFit:'contain',zIndex:2}} />
+                    <a className="loan-blog-image-overlay" href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Check loan options: ${imageTitle}`}><strong>{imageTitle}</strong><span>Check Now →</span></a>
+                  </span> : <>
+                    {post.id === "personal-loan-for-low-cibil-score" && <img src="/logo-white.png" alt="LoanCentral logo" width="84" height="24" className="loan-blog-card-logo absolute left-2 top-2 z-[2] h-5 w-auto object-contain" />}
+                    <a className="absolute inset-0" href={`https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${post.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Check loan options: ${post.title}`} />
+                  </>}
                 </div>
 
                 {/* Article Content */}

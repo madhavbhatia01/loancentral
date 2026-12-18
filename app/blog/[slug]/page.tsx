@@ -8,9 +8,20 @@ import BestLoanSiteExplorer from "@/components/BestLoanSiteExplorer";
 import { bestLoanSitePages } from "@/src/data/best-loan-site-pages";
 import { BLOG_POSTS } from "@/src/data/blog-posts";
 import RelatedMarketingGuides from "@/components/RelatedMarketingGuides";
+import Salary75000GuideExplorer from "@/components/Salary75000GuideExplorer";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.id }));
+}
+
+function conciseSeoTitle(title: string): string {
+  const suffix = " | LoanCentral";
+  if (title.length + suffix.length <= 60) return `${title}${suffix}`;
+  const maxTitleLength = 59 - suffix.length;
+  const candidate = title.slice(0, maxTitleLength);
+  const wordBoundary = candidate.lastIndexOf(" ");
+  const shortened = candidate.slice(0, wordBoundary > 28 ? wordBoundary : candidate.length).replace(/[,:;–—-]+$/, "");
+  return `${shortened}…${suffix}`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -18,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = BLOG_POSTS.find((p) => p.id === slug);
   if (!post) return { title: "Blog Not Found | LoanCentral" };
   return {
-    title: slug === "loancentral-app" ? "LoanCentral App | Official Source, Safety & FAQs" : `${post.title} | LoanCentral`,
+    title: slug === "loancentral-app" ? "LoanCentral App | Official Source, Safety & FAQs" : conciseSeoTitle(post.title),
     description: post.summary,
     alternates: { canonical: `https://loancentral.in/blog/${post.id}/` },
     openGraph: { title: post.title, description: post.summary, url: `https://loancentral.in/blog/${post.id}/`, type: "article", images: [{ url: `https://loancentral.in${post.image}`, width: slug === "loancentral-app" ? 1672 : 1200, height: slug === "loancentral-app" ? 941 : 630, alt: post.title }] },
@@ -34,6 +45,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const applyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=website&utm_campaign=youtube_personal_loan&utm_content=${encodeURIComponent(post.id)}`;
   const imageApplyUrl = `https://apply.credit91.com/?utm_source=loancentral&utm_medium=blog_image&utm_campaign=youtube_personal_loan&utm_content=${encodeURIComponent(post.id)}`;
   const isBestSiteGuide = post.id === "best-site-for-personal-loan";
+  const isSalary75000Guide = post.id === "personal-loan-up-to-75000-for-salaried-professionals";
   const bestSiteRelatedSlugs = [
     "best-site-for-personal-loan-in-india", "best-site-for-personal-loan-in-delhi", "best-site-for-personal-loan-in-mumbai",
     "best-site-for-short-term-personal-loan-in-india", "best-site-for-one-month-personal-loan-in-india",
@@ -66,7 +78,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <nav aria-label="Breadcrumb" className="text-sm mb-8"><Link href="/">Home</Link> / <Link href="/blog/">Blog</Link> / LoanCentral App</nav>
         <header className="grid md:grid-cols-2 gap-8 items-center">
           <div><span className="text-xs uppercase tracking-widest font-bold text-teal-700">App information</span><h1 className="text-5xl sm:text-7xl font-black tracking-tight leading-none mt-3">LoanCentral App</h1><p className="text-xl font-semibold leading-snug mt-5">Review the app, lender and terms before you decide.</p><p className="text-slate-600 leading-relaxed mt-4">{post.summary}</p><div className="grid grid-cols-2 gap-2 sm:gap-3 mt-6"><a data-app-cta className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-800 text-white font-bold" href="https://apply.credit91.com/login?utm_source=loancentral&utm_medium=blog&utm_campaign=loancentral_app&utm_content=apply_now" target="_blank" rel="noopener noreferrer">Apply Now</a><a className="inline-flex min-w-0 min-h-11 items-center justify-center text-center px-2 sm:px-5 text-xs sm:text-base rounded-full bg-teal-50 text-teal-900 font-bold" href={shareUrl} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div></div>
-          <figure><img src={post.image} width="1200" height="630" alt="Illustration of a professional holding a phone with a conceptual LoanCentral interface" className="w-full h-auto aspect-[16/10] object-cover rounded-3xl shadow-xl" /><figcaption className="text-xs text-slate-600 mt-2">Illustration only; not an actual app screenshot.</figcaption></figure>
+          <figure className="relative overflow-hidden rounded-3xl shadow-xl"><img src={post.image} width="1200" height="630" alt="Illustration of a professional holding a phone with a conceptual LoanCentral interface" fetchPriority="high" decoding="async" className="w-full h-auto aspect-[16/10] object-cover" /><span className="absolute left-0 bottom-0 flex w-[72%] flex-col items-start gap-3 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent p-4 pt-12 sm:p-7"><span className="max-w-[13ch] text-2xl font-black leading-tight text-white drop-shadow-lg sm:text-4xl">LoanCentral App</span><a href="https://apply.credit91.com/login?utm_source=loancentral&utm_medium=blog_image&utm_campaign=loancentral_app&utm_content=check_now" className="inline-flex min-h-10 items-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-black text-white sm:text-base">Check Now →</a></span><figcaption className="absolute bottom-1 right-2 rounded bg-black/60 px-2 py-1 text-[10px] text-white">Illustration only</figcaption></figure>
         </header>
         <section className="bg-teal-50 border-l-4 border-teal-700 rounded-2xl p-6 my-9"><strong>Quick answer</strong><p className="leading-relaxed mt-2">Use <b>Apply Now</b> to continue through the application flow. Check the publisher, lender and Key Fact Statement before proceeding.</p></section>
         <div className="grid md:grid-cols-3 gap-4">
@@ -107,6 +119,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <p className="text-base text-slate-600 leading-relaxed">{post.summary}</p>
         </header>
 
+        {isSalary75000Guide && <Salary75000GuideExplorer />}
+
         <a
           href={imageApplyUrl}
           className="block relative group rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs"
@@ -114,11 +128,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={post.image} alt={isBestSiteGuide ? "Young family comparing personal loan information together at home" : post.title} className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
-          {post.id === "personal-loan-up-to-75000-for-salaried-professionals" && <span className="absolute top-3 left-3 inline-flex items-center">
+          <img src={post.image} alt={isBestSiteGuide ? "Young family comparing personal loan information together at home" : post.title} loading="eager" fetchPriority="high" decoding="async" width="1200" height="675" className="w-full h-auto max-h-[460px] object-cover block group-hover:scale-[1.01] transition-transform duration-300" />
+          {post.id !== "best-site-for-personal-loan" && <span className="absolute top-3 left-3 inline-flex items-center">
             <LoanCentralLogo size="sm" lightMode />
           </span>}
-          {isBestSiteGuide && <span className="absolute inset-y-0 left-0 flex w-[43%] flex-col items-start justify-center gap-3 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent pl-3 sm:gap-5 sm:pl-7"><span className="max-w-[12ch] text-left text-lg font-black leading-tight text-white drop-shadow-lg sm:text-4xl">Best Site for a <span className="text-amber-300">Personal Loan?</span></span><span className="inline-flex min-h-10 items-center gap-1 rounded-full bg-amber-300 px-3 py-2 text-xs font-black text-slate-950 shadow-lg transition group-hover:scale-105 group-hover:bg-amber-200 sm:min-h-11 sm:px-5 sm:text-base">Check Now <ArrowRight className="h-4 w-4" /></span></span>}
+          {["personal-loan-up-to-75000-for-salaried-professionals", "loancentral-app"].includes(post.id) && <span className="absolute inset-y-0 left-0 flex w-[70%] flex-col items-start justify-end gap-3 bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-transparent p-4 pt-14 sm:p-7"><span className="max-w-[13ch] text-left text-2xl font-black leading-[1.04] text-white drop-shadow-lg sm:text-5xl">{post.id === "personal-loan-for-low-cibil-score" ? "Low CIBIL Score? We’re here to help" : post.id === "loancentral-app" ? "LoanCentral App" : post.title}</span><span className="inline-flex min-h-10 items-center gap-1 rounded-full bg-emerald-600 px-4 py-2 text-sm font-black text-white shadow-lg transition group-hover:scale-105 group-hover:bg-emerald-500 sm:min-h-12 sm:px-6 sm:text-base">Check Now <ArrowRight className="h-4 w-4" /></span></span>}
         </a>
 
         {isBestSiteGuide && <section className="overflow-hidden rounded-3xl border border-teal-200 bg-gradient-to-br from-white via-teal-50 to-blue-50 p-5 text-slate-900 shadow-sm sm:p-8">

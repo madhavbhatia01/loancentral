@@ -15,6 +15,14 @@ export default function BlogPage() {
   return (
     <main className="min-h-screen bg-slate-50 py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <header className="lg:col-span-12 mb-1">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+            Personal Loan Guides for Salaried Borrowers
+          </h1>
+          <p className="mt-2 max-w-2xl text-slate-600">
+            Clear guides to loan costs, eligibility, repayment and borrower safety.
+          </p>
+        </header>
         <div className="lg:col-span-8">
           <BlogSection compact />
         </div>
